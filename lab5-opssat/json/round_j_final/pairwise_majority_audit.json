@@ -1,0 +1,845 @@
+{
+  "artifact": "round_j_final_pairwise_majority_audit",
+  "stage": "Stage-J-Final-v1.0",
+  "created_at_utc": "2026-11-17T13:09:30Z",
+  "comparable_to_lab5": false,
+  "result_status": "development_diagnostic",
+  "design": "best AE run per variant (selected by PR-AUC, F1 tie-break) vs best baseline per family (selected by PR-AUC), paired on the same 254 evaluation segments at q0.98",
+  "selection_rule": "per-variant and per-family representatives, identical to ranking_comparison.head_to_head",
+  "representatives": {
+    "ae": {
+      "A0": "A0__s123",
+      "A1": "A1__s42",
+      "A2": "A2__s42",
+      "A3": "A3__s456",
+      "A4": "A4__s123",
+      "A5-s0.05": "A5-s0.05__s123",
+      "A5-s0.10": "A5-s0.10__s123",
+      "A5-s0.20": "A5-s0.20__s123",
+      "A6-l1e-3": "A6-l1e-3__s42",
+      "A6-l1e-4": "A6-l1e-4__s456",
+      "A6-l1e-5": "A6-l1e-5__s123",
+      "A7-L4": "A7-L4__s123",
+      "A7-L8": "A7-L8__s456"
+    },
+    "baseline": {
+      "B0": "B0-robustz",
+      "B1": "B1-pca12",
+      "B2": "B2-mahalanobis-lw",
+      "B3": "B3-knn5",
+      "B4": "B4-lof10",
+      "B5": "B5-if100",
+      "B6": "B6-ocsvm-nu0.05"
+    }
+  },
+  "representatives_match_stage_j": true,
+  "primary": [
+    {
+      "metric": "pr_auc",
+      "label": "PR-AUC",
+      "direction": "higher",
+      "n_pairs": 91,
+      "ae_wins": 91,
+      "baseline_wins": 0,
+      "ties": 0,
+      "share_ae_wins": 1.0,
+      "losses": [],
+      "excluded_pairs": [],
+      "stage_j_reported": {
+        "n_pairs": 91,
+        "ae_wins": 91,
+        "baseline_wins": 0,
+        "ties": 0
+      },
+      "matches_stage_j": true
+    },
+    {
+      "metric": "roc_auc",
+      "label": "ROC-AUC",
+      "direction": "higher",
+      "n_pairs": 91,
+      "ae_wins": 90,
+      "baseline_wins": 1,
+      "ties": 0,
+      "share_ae_wins": 0.989,
+      "losses": [
+        {
+          "ae_variant": "A7-L4",
+          "ae_candidate": "A7-L4__s123",
+          "baseline_family": "B1",
+          "baseline_candidate": "B1-pca12",
+          "ae_value": 0.799502,
+          "baseline_value": 0.820915,
+          "delta_ae_minus_baseline": -0.021413
+        }
+      ],
+      "excluded_pairs": [],
+      "stage_j_reported": {
+        "n_pairs": 91,
+        "ae_wins": 90,
+        "baseline_wins": 1,
+        "ties": 0
+      },
+      "matches_stage_j": true
+    },
+    {
+      "metric": "f1",
+      "label": "F1@q0.98",
+      "direction": "higher",
+      "n_pairs": 78,
+      "ae_wins": 69,
+      "baseline_wins": 9,
+      "ties": 0,
+      "share_ae_wins": 0.8846,
+      "losses": [
+        {
+          "ae_variant": "A6-l1e-4",
+          "ae_candidate": "A6-l1e-4__s456",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.137931,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.116846
+        },
+        {
+          "ae_variant": "A4",
+          "ae_candidate": "A4__s123",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.163265,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.091512
+        },
+        {
+          "ae_variant": "A5-s0.10",
+          "ae_candidate": "A5-s0.10__s123",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.163265,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.091512
+        },
+        {
+          "ae_variant": "A7-L8",
+          "ae_candidate": "A7-L8__s456",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.163265,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.091512
+        },
+        {
+          "ae_variant": "A0",
+          "ae_candidate": "A0__s123",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.175676,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.079101
+        },
+        {
+          "ae_variant": "A5-s0.05",
+          "ae_candidate": "A5-s0.05__s123",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.211921,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.042857
+        },
+        {
+          "ae_variant": "A6-l1e-5",
+          "ae_candidate": "A6-l1e-5__s123",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.223684,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.031093
+        },
+        {
+          "ae_variant": "A2",
+          "ae_candidate": "A2__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.235294,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.019483
+        },
+        {
+          "ae_variant": "A6-l1e-4",
+          "ae_candidate": "A6-l1e-4__s456",
+          "baseline_family": "B0",
+          "baseline_candidate": "B0-robustz",
+          "ae_value": 0.137931,
+          "baseline_value": 0.147651,
+          "delta_ae_minus_baseline": -0.00972
+        }
+      ],
+      "excluded_pairs": [
+        {
+          "ae_candidate": "A0__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A1__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A2__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A3__s456",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A4__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.05__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.10__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.20__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-3__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-4__s456",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-5__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A7-L4__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A7-L8__s456",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        }
+      ],
+      "stage_j_reported": {
+        "n_pairs": 78,
+        "ae_wins": 69,
+        "baseline_wins": 9,
+        "ties": 0
+      },
+      "matches_stage_j": true
+    },
+    {
+      "metric": "f2",
+      "label": "F2@q0.98",
+      "direction": "higher",
+      "n_pairs": 78,
+      "ae_wins": 69,
+      "baseline_wins": 9,
+      "ties": 0,
+      "share_ae_wins": 0.8846,
+      "losses": [
+        {
+          "ae_variant": "A6-l1e-4",
+          "ae_candidate": "A6-l1e-4__s456",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.090909,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.087027
+        },
+        {
+          "ae_variant": "A4",
+          "ae_candidate": "A4__s123",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.108696,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.06924
+        },
+        {
+          "ae_variant": "A5-s0.10",
+          "ae_candidate": "A5-s0.10__s123",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.108696,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.06924
+        },
+        {
+          "ae_variant": "A7-L8",
+          "ae_candidate": "A7-L8__s456",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.108696,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.06924
+        },
+        {
+          "ae_variant": "A0",
+          "ae_candidate": "A0__s123",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.117541,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.060395
+        },
+        {
+          "ae_variant": "A5-s0.05",
+          "ae_candidate": "A5-s0.05__s123",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.143885,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.034051
+        },
+        {
+          "ae_variant": "A6-l1e-5",
+          "ae_candidate": "A6-l1e-5__s123",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.152603,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.025333
+        },
+        {
+          "ae_variant": "A2",
+          "ae_candidate": "A2__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.16129,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.016646
+        },
+        {
+          "ae_variant": "A6-l1e-4",
+          "ae_candidate": "A6-l1e-4__s456",
+          "baseline_family": "B0",
+          "baseline_candidate": "B0-robustz",
+          "ae_value": 0.090909,
+          "baseline_value": 0.099278,
+          "delta_ae_minus_baseline": -0.008369
+        }
+      ],
+      "excluded_pairs": [
+        {
+          "ae_candidate": "A0__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A1__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A2__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A3__s456",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A4__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.05__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.10__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.20__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-3__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-4__s456",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-5__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A7-L4__s123",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A7-L8__s456",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        }
+      ],
+      "stage_j_reported": {
+        "n_pairs": 78,
+        "ae_wins": 69,
+        "baseline_wins": 9,
+        "ties": 0
+      },
+      "matches_stage_j": true
+    }
+  ],
+  "totals": {
+    "n_pairs": 338,
+    "ae_wins": 319,
+    "baseline_wins": 19,
+    "ties": 0
+  },
+  "seed42_only": [
+    {
+      "metric": "pr_auc",
+      "n_pairs": 91,
+      "ae_wins": 89,
+      "baseline_wins": 2,
+      "ties": 0,
+      "share_ae_wins": 0.978,
+      "losses": [
+        {
+          "ae_variant": "A7-L8",
+          "ae_candidate": "A7-L8__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.808133,
+          "baseline_value": 0.814092,
+          "delta_ae_minus_baseline": -0.005959
+        },
+        {
+          "ae_variant": "A7-L8",
+          "ae_candidate": "A7-L8__s42",
+          "baseline_family": "B1",
+          "baseline_candidate": "B1-pca12",
+          "ae_value": 0.808133,
+          "baseline_value": 0.808987,
+          "delta_ae_minus_baseline": -0.000854
+        }
+      ],
+      "excluded_pairs": []
+    },
+    {
+      "metric": "roc_auc",
+      "n_pairs": 91,
+      "ae_wins": 82,
+      "baseline_wins": 9,
+      "ties": 0,
+      "share_ae_wins": 0.9011,
+      "losses": [
+        {
+          "ae_variant": "A7-L4",
+          "ae_candidate": "A7-L4__s42",
+          "baseline_family": "B1",
+          "baseline_candidate": "B1-pca12",
+          "ae_value": 0.720199,
+          "baseline_value": 0.820915,
+          "delta_ae_minus_baseline": -0.100716
+        },
+        {
+          "ae_variant": "A7-L8",
+          "ae_candidate": "A7-L8__s42",
+          "baseline_family": "B1",
+          "baseline_candidate": "B1-pca12",
+          "ae_value": 0.759664,
+          "baseline_value": 0.820915,
+          "delta_ae_minus_baseline": -0.061251
+        },
+        {
+          "ae_variant": "A7-L4",
+          "ae_candidate": "A7-L4__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.720199,
+          "baseline_value": 0.767258,
+          "delta_ae_minus_baseline": -0.047059
+        },
+        {
+          "ae_variant": "A7-L4",
+          "ae_candidate": "A7-L4__s42",
+          "baseline_family": "B2",
+          "baseline_candidate": "B2-mahalanobis-lw",
+          "ae_value": 0.720199,
+          "baseline_value": 0.766636,
+          "delta_ae_minus_baseline": -0.046436
+        },
+        {
+          "ae_variant": "A6-l1e-4",
+          "ae_candidate": "A6-l1e-4__s42",
+          "baseline_family": "B1",
+          "baseline_candidate": "B1-pca12",
+          "ae_value": 0.781699,
+          "baseline_value": 0.820915,
+          "delta_ae_minus_baseline": -0.039216
+        },
+        {
+          "ae_variant": "A3",
+          "ae_candidate": "A3__s42",
+          "baseline_family": "B1",
+          "baseline_candidate": "B1-pca12",
+          "ae_value": 0.79888,
+          "baseline_value": 0.820915,
+          "delta_ae_minus_baseline": -0.022035
+        },
+        {
+          "ae_variant": "A5-s0.10",
+          "ae_candidate": "A5-s0.10__s42",
+          "baseline_family": "B1",
+          "baseline_candidate": "B1-pca12",
+          "ae_value": 0.807096,
+          "baseline_value": 0.820915,
+          "delta_ae_minus_baseline": -0.013819
+        },
+        {
+          "ae_variant": "A7-L8",
+          "ae_candidate": "A7-L8__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.759664,
+          "baseline_value": 0.767258,
+          "delta_ae_minus_baseline": -0.007594
+        },
+        {
+          "ae_variant": "A7-L8",
+          "ae_candidate": "A7-L8__s42",
+          "baseline_family": "B2",
+          "baseline_candidate": "B2-mahalanobis-lw",
+          "ae_value": 0.759664,
+          "baseline_value": 0.766636,
+          "delta_ae_minus_baseline": -0.006972
+        }
+      ],
+      "excluded_pairs": []
+    },
+    {
+      "metric": "f1",
+      "n_pairs": 78,
+      "ae_wins": 73,
+      "baseline_wins": 5,
+      "ties": 0,
+      "share_ae_wins": 0.9359,
+      "losses": [
+        {
+          "ae_variant": "A0",
+          "ae_candidate": "A0__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.150685,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.104092
+        },
+        {
+          "ae_variant": "A7-L8",
+          "ae_candidate": "A7-L8__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.163265,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.091512
+        },
+        {
+          "ae_variant": "A2",
+          "ae_candidate": "A2__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.235294,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.019483
+        },
+        {
+          "ae_variant": "A5-s0.20",
+          "ae_candidate": "A5-s0.20__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.235294,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.019483
+        },
+        {
+          "ae_variant": "A5-s0.10",
+          "ae_candidate": "A5-s0.10__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.245161,
+          "baseline_value": 0.254777,
+          "delta_ae_minus_baseline": -0.009616
+        }
+      ],
+      "excluded_pairs": [
+        {
+          "ae_candidate": "A0__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A1__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A2__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A3__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A4__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.05__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.10__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.20__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-3__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-4__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-5__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A7-L4__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A7-L8__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        }
+      ]
+    },
+    {
+      "metric": "f2",
+      "n_pairs": 78,
+      "ae_wins": 73,
+      "baseline_wins": 5,
+      "ties": 0,
+      "share_ae_wins": 0.9359,
+      "losses": [
+        {
+          "ae_variant": "A0",
+          "ae_candidate": "A0__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.099819,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.078117
+        },
+        {
+          "ae_variant": "A7-L8",
+          "ae_candidate": "A7-L8__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.108696,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.06924
+        },
+        {
+          "ae_variant": "A2",
+          "ae_candidate": "A2__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.16129,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.016646
+        },
+        {
+          "ae_variant": "A5-s0.20",
+          "ae_candidate": "A5-s0.20__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.16129,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.016646
+        },
+        {
+          "ae_variant": "A5-s0.10",
+          "ae_candidate": "A5-s0.10__s42",
+          "baseline_family": "B4",
+          "baseline_candidate": "B4-lof10",
+          "ae_value": 0.169643,
+          "baseline_value": 0.177936,
+          "delta_ae_minus_baseline": -0.008293
+        }
+      ],
+      "excluded_pairs": [
+        {
+          "ae_candidate": "A0__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A1__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A2__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A3__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A4__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.05__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.10__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A5-s0.20__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-3__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-4__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A6-l1e-5__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A7-L4__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        },
+        {
+          "ae_candidate": "A7-L8__s42",
+          "baseline_candidate": "B6-ocsvm-nu0.05",
+          "reason": "undefined metric value"
+        }
+      ]
+    }
+  ],
+  "full_cross_product": [
+    {
+      "metric": "pr_auc",
+      "n_pairs": 624,
+      "ae_wins": 620,
+      "baseline_wins": 4,
+      "ties": 0,
+      "share_ae_wins": 0.9936
+    },
+    {
+      "metric": "roc_auc",
+      "n_pairs": 624,
+      "ae_wins": 602,
+      "baseline_wins": 22,
+      "ties": 0,
+      "share_ae_wins": 0.9647
+    },
+    {
+      "metric": "f1",
+      "n_pairs": 585,
+      "ae_wins": 496,
+      "baseline_wins": 89,
+      "ties": 0,
+      "share_ae_wins": 0.8479
+    },
+    {
+      "metric": "f2",
+      "n_pairs": 585,
+      "ae_wins": 496,
+      "baseline_wins": 89,
+      "ties": 0,
+      "share_ae_wins": 0.8479
+    }
+  ],
+  "comparable_pair_checks": {
+    "same_segment_set_all_candidates": true,
+    "n_segments": 254,
+    "n_positive": 135,
+    "n_negative": 119,
+    "same_positive_class": true,
+    "same_operating_point": "q0.98, threshold = per-candidate q0.98 of its own 121 normal calibration scores",
+    "same_score_source": "evaluation_scores.csv score_primary",
+    "same_label_source": "dataset.csv anomaly column, evaluation segment ids only",
+    "pairs_with_different_samples": 0,
+    "f1_pair_count_explained": "78 = 13 AE variants x 6 baseline families: the B6 representative B6-ocsvm-nu0.05 raises zero alerts at q0.98, so precision/F1/F2/F0.5 are undefined and its 13 pairs are excluded"
+  },
+  "notes": [
+    "the primary tally uses the best of 3 AE seeds while baselines are deterministic, so it is asymmetric; seed42_only removes that asymmetry",
+    "the AE representative is chosen by PR-AUC, not by F1, so the F1 tally is not the AE-side maximum and is conservative",
+    "9 F1/F2 losses: 8 against B4-lof10 and 1 against B0-robustz",
+    "full_cross_product (39 AE runs x 16 baselines) is a robustness check, not the Stage J protocol tally"
+  ]
+}

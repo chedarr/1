@@ -1,0 +1,133 @@
+{
+  "artifact": "data_audit",
+  "stage": "stage_a",
+  "comparable_to_lab5": false,
+  "totals": {
+    "n_total": 2123,
+    "n_nominal": 1689,
+    "n_anomalous": 434,
+    "n_channels": 9,
+    "confirmed_normal": 1531,
+    "cadc0884_excluded": 158,
+    "mode_b": 53,
+    "available_for_normal_only": 1531,
+    "available_for_holdout_total": 1965
+  },
+  "per_channel": {
+    "CADC0872": {
+      "n_total": 546,
+      "n_nominal": 415,
+      "n_anomalous": 131,
+      "excluded": 0,
+      "available": 415
+    },
+    "CADC0873": {
+      "n_total": 593,
+      "n_nominal": 488,
+      "n_anomalous": 105,
+      "excluded": 0,
+      "available": 488
+    },
+    "CADC0874": {
+      "n_total": 194,
+      "n_nominal": 125,
+      "n_anomalous": 69,
+      "excluded": 0,
+      "available": 125
+    },
+    "CADC0884": {
+      "n_total": 158,
+      "n_nominal": 158,
+      "n_anomalous": 0,
+      "excluded": 158,
+      "available": 0
+    },
+    "CADC0886": {
+      "n_total": 11,
+      "n_nominal": 8,
+      "n_anomalous": 3,
+      "excluded": 0,
+      "available": 8
+    },
+    "CADC0888": {
+      "n_total": 252,
+      "n_nominal": 192,
+      "n_anomalous": 60,
+      "excluded": 0,
+      "available": 192
+    },
+    "CADC0890": {
+      "n_total": 14,
+      "n_nominal": 3,
+      "n_anomalous": 11,
+      "excluded": 0,
+      "available": 3
+    },
+    "CADC0892": {
+      "n_total": 211,
+      "n_nominal": 177,
+      "n_anomalous": 34,
+      "excluded": 0,
+      "available": 177
+    },
+    "CADC0894": {
+      "n_total": 144,
+      "n_nominal": 123,
+      "n_anomalous": 21,
+      "excluded": 0,
+      "available": 123
+    }
+  },
+  "mode_b_status": "excluded_unresolved",
+  "mode_b_count": 53,
+  "mode_b_ids_source": "reproduced Stage 2A gap<=300 rule; normals strictly between merged anomalous segments",
+  "cadc0884_exclusion_reason": "no_anomalous_segments",
+  "cadc0884_exclusion_impact": "no anomaly evaluation possible for this channel; excluded from normal-only and holdout",
+  "temporal_blocks": {
+    "gap_threshold": 0,
+    "n_blocks": 1965,
+    "blocks_per_channel": {
+      "CADC0872": 546,
+      "CADC0873": 593,
+      "CADC0874": 194,
+      "CADC0886": 11,
+      "CADC0888": 252,
+      "CADC0890": 14,
+      "CADC0892": 211,
+      "CADC0894": 144
+    },
+    "max_block_segments": 1
+  },
+  "length_confounder": {
+    "mean_length_nominal": 120.32504440497335,
+    "mean_length_anomalous": 231.02304147465438,
+    "cohen_d": 0.6755150873840304
+  },
+  "special_channels": {
+    "CADC0884": "excluded: 0 anomalous segments",
+    "CADC0886": "small: 8 nominal + 3 anomalous",
+    "CADC0890": "small/unbalanced: 3 nominal + 11 anomalous"
+  },
+  "anomaly_values_valid": true,
+  "mixed_labels_count": 0,
+  "provenance_notes": "anomaly semantics confirmed by provenance v4.1; label column constant and unused",
+  "population_reconciliation": {
+    "all_segment_ids_count": 2123,
+    "nominal_ids_count": 1689,
+    "anomalous_ids_count": 434,
+    "confirmed_normal_ids_count": 1531,
+    "mode_b_ids_count": 53,
+    "cadc0884_nominal_ids_count": 158,
+    "all_unique": true,
+    "nominal_anomalous_disjoint": true,
+    "nominal_anomalous_union_all": true,
+    "confirmed_normal_subset_nominal": true,
+    "cadc0884_subset_nominal": true,
+    "mode_b_subset_confirmed_normal": true,
+    "mode_b_intersection_confirmed_normal": 53,
+    "cadc0884_intersection_confirmed_normal": 0,
+    "confirmed_plus_cadc0884_equals_nominal": true,
+    "expected_1531_158_53": true,
+    "pass": true
+  }
+}

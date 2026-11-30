@@ -1,0 +1,14 @@
+{
+  "artifact": "stage_c_threshold",
+  "comparable_to_lab5": false,
+  "fixed_before_holdout": true,
+  "n_validation_scores": 240,
+  "quantile": 0.99,
+  "quantile_method": "linear",
+  "rule": "quantile",
+  "source": "normal_validation",
+  "stage": "C",
+  "uses_labels": false,
+  "validation_scores_sha256": "71b1393d0c6b1a01a37a39f519a989cde10bddf2ebbb5b1990f68191a8aad6ba",
+  "value": 27.550405502319336
+}

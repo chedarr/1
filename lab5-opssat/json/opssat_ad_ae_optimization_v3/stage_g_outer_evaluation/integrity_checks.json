@@ -1,0 +1,251 @@
+{
+  "artifact": "stage_g_integrity_checks",
+  "stage": "Stage-G-Nested-Outer-Evaluation-v1.0",
+  "created_at_utc": "2026-11-16T14:57:18.914238Z",
+  "comparable_to_lab5": false,
+  "n_checks": 19,
+  "n_passed": 19,
+  "audit_status": "pass_with_limitations",
+  "status_rule": "blocked if any check fails; pass_with_limitations if all checks pass but a material limitation is present (temporal independence not proven, unstable selection, or a tail-dominated q0.99); pass otherwise",
+  "limitation_flags": {
+    "temporal_independence_not_proven": true,
+    "selection_unstable_folds": [
+      "outer_1",
+      "outer_2",
+      "outer_3"
+    ],
+    "outer_refit_uses_inner_epoch_budget_no_own_validation": true,
+    "q99_threshold_dominated_by_normal_tail": true,
+    "folds_not_independent_datasets": true
+  },
+  "checks": [
+    {
+      "id": "frozen_split_matches_stage_f",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "split_sha256": "a75f9f3c677eac3c629660d8fdb7d80919e39e9aa508d3e6613844c5f7b89d71",
+        "stage_f_split_sha256": "a75f9f3c677eac3c629660d8fdb7d80919e39e9aa508d3e6613844c5f7b89d71",
+        "reused_existing": true,
+        "modified": false
+      }
+    },
+    {
+      "id": "holdout_unread",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "holdout_used": false,
+        "holdout_ids_available": 0,
+        "holdout_segments_scored": 0,
+        "dataset_rows_dropped_not_population": 734
+      }
+    },
+    {
+      "id": "outer_not_in_selection",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "selection_inputs": "Stage F inner_fold_metrics.json only",
+        "outer_validation_used_in_selection": false
+      }
+    },
+    {
+      "id": "per_fold_selection_uses_only_own_inner_folds",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "all_entries_from_own_inner_folds": true,
+        "no_cross_outer_contamination": true,
+        "outer_validation_not_used": true,
+        "nine_entries_per_candidate_per_fold": true,
+        "selection_frozen_before_outer": true
+      }
+    },
+    {
+      "id": "feature_registry_unchanged",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "registry_sha256": "3b101eee8958c2e242ed33ad222c3ae78a2d0394676829ad9b9c53ea1b7f051b",
+        "configurations_sha256": "84d3dc8929512fca25ca5a0b30a580b77afc923072b34d465f8cf1dec996049f",
+        "rebuild_max_abs_diff": 0.0
+      }
+    },
+    {
+      "id": "normal_only_training",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "n_runs": 12,
+        "all_labels_used_in_training_false": true,
+        "anomalous_segments_in_gradients": 0
+      }
+    },
+    {
+      "id": "scaler_imputer_fit_on_normal_outer_train_only",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "n_entries": 4,
+        "fit_scopes": [
+          "normal outer-train only"
+        ],
+        "n_fit_normal_range": [
+          928,
+          955
+        ]
+      }
+    },
+    {
+      "id": "threshold_from_normal_inner_oof",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "n_thresholds": 12,
+        "rule": "q0.99 (linear) of normal-only inner out-of-fold validation reconstruction MSE; the three inner folds of the same outer fold are combined per seed",
+        "q_level": 0.99,
+        "sources": "Stage F inner OOF score files (3 inner folds combined)"
+      }
+    },
+    {
+      "id": "threshold_frozen_before_outer",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "selection_frozen_at": "2026-11-16T14:56:09.688428Z",
+        "threshold_frozen_at": "2026-11-16T14:56:09.888109Z",
+        "order": "selection -> thresholds -> outer training -> outer scoring"
+      }
+    },
+    {
+      "id": "each_outer_validation_used_once",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "per_fold_scoring_runs": {
+          "outer_0": 3,
+          "outer_1": 3,
+          "outer_2": 3,
+          "outer_3": 3
+        },
+        "seeds_per_fold": 3
+      }
+    },
+    {
+      "id": "no_retuning_after_outer_metrics",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "selection_sha_unchanged": true,
+        "thresholds_sha_unchanged": true,
+        "post_outer_changes": false
+      }
+    },
+    {
+      "id": "all_three_seeds_evaluated",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "n_runs": 12,
+        "seed_selection_on_outer": false,
+        "ensemble": false
+      }
+    },
+    {
+      "id": "all_four_outer_folds_evaluated",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "folds": [
+          "outer_0",
+          "outer_1",
+          "outer_2",
+          "outer_3"
+        ],
+        "n_folds": 4
+      }
+    },
+    {
+      "id": "point_metrics_length_weighted",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "weighting": "segment_length",
+        "identity_checked": "point_tp+fp+fn+tn == sum(segment_length)"
+      }
+    },
+    {
+      "id": "channel_metrics_present",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "n_entries": 12,
+        "channels_per_entry": 8,
+        "zero_positive_channels_kept": true
+      }
+    },
+    {
+      "id": "bootstrap_reproducible",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "n_resamples": 1000,
+        "seed": 42,
+        "reproducibility_check": {
+          "method": "independent recomputation of the first fold/seed CI set",
+          "identical": true
+        }
+      }
+    },
+    {
+      "id": "predictions_and_checkpoints_have_sha",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "n_checkpoints": 12,
+        "all_checkpoint_sha_reverified": true,
+        "n_prediction_sets": 12
+      }
+    },
+    {
+      "id": "historical_artifacts_unchanged",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "stage_f_artifacts_rehashed": 23,
+        "stage_f_artifacts_changed": [],
+        "nested_split_sha_unchanged": true,
+        "data_and_feature_inputs_sha_unchanged": true,
+        "historical_artifacts_modified": false
+      }
+    },
+    {
+      "id": "temporal_adjacency_disclosed",
+      "status": "pass",
+      "passed": true,
+      "evidence": {
+        "outer_blocks": 86,
+        "per_fold_blocks": {
+          "outer_0": 23,
+          "outer_1": 21,
+          "outer_2": 21,
+          "outer_3": 21
+        },
+        "per_fold_train_val_adjacency_links": {
+          "outer_0": 32,
+          "outer_1": 30,
+          "outer_2": 24,
+          "outer_3": 40
+        },
+        "inner_disclosed_separately": true,
+        "temporal_independence_proven": false
+      }
+    }
+  ]
+}

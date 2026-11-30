@@ -1,0 +1,227 @@
+{
+  "artifact": "round_j_baseline_registry",
+  "stage": "Stage-J-Architecture-Benchmark-v1.1",
+  "created_at_utc": "2026-11-16T21:02:03.471883Z",
+  "comparable_to_lab5": false,
+  "n_baselines": 16,
+  "n_recomputed": 16,
+  "n_blocked": 0,
+  "shared_matrix": "CFG00 StandardScaler matrix, fit on train_normal only",
+  "approximate_substitutes_used": false,
+  "note": "Every baseline was refit from scratch on the shared CFG00 matrix. Nothing was copied from historical baseline artifacts.",
+  "baselines": [
+    {
+      "candidate_id": "B0-robustz",
+      "family": "B0",
+      "name": "Robust Z (median/MAD)",
+      "params": {
+        "center": "median",
+        "scale": "1.4826*MAD (fallback: train-normal std when MAD=0)",
+        "aggregate": "max_abs"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B1-pca2",
+      "family": "B1",
+      "name": "PCA reconstruction error",
+      "params": {
+        "n_components": 2,
+        "score": "squared reconstruction error"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B1-pca4",
+      "family": "B1",
+      "name": "PCA reconstruction error",
+      "params": {
+        "n_components": 4,
+        "score": "squared reconstruction error"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B1-pca8",
+      "family": "B1",
+      "name": "PCA reconstruction error",
+      "params": {
+        "n_components": 8,
+        "score": "squared reconstruction error"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B1-pca12",
+      "family": "B1",
+      "name": "PCA reconstruction error",
+      "params": {
+        "n_components": 12,
+        "score": "squared reconstruction error"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B2-mahalanobis-lw",
+      "family": "B2",
+      "name": "Mahalanobis + Ledoit-Wolf shrinkage",
+      "params": {
+        "covariance": "LedoitWolf",
+        "score": "Mahalanobis distance"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B3-knn5",
+      "family": "B3",
+      "name": "kNN distance",
+      "params": {
+        "k": 5,
+        "score": "mean distance to k nearest normal-training points"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B3-knn10",
+      "family": "B3",
+      "name": "kNN distance",
+      "params": {
+        "k": 10,
+        "score": "mean distance to k nearest normal-training points"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B3-knn20",
+      "family": "B3",
+      "name": "kNN distance",
+      "params": {
+        "k": 20,
+        "score": "mean distance to k nearest normal-training points"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B4-lof10",
+      "family": "B4",
+      "name": "LOF (novelty)",
+      "params": {
+        "n_neighbors": 10,
+        "score": "-score_samples"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B4-lof20",
+      "family": "B4",
+      "name": "LOF (novelty)",
+      "params": {
+        "n_neighbors": 20,
+        "score": "-score_samples"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B4-lof35",
+      "family": "B4",
+      "name": "LOF (novelty)",
+      "params": {
+        "n_neighbors": 35,
+        "score": "-score_samples"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B5-if100",
+      "family": "B5",
+      "name": "Isolation Forest",
+      "params": {
+        "n_estimators": 100,
+        "random_state": 42,
+        "score": "-score_samples"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": false,
+      "random_state": 42,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B5-if300",
+      "family": "B5",
+      "name": "Isolation Forest",
+      "params": {
+        "n_estimators": 300,
+        "random_state": 42,
+        "score": "-score_samples"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": false,
+      "random_state": 42,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B6-ocsvm-nu0.02",
+      "family": "B6",
+      "name": "One-Class SVM (RBF)",
+      "params": {
+        "nu": 0.02,
+        "gamma": "scale",
+        "score": "-decision_function"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    },
+    {
+      "candidate_id": "B6-ocsvm-nu0.05",
+      "family": "B6",
+      "name": "One-Class SVM (RBF)",
+      "params": {
+        "nu": 0.05,
+        "gamma": "scale",
+        "score": "-decision_function"
+      },
+      "fit_scope": "train_normal only",
+      "deterministic": true,
+      "random_state": null,
+      "status": "recomputed"
+    }
+  ]
+}

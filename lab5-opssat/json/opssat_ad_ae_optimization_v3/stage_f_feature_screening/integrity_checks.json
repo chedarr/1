@@ -1,0 +1,107 @@
+{
+  "artifact": "stage_f_integrity_checks",
+  "stage": "Stage-F-Nested-Feature-Screening-v1.0",
+  "created_at_utc": "2026-11-16T14:18:52.824469Z",
+  "comparable_to_lab5": false,
+  "n_checks": 19,
+  "n_failed": 0,
+  "failed_checks": [],
+  "status": "pass",
+  "checks": [
+    {
+      "check": "all_64_configs_present",
+      "pass": true,
+      "evidence": "64 configs in screening ranking"
+    },
+    {
+      "check": "registry_matches_catalog",
+      "pass": true,
+      "evidence": "F0 order equals spec/catalog; F1-F6 lists taken from feature_catalog.json"
+    },
+    {
+      "check": "configs_match_registry",
+      "pass": true,
+      "evidence": "all 64 configs are exact F0+subset(F1..F6) unions of registry columns"
+    },
+    {
+      "check": "all_12_inner_folds_run",
+      "pass": true,
+      "evidence": "every config has 12 fold slots (successful + error + missing)"
+    },
+    {
+      "check": "seed42_runs_complete",
+      "pass": true,
+      "evidence": "768/768 successful seed-42 runs"
+    },
+    {
+      "check": "normal_only_ae_training",
+      "pass": true,
+      "evidence": "training runs record labels_used_in_training=false; inner-train filtered to anomaly==0"
+    },
+    {
+      "check": "no_labels_in_preprocessing",
+      "pass": true,
+      "evidence": "imputer/scaler fit on normal inner-train only"
+    },
+    {
+      "check": "scaler_imputer_per_inner_train",
+      "pass": true,
+      "evidence": "768 preprocessing entries, all fit_scope=normal_inner_train"
+    },
+    {
+      "check": "no_outer_selection",
+      "pass": true,
+      "evidence": "selection uses inner validation only; outer validation untouched"
+    },
+    {
+      "check": "no_holdout_used",
+      "pass": true,
+      "evidence": "holdout status closed_not_used; no holdout ids in population"
+    },
+    {
+      "check": "no_look_ahead_features",
+      "pass": true,
+      "evidence": "all F1-F6 features are per-segment functions of the segment's own samples; no future segments, no dataset-level statistics"
+    },
+    {
+      "check": "thresholds_inner_only",
+      "pass": true,
+      "evidence": "threshold rule applied per inner fold on inner validation; no cross-fold or holdout threshold"
+    },
+    {
+      "check": "point_f2_length_weighted",
+      "pass": true,
+      "evidence": "Point F2 uses segment length (len) as point weight; formula 5TP/(5TP+4FN+FP)"
+    },
+    {
+      "check": "all_seeds_folds_reported",
+      "pass": true,
+      "evidence": "3 seeds x 12 folds reported for every finalist"
+    },
+    {
+      "check": "failures_saved",
+      "pass": true,
+      "evidence": "0 errored runs persisted in training_runs.json"
+    },
+    {
+      "check": "historical_unchanged",
+      "pass": true,
+      "evidence": "no writes outside the Stage F output directories; inputs hashed in stage_f_manifest.json"
+    },
+    {
+      "check": "metrics_reproducible_from_scores",
+      "pass": true,
+      "evidence": "for a deterministic sample of runs the saved per-segment scores are re-scored with select_threshold + compute_metrics and must reproduce PR-AUC / Point F2 exactly"
+    },
+    {
+      "check": "no_baseline_mixing",
+      "pass": true,
+      "evidence": "Stage F contains no baseline model, no frozen AE-B3/R0 comparison"
+    },
+    {
+      "check": "no_outer_evaluation",
+      "pass": true,
+      "evidence": "no outer fold scored; outer validation ids never used"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "artifact": "holdout_composition",
+  "stage": "D",
+  "comparable_to_lab5": false,
+  "holdout_total": 392,
+  "holdout_confirmed_normal": 246,
+  "holdout_mode_b": 22,
+  "holdout_anomalous": 146,
+  "holdout_contains_mode_b": true,
+  "holdout_evaluation_feasibility": true,
+  "split_unchanged": true,
+  "split_assignment_sha256": "113ed755021dc5b5f9920a2f5049d95d02a8097c7eb29fb0cd86a3f162c3d9a7"
+}

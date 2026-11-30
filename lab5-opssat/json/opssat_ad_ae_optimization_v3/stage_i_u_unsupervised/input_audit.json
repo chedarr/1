@@ -1,0 +1,254 @@
+{
+  "artifact": "stage_i_u_input_audit",
+  "stage": "Stage-I-U-Strict-Unsupervised-Threshold-Discovery-v1.0",
+  "created_at_utc": "2026-11-16T19:27:13.942682Z",
+  "comparable_to_lab5": false,
+  "methodology_type": "strict_unsupervised",
+  "labels_loaded_before_audit": false,
+  "files": {
+    "split_design": {
+      "path": "json\\opssat_ad_ae_improvement\\split\\split_design.json",
+      "exists": true,
+      "size": 35780,
+      "sha256": "bba3b2a6a722e46abb4cf5499d5eb9916bf17a4b1eb049856606f4ac92ddfb70"
+    },
+    "stage_b_contract": {
+      "path": "json\\opssat_ad_ae_improvement\\contracts\\stage_b\\stage_b_contract.json",
+      "exists": true,
+      "size": 34749,
+      "sha256": "08aeb10063ba22277f6cf563bc8a1b5b1e7ea4da115ff69ed138f1a18535776c"
+    },
+    "nested_split_manifest": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\nested_split_manifest.json",
+      "exists": true,
+      "size": 1022692,
+      "sha256": "a75f9f3c677eac3c629660d8fdb7d80919e39e9aa508d3e6613844c5f7b89d71"
+    },
+    "nested_split_summary": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\nested_split_summary.json",
+      "exists": true,
+      "size": 14496,
+      "sha256": "87d539dca0297e90cd3c50ee45813218bd9d8274edec8560e1e6ee22d0c561fb"
+    },
+    "feature_matrix_cache": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\_cache\\feature_matrix_raw.npz",
+      "exists": true,
+      "size": 492977,
+      "sha256": "6a2cdfbd9ec41c2e112c304f7550662e3f657f2bdb8dff6dc256d566ceadeed4"
+    },
+    "stage_h_unsupervised_preserved": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_h_aggressive_optimization\\unsupervised_branch_preserved.json",
+      "exists": true,
+      "size": 3191,
+      "sha256": "4e536cfe30ec8690d701673af8c0e8be65f6db34408c3acc52a4a85445073423"
+    },
+    "stage_h_manifest": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_h_aggressive_optimization\\stage_h_manifest.json",
+      "exists": true,
+      "size": 12400,
+      "sha256": "42658963f22bc4c6050d9a3bd44eb9da1d38b64bab752bdf22ce1d499bed5dc5"
+    },
+    "stage_g_outer_thresholds": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_g_outer_evaluation\\outer_thresholds.json",
+      "exists": true,
+      "size": 44530,
+      "sha256": "f40ecfc2192096e12dbc1544f4a8944c452c6626ab9dc5b96ecb0a535699ab68"
+    },
+    "stage_g_outer_aggregate_metrics": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_g_outer_evaluation\\outer_aggregate_metrics.json",
+      "exists": true,
+      "size": 22086,
+      "sha256": "6f62a7f52b6bbbec6b8d646b5998c39c342dacc2b0b7ae5b361d59b267a95420"
+    },
+    "stage_f_manifest": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\stage_f_manifest.json",
+      "exists": true,
+      "size": 19290,
+      "sha256": "7236a9f36b70c32f9fedec9037b104c574ea17fb53a1a53241e289cf8640ec08"
+    },
+    "dataset_csv": {
+      "path": "<external-source>\\dataset.csv",
+      "exists": true,
+      "size": 507550,
+      "sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02"
+    },
+    "segments_csv": {
+      "path": "<external-source>\\segments.csv",
+      "exists": true,
+      "size": 18987091,
+      "sha256": "d5201e9e751eb2a53a0ff7c11567dc4239f594ea4b479b2aa66fe67ddcbcb9ba"
+    },
+    "final_summary": {
+      "path": "json\\final_summary.json",
+      "exists": true,
+      "size": 406774,
+      "sha256": "c810783b7a8969676492a56cfefaca05a91fc3a1045996b5e869410735aa9a4f"
+    },
+    "lab5_report": {
+      "path": "reports\\lab5_final_report.html",
+      "exists": true,
+      "size": 637640,
+      "sha256": "509de141eced41973a282512fc5060b72d45edf32253a01631f0d54288bb4fb2"
+    }
+  },
+  "split_integrity": {
+    "checks": {
+      "population_total_1389": true,
+      "train_normal_1014": true,
+      "validation_normal_240": true,
+      "validation_anomalous_135": true,
+      "train_val_normal_disjoint": true,
+      "train_normal_no_anomalous_train": true,
+      "train_normal_no_validation_anomalous": true,
+      "validation_normal_no_validation_anomalous": true,
+      "no_mode_b_in_population": true,
+      "no_cadc0884_in_population": true,
+      "no_holdout_in_population": true,
+      "population_ids_match_nested": true,
+      "population_ids_sha_matches": true,
+      "feature_cache_rows_1389": true,
+      "feature_cache_columns_65": true,
+      "f0_columns_present": true,
+      "f0_no_nan": true,
+      "f0_no_inf": true,
+      "all_population_in_feature_cache": true,
+      "all_population_in_segment_meta": true
+    },
+    "all_pass": true,
+    "population_ids_sha256": "8c8939553be4ac9a486f10235984e6f6da549c86ae7780f450baf0439372ed03",
+    "train_normal_ids_sha256": "2bd3e0c0eb20907c92b39aaa401a29aac8a84848922007166f537218c07bf64b",
+    "validation_normal_ids_sha256": "e4a6cd51ea17a97412f0576e3927c2c96bb641a7396044dba62d6c9c9b351b79",
+    "validation_anomalous_ids_sha256": "201abfe5431e2954dc9e738380e74c815cb3484305b5744597af06c53d5581e3",
+    "holdout_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "holdout_never_loaded": true
+  },
+  "nested_split_counts": {
+    "population": 1389,
+    "normal": 1254,
+    "anomalous": 135,
+    "train_normal": 1014,
+    "validation_normal": 240,
+    "validation_anomalous": 135,
+    "holdout": 392,
+    "holdout_used": false,
+    "labels_used_for_assignment": false
+  },
+  "normal_only_train_validation_match": {
+    "contract_train_normal": 1014,
+    "contract_validation_normal": 240,
+    "nested_train_normal": 1014,
+    "nested_validation_normal": 240,
+    "match": true,
+    "anomalous_excluded_from_training": true,
+    "anomalous_excluded_from_calibration": true
+  },
+  "strict_config_reproduction": {
+    "config": {
+      "features": "F0 18",
+      "architecture": "18-20-12-20-18",
+      "loss": "mse",
+      "optimizer": "adam",
+      "lr": 0.001,
+      "batch_size": 64,
+      "max_epochs": 200,
+      "patience": 20,
+      "early_stopping": "normal-only validation reconstruction MSE",
+      "scaler": "StandardScaler fit on train normal only",
+      "threshold": "q0.99 linear of normal-only validation scores",
+      "threshold_q": 0.99,
+      "threshold_source": "normal_validation",
+      "uses_labels_for_threshold": false,
+      "trainable_parameters_expected": 1270
+    },
+    "checks": {
+      "lr_matches": true,
+      "batch_matches": true,
+      "max_epochs_matches": true,
+      "patience_matches": true,
+      "threshold_q_matches": true,
+      "threshold_source_matches": true,
+      "threshold_no_labels": true,
+      "feature_count_18": true
+    },
+    "all_pass": true,
+    "stage_b_contract_path": "json\\opssat_ad_ae_improvement\\contracts\\stage_b\\stage_b_contract.json"
+  },
+  "stage_h_provenance": {
+    "preserved_artifact": "json\\opssat_ad_ae_optimization_v3\\stage_h_aggressive_optimization\\unsupervised_branch_preserved.json",
+    "stage_h_branch": "unsupervised_branch",
+    "stage_h_is_optimization_branch": true,
+    "unsupervised_branch_preserved": true,
+    "preserved_config": {
+      "feature_set": "F0, 18 original features (dataset.csv columns)",
+      "architecture": "Dense 18-20-12-20-18, ReLU, linear output",
+      "loss": "MSE",
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "batch_size": 64,
+      "early_stopping": "normal-only inner-validation reconstruction MSE",
+      "ae_gradient_training": "normal data only",
+      "anomaly_labels_for_training": false,
+      "anomaly_labels_for_architecture_or_checkpoint_selection": false,
+      "anomaly_labels_for_scoring": false,
+      "threshold_rule": "q0.99 (linear) of normal-only inner out-of-fold scores",
+      "threshold_calibration_source": "normal data only",
+      "supervised_feature_weighting": false,
+      "supervised_hybrid_weight_selection": false,
+      "anomaly_label_operating_point_optimization": false,
+      "reference_artifacts": {
+        "stage_f": "json/opssat_ad_ae_optimization_v3/stage_f_feature_screening/",
+        "stage_g": "json/opssat_ad_ae_optimization_v3/stage_g_outer_evaluation/",
+        "stage_g_aggregate_metrics": "outer_aggregate_metrics.json",
+        "stage_g_thresholds": "outer_thresholds.json"
+      },
+      "control_metrics": {
+        "pr_auc": 0.7783707223854415,
+        "point_f2": 0.5067592258784008,
+        "segment_f2": 0.46256758934976605,
+        "roc_auc": 0.9476085610412674,
+        "point_precision": 0.8920030457019031,
+        "point_recall": 0.47453726718412925
+      }
+    },
+    "isolation_statement": {
+      "stage_h_checkpoints_transferred": false,
+      "stage_h_thresholds_transferred": false,
+      "stage_h_calibrators_transferred": false,
+      "stage_h_training_objectives_transferred": false,
+      "stage_h_selection_decisions_transferred": false,
+      "reproducible_without_stage_h": true,
+      "reproduction_route": "Stage F frozen configuration -> Stage F/G checkpoints -> normal-only q0.99 threshold; no Stage H artifact required"
+    },
+    "stage_h_checkpoints_transferred": false,
+    "stage_h_scores_transferred": false,
+    "stage_h_thresholds_transferred": false,
+    "stage_h_calibrators_transferred": false,
+    "stage_h_weights_transferred": false,
+    "stage_h_selection_decisions_transferred": false,
+    "stage_h_used_for_any_decision": false,
+    "note": "Stage H is read only for provenance/comparison; no Stage H model, score, threshold or selection is used."
+  },
+  "historical_0_12_audit": {
+    "value": 0.12,
+    "status": "not_a_threshold",
+    "decision": "excluded_from_frozen_selection",
+    "include_in_frozen_selection": false,
+    "source": "pre_registered_policy_statement",
+    "historical_artifacts_quarantined": true,
+    "provenance_summary": {
+      "artifact": null,
+      "classification": "segment_f2_metric",
+      "is_threshold": false
+    },
+    "used_as_target": false,
+    "used_as_threshold": false,
+    "note": "0.12 is historical only; the prior audit classifies it as a segment_f2 metric, not a threshold. Its quarantined artifacts are not read by this clean run."
+  },
+  "protected_artifacts": {
+    "n_hashed_before": 3987,
+    "before_manifest": "_cache/protected_hashes_before.json",
+    "unchanged_at_prepare": true
+  },
+  "pass": true,
+  "blockers": []
+}

@@ -1,0 +1,167 @@
+{
+  "artifact": "round_j_cfg00_identity_audit",
+  "stage": "Stage-J-Architecture-Benchmark-v1.1",
+  "created_at_utc": "2026-11-16T20:43:49.072287Z",
+  "comparable_to_lab5": false,
+  "verdict": "PASS",
+  "expected": {
+    "config_id": "CFG00",
+    "n_features": 18,
+    "sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+    "features": [
+      "F0.mean",
+      "F0.var",
+      "F0.std",
+      "F0.len",
+      "F0.duration",
+      "F0.len_weighted",
+      "F0.gaps_squared",
+      "F0.n_peaks",
+      "F0.smooth10_n_peaks",
+      "F0.smooth20_n_peaks",
+      "F0.var_div_duration",
+      "F0.var_div_len",
+      "F0.diff_peaks",
+      "F0.diff2_peaks",
+      "F0.diff_var",
+      "F0.diff2_var",
+      "F0.kurtosis",
+      "F0.skew"
+    ]
+  },
+  "sources": {
+    "feature_registry_snapshot": {
+      "path": "json/opssat_ad_ae_optimization_v3/stage_f_feature_screening/feature_registry_snapshot.json",
+      "sha256_file": "3b101eee8958c2e242ed33ad222c3ae78a2d0394676829ad9b9c53ea1b7f051b",
+      "f0_order": [
+        "mean",
+        "var",
+        "std",
+        "len",
+        "duration",
+        "len_weighted",
+        "gaps_squared",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "var_div_duration",
+        "var_div_len",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "kurtosis",
+        "skew"
+      ],
+      "f0_count": 18,
+      "registry_sha256_field": null
+    },
+    "feature_configurations": {
+      "path": "json/opssat_ad_ae_optimization_v3/stage_f_feature_screening/feature_configurations.json",
+      "sha256_file": "84d3dc8929512fca25ca5a0b30a580b77afc923072b34d465f8cf1dec996049f",
+      "n_configs": 64,
+      "id_scheme": "CFG{bitmask:02d}; bit i (0..5) enables GROUP_ORDER[i] = F1..F6; bit 0 = F1",
+      "registry_sha256_field": "82481a4da8321abf0ece53ca899de50b493b61c2a04c0778e72c4610fa910cc3"
+    },
+    "selected_feature_configs": {
+      "path": "json/opssat_ad_ae_optimization_v3/stage_g_outer_evaluation/selected_feature_configs.json",
+      "sha256_file": "b4888f1e666fc62f9ac0aebb4f32245de7e43d4b36d756cdd375eea43846040f",
+      "all_folds_selected_cfg00": true,
+      "folds": [
+        {
+          "outer_fold": "outer_0",
+          "config_id": "CFG00",
+          "n_features": 18,
+          "config_sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+          "selection_sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+          "features_match_cfg00": true,
+          "sha_matches_cfg00": true
+        },
+        {
+          "outer_fold": "outer_1",
+          "config_id": "CFG00",
+          "n_features": 18,
+          "config_sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+          "selection_sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+          "features_match_cfg00": true,
+          "sha_matches_cfg00": true
+        },
+        {
+          "outer_fold": "outer_2",
+          "config_id": "CFG00",
+          "n_features": 18,
+          "config_sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+          "selection_sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+          "features_match_cfg00": true,
+          "sha_matches_cfg00": true
+        },
+        {
+          "outer_fold": "outer_3",
+          "config_id": "CFG00",
+          "n_features": 18,
+          "config_sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+          "selection_sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+          "features_match_cfg00": true,
+          "sha_matches_cfg00": true
+        }
+      ]
+    }
+  },
+  "cfg00": {
+    "config_id": "CFG00",
+    "label": "F0",
+    "bitmask": 0,
+    "groups": [
+      "F0"
+    ],
+    "n_features": 18,
+    "features": [
+      "F0.mean",
+      "F0.var",
+      "F0.std",
+      "F0.len",
+      "F0.duration",
+      "F0.len_weighted",
+      "F0.gaps_squared",
+      "F0.n_peaks",
+      "F0.smooth10_n_peaks",
+      "F0.smooth20_n_peaks",
+      "F0.var_div_duration",
+      "F0.var_div_len",
+      "F0.diff_peaks",
+      "F0.diff2_peaks",
+      "F0.diff_var",
+      "F0.diff2_var",
+      "F0.kurtosis",
+      "F0.skew"
+    ],
+    "sha256_declared": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+    "sha256_recomputed": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+    "sha256_recipe": "sha256(canonical_json({config_id, groups, features}))"
+  },
+  "checks": {
+    "registry_f0_count_18": true,
+    "registry_f0_order_matches": true,
+    "registry_f0_group_18": true,
+    "registry_f0_group_order_matches": true,
+    "cfg00_n_features_18": true,
+    "cfg00_feature_count_18": true,
+    "cfg00_features_match_f0_order": true,
+    "cfg00_groups_are_F0_only": true,
+    "cfg00_bitmask_zero": true,
+    "cfg00_sha_matches_declared": true,
+    "cfg00_sha_recomputed": true,
+    "stage_g_all_folds_cfg00": true,
+    "stage_g_all_folds_features_match": true,
+    "stage_g_all_folds_sha_match": true,
+    "stage_g_four_folds": true,
+    "no_new_configurations": true,
+    "feature_cache_f0_columns_present": true,
+    "feature_cache_65_columns": true,
+    "feature_cache_1389_rows": true,
+    "feature_cache_f0_finite": true
+  },
+  "all_pass": true,
+  "recreated_or_substituted": false,
+  "note": "F0 was NOT recreated and no substitute feature set was used. The 18 features and their order are taken verbatim from the Stage F registry snapshot and the Stage F CFG00 record."
+}

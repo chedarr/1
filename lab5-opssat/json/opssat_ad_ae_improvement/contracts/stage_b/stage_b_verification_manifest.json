@@ -1,0 +1,16 @@
+{
+  "artifact": "stage_b_verification_manifest",
+  "stage": "B",
+  "verification_sha256": "c6888bf3b7bc33e22c92ac031f1c60f7268b8426aae71ab661313a40a8201c68",
+  "contract_sha256": "08aeb10063ba22277f6cf563bc8a1b5b1e7ea4da115ff69ed138f1a18535776c",
+  "contract_manifest_sha256": "4141441759f61ed024143d81e3961633ccbbf7595f9289144d87b65bc175c244",
+  "verification_status": "pass",
+  "check_count": 45,
+  "status_counts": {
+    "pass": 45
+  },
+  "next_stage_allowed": true,
+  "holdout_access_verification": "limited",
+  "blocking_issues": [],
+  "comparable_to_lab5": false
+}

@@ -1,0 +1,261 @@
+{
+  "artifact": "stage_i_u_feature_results",
+  "stage": "Stage-I-U-Strict-Unsupervised-Threshold-Discovery-v1.0",
+  "created_at_utc": "2026-11-16T19:31:02.896555Z",
+  "comparable_to_lab5": false,
+  "labels_loaded": false,
+  "reference_rule": {
+    "scoring": "max_abs_standardized_residual",
+    "method": "quantile_q0.98",
+    "alpha": 0.020000000000000018
+  },
+  "epoch_protocol": "median inner-CV best epoch of the strict baseline per seed",
+  "baseline_reference": {
+    "variant": "BASE-F0-MSE-18-20-12-20-18",
+    "val_mse_mean": 3.623118474650839,
+    "eval": {
+      "n_scenarios": 6,
+      "n_valid": 6,
+      "threshold_mean": 5.7595044180451715,
+      "threshold_cv": 0.1624514005040684,
+      "rate_mean": 0.023415977961432508,
+      "rate_error_mean": 0.023415977961432508,
+      "rate_error_max": 0.029586776859504116,
+      "channel_rate_std_mean": 0.09599281721590007,
+      "temporal_rate_std_mean": 0.0408956440675985,
+      "valid_fraction": 1.0
+    }
+  },
+  "variants": [
+    {
+      "variant": "F0V-core11",
+      "n_features": 11,
+      "features": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_var",
+        "F0.diff2_var"
+      ],
+      "dropped_groups": [
+        "peaks",
+        "shape"
+      ],
+      "rationale": "central + length + gaps + variability only",
+      "val_mse_mean": 0.011742490306338406,
+      "train_mse_mean": 0.0017139766534552947,
+      "n_parameters": 983,
+      "eval": {
+        "n_scenarios": 6,
+        "n_valid": 6,
+        "threshold_mean": 3.984195032884475,
+        "threshold_cv": 0.15036141284840993,
+        "rate_mean": 0.02789545570294234,
+        "rate_error_mean": 0.014121351019746741,
+        "rate_error_max": 0.030420168067226874,
+        "channel_rate_std_mean": 0.06708746533748769,
+        "temporal_rate_std_mean": 0.035609066870131136,
+        "valid_fraction": 1.0
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_mse": 0.013999943967671543,
+          "train_mse": 0.0013021852563484377
+        },
+        {
+          "seed": 123,
+          "val_mse": 0.008892202457432967,
+          "train_mse": 0.0024332737441064823
+        },
+        {
+          "seed": 456,
+          "val_mse": 0.012335324493910704,
+          "train_mse": 0.001406470959910964
+        }
+      ]
+    },
+    {
+      "variant": "F0V-no-peaks",
+      "n_features": 13,
+      "features": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "dropped_groups": [
+        "peaks"
+      ],
+      "rationale": "drop peak-count block",
+      "val_mse_mean": 0.040388822912685474,
+      "train_mse_mean": 0.002007467289387615,
+      "n_parameters": 1065,
+      "eval": {
+        "n_scenarios": 6,
+        "n_valid": 6,
+        "threshold_mean": 3.875052228094793,
+        "threshold_cv": 0.06597198547141332,
+        "rate_mean": 0.03321989953005996,
+        "rate_error_mean": 0.0153487510706762,
+        "rate_error_max": 0.03785123966942147,
+        "channel_rate_std_mean": 0.09204178320716577,
+        "temporal_rate_std_mean": 0.038875445448711424,
+        "valid_fraction": 1.0
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_mse": 0.06499033944221166,
+          "train_mse": 0.0020036690054096268
+        },
+        {
+          "seed": 123,
+          "val_mse": 0.02626777040518093,
+          "train_mse": 0.0017782943464856847
+        },
+        {
+          "seed": 456,
+          "val_mse": 0.029908358890663823,
+          "train_mse": 0.002240438516267534
+        }
+      ]
+    },
+    {
+      "variant": "F0V-no-shape",
+      "n_features": 16,
+      "features": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var"
+      ],
+      "dropped_groups": [
+        "shape"
+      ],
+      "rationale": "drop kurtosis/skew block",
+      "val_mse_mean": 1.8429107498285264,
+      "train_mse_mean": 0.006558254616754885,
+      "n_parameters": 1188,
+      "eval": {
+        "n_scenarios": 6,
+        "n_valid": 6,
+        "threshold_mean": 6.2728506764024345,
+        "threshold_cv": 0.08920844545875321,
+        "rate_mean": 0.023439127717202583,
+        "rate_error_mean": 0.020638007269023314,
+        "rate_error_max": 0.029586776859504116,
+        "channel_rate_std_mean": 0.09655748084658183,
+        "temporal_rate_std_mean": 0.04097859669248206,
+        "valid_fraction": 1.0
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_mse": 1.026822254789858,
+          "train_mse": 0.008380458534629263
+        },
+        {
+          "seed": 123,
+          "val_mse": 3.148600459235531,
+          "train_mse": 0.005720693990250108
+        },
+        {
+          "seed": 456,
+          "val_mse": 1.3533095354601903,
+          "train_mse": 0.005573611325385286
+        }
+      ]
+    },
+    {
+      "variant": "F0V-all18",
+      "n_features": 18,
+      "features": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "dropped_groups": [],
+      "rationale": "full Stage F F0 feature set (baseline)",
+      "val_mse_mean": 3.623118474650838,
+      "train_mse_mean": 0.008240222706154975,
+      "n_parameters": 1270,
+      "eval": {
+        "n_scenarios": 6,
+        "n_valid": 6,
+        "threshold_mean": 5.7595044180451715,
+        "threshold_cv": 0.1624514005040684,
+        "rate_mean": 0.023415977961432508,
+        "rate_error_mean": 0.023415977961432508,
+        "rate_error_max": 0.029586776859504116,
+        "channel_rate_std_mean": 0.09599281721590007,
+        "temporal_rate_std_mean": 0.0408956440675985,
+        "valid_fraction": 1.0
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_mse": 3.679163089812738,
+          "train_mse": 0.007245552558146964
+        },
+        {
+          "seed": 123,
+          "val_mse": 2.0842562277697296,
+          "train_mse": 0.009347217358865283
+        },
+        {
+          "seed": 456,
+          "val_mse": 5.105936106370047,
+          "train_mse": 0.008127898201452679
+        }
+      ]
+    }
+  ],
+  "best_variant": "F0V-core11",
+  "notes": [
+    "Feature subsets are pre-registered group ablations; no anomaly labels involved.",
+    "All variants keep the same epoch budget and the same reference threshold rule."
+  ]
+}

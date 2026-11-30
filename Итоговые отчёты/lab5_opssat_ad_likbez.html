@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторная работа №5 — ликбез по всей работе</title>
+<style>
+:root {
+  --text: #1f2933;
+  --muted: #5f6b7a;
+  --line: #d9e2ec;
+  --accent: #1f4e79;
+  --accent-soft: #eef4fa;
+  --code-bg: #f5f7fa;
+  --warn-bg: #fff8e6;
+  --warn-line: #e0b252;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  background: #fff;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 42px 28px 64px;
+}
+header.doc-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+}
+header.doc-header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  line-height: 1.25;
+  color: var(--accent);
+}
+header.doc-header .subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+nav.toc {
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 6px;
+  padding: 16px 22px;
+  margin: 0 0 30px;
+}
+nav.toc h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--accent);
+  border: 0;
+  padding: 0;
+}
+nav.toc ul {
+  margin: 0;
+  padding-left: 20px;
+}
+nav.toc li { margin: 3px 0; }
+nav.toc a {
+  color: var(--accent);
+  text-decoration: none;
+}
+nav.toc a:hover { text-decoration: underline; }
+h1, h2, h3, h4 {
+  color: var(--accent);
+  line-height: 1.3;
+  margin-top: 1.6em;
+  margin-bottom: 0.55em;
+}
+h2 {
+  font-size: 1.45rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+h3 { font-size: 1.18rem; }
+h4 { font-size: 1.04rem; }
+p { margin: 0.7em 0; }
+ul, ol { margin: 0.7em 0; padding-left: 1.65em; }
+li { margin: 0.25em 0; }
+a { color: #1a5f9e; }
+strong { color: #172b3a; }
+code {
+  font-family: Consolas, "Cascadia Code", "Courier New", monospace;
+  background: var(--code-bg);
+  border: 1px solid #e3e8ef;
+  border-radius: 3px;
+  padding: 0.12em 0.35em;
+  font-size: 0.92em;
+}
+pre {
+  background: #0f1720;
+  color: #e6edf3;
+  border-radius: 6px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+pre code {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+blockquote {
+  margin: 1em 0;
+  padding: 12px 18px;
+  background: var(--warn-bg);
+  border-left: 5px solid var(--warn-line);
+  color: #4a3b1f;
+}
+blockquote p { margin: 0.35em 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1em 0 1.3em;
+  font-size: 0.94rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  background: var(--accent-soft);
+  color: #173b5c;
+  font-weight: 600;
+}
+tr:nth-child(even) td { background: #fbfcfe; }
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 32px 0;
+}
+footer.doc-footer {
+  margin-top: 42px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+@media (max-width: 720px) {
+  main { padding: 26px 16px 44px; }
+  header.doc-header h1 { font-size: 1.55rem; }
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+@media print {
+  body { font-size: 11pt; }
+  main { max-width: none; padding: 0; }
+  nav.toc { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: #000; text-decoration: none; }
+  footer.doc-footer { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="doc-header">
+  <h1>Лабораторная работа №5 — ликбез по всей работе</h1>
+  <p class="subtitle">Ликбез по данным, постановке, автоэнкодеру, метрикам и ограничениям. Standalone HTML.</p>
+</header>
+<nav class="toc">
+  <h2>Содержание</h2>
+  <div class="toc">
+<ul>
+<li><a href="#0">0. Коротко</a></li>
+<li><a href="#1">1. Что именно исследуется</a></li>
+<li><a href="#2">2. Данные: канал, сегмент, признаки</a><ul>
+<li><a href="#21">2.1. Канал</a></li>
+<li><a href="#22">2.2. Сегмент</a></li>
+<li><a href="#23">2.3. Что такое метаданные</a></li>
+<li><a href="#24-cfg00">2.4. Признаки CFG00</a></li>
+<li><a href="#25">2.5. Как всё подаётся</a></li>
+</ul>
+</li>
+<li><a href="#3">3. Почему задача изменилась</a></li>
+<li><a href="#4">4. Автоэнкодер</a><ul>
+<li><a href="#41">4.1. Идея</a></li>
+<li><a href="#42-latent-space">4.2. Latent space</a></li>
+<li><a href="#43-vae">4.3. VAE</a></li>
+<li><a href="#44-a7-l4">4.4. Победившая архитектура A7-L4</a></li>
+</ul>
+</li>
+<li><a href="#5">5. Как считается аномальность</a></li>
+<li><a href="#6">6. Эксперимент</a></li>
+<li><a href="#7">7. Результаты</a><ul>
+<li><a href="#71-f1">7.1. Лидер по F1</a></li>
+<li><a href="#72">7.2. Другие лидеры</a></li>
+<li><a href="#73">7.3. Парные сравнения</a></li>
+</ul>
+</li>
+<li><a href="#8">8. Метрики</a><ul>
+<li><a href="#81-precision-recall-f1">8.1. Precision, recall, F1</a></li>
+<li><a href="#82-fpr">8.2. FPR</a></li>
+<li><a href="#83-pr-auc-roc-auc">8.3. PR-AUC и ROC-AUC</a></li>
+<li><a href="#84-f1-067-fpr-0">8.4. Почему F1 ≈ 0.67 при FPR = 0</a></li>
+</ul>
+</li>
+<li><a href="#9">9. Ограничения</a></li>
+<li><a href="#10">10. Что можно и нельзя утверждать</a></li>
+<li><a href="#11">11. Защита в одном абзаце</a></li>
+<li><a href="#12">12. Глоссарий</a></li>
+<li><a href="#13">13. Ключевые числа</a></li>
+</ul>
+</div>
+
+</nav>
+<p><strong>Проект:</strong> OPSSAT-AD, сегментный признаковый автоэнкодер<br />
+<strong>Дата:</strong> 2026-11-27<br />
+<strong>Назначение:</strong> отдельное объяснение работы «с нуля», без привязки к отчётной вёрстке.</p>
+<hr />
+<h2 id="0">0. Коротко</h2>
+<p>Работа проверяет, можно ли обнаруживать аномалии в телеметрии спутника с помощью автоэнкодера, который обучен только на нормальных данных и оценивает аномальность по ошибке реконструкции.</p>
+<p>Используется датасет <strong>OPSSAT-AD</strong>: телеметрия спутника OPS-SAT, 9 каналов, <strong>303 493 временные точки</strong>, сгруппированные в <strong>2 123 сегмента</strong>. Каждый сегмент описан <strong>18 признаками CFG00</strong>; автоэнкодер получает не сырой сигнал, а этот 18-мерный вектор.</p>
+<p>Главный результат на замороженном срезе:</p>
+<ul>
+<li>лучший запуск — <strong>A7-L4__s123</strong> (вариационный автоэнкодер, latent 4): <strong>F1@q0.98 = 0.670</strong>, recall 0.504, precision 1.000;</li>
+<li>лучший baseline по F1 — <strong>B4-lof35</strong>: F1 0.319;</li>
+<li>лучший AE по ранжированию — <strong>A2__s42</strong>: PR-AUC 0.909, ROC-AUC 0.886;</li>
+<li>самый стабильный AE — <strong>A4__s42</strong>: PR-AUC 0.896 ± 0.005.</li>
+</ul>
+<p>При этом A7-L4__s123 — <strong>лучший запуск на одном срезе</strong>, а не доказанно лучшая архитектура: разброс F1 по seed’ам 0.256–0.670.</p>
+<hr />
+<h2 id="1">1. Что именно исследуется</h2>
+<p>Задача — <strong>unsupervised anomaly detection</strong>:</p>
+<ol>
+<li>Есть телеметрия, разбитая на сегменты.</li>
+<li>Часть сегментов размечена как нормальная, часть — как аномальная.</li>
+<li>Модель обучается <strong>только на нормальных сегментах</strong>.</li>
+<li>На новых сегментах модель считает score: «насколько сегмент не похож на норму».</li>
+<li>Решение принимается по порогу: <code>score &gt; threshold</code> — аномалия.</li>
+</ol>
+<p>Аномальные метки не используются ни при обучении, ни при калибровке порога, ни при выборе модели. Они открываются только на финальной оценке.</p>
+<hr />
+<h2 id="2">2. Данные: канал, сегмент, признаки</h2>
+<h3 id="21">2.1. Канал</h3>
+<p><strong>Канал</strong> — это одна измеряемая величина, упорядоченная по времени. В буквальном представлении — лента самописца:</p>
+<pre><code class="language-text">время →   t1    t2    t3    t4    t5 ...
+значение 0.12  0.15  0.11  0.18  0.14 ...
+</code></pre>
+<p>В OPSSAT-AD <strong>9 каналов</strong>. У каждого канала свои точки, своя частота (1 с или 5 с) и свои паузы. В <code>segments.csv</code> все каналы лежат в одном длинном файле; чтобы получить один канал, нужно отфильтровать строки по <code>channel</code> и отсортировать по <code>timestamp</code>.</p>
+<p>Канал — это <strong>источник данных</strong>, а не единица разметки.</p>
+<h3 id="22">2.2. Сегмент</h3>
+<p><strong>Сегмент</strong> — непрерывный фрагмент <strong>ровно одного канала</strong> между двумя паузами.</p>
+<pre><code class="language-text">канал:    [ точки ]  ПАУЗА  [ точки ]  ПАУЗА  [ точки ]
+сегменты:    S1                 S2                 S3
+</code></pre>
+<p>Свойства сегмента:</p>
+<ul>
+<li>границы заданы авторами датасета, а не выбраны лабораторией;</li>
+<li>внутри сегмента пауз нет;</li>
+<li>между сегментами пауза остаётся;</li>
+<li>длина — от <strong>8 до 1 040</strong> точек, медиана — <strong>70</strong>;</li>
+<li>на весь сегмент одна метка <code>anomaly</code> (0/1);</li>
+<li>onset/offset внутри сегмента не размечены;</li>
+<li>сегмент принадлежит <strong>одному</strong> каналу.</li>
+</ul>
+<p>Сегмент — это <strong>единица анализа и разметки</strong>, а не метаданные.</p>
+<h3 id="23">2.3. Что такое метаданные</h3>
+<p>Метаданные описывают запись, но не являются сигналом:</p>
+<pre><code class="language-text">channel      — какой канал
+sampling     — 1 с или 5 с
+segment_id   — номер сегмента
+label        — метка сегмента
+train        — флаг принадлежности к train
+</code></pre>
+<p>18 чисел, которые подаются в модель, — другой объект.</p>
+<h3 id="24-cfg00">2.4. Признаки CFG00</h3>
+<p>Каждый сегмент сжимается в <strong>18 чисел</strong> — конфигурация <strong>CFG00</strong>, семейство <strong>F0</strong>:</p>
+<pre><code class="language-text">mean, var, std,
+len, duration, len_weighted, gaps_squared,
+n_peaks, smooth10_n_peaks, smooth20_n_peaks,
+var_div_duration, var_div_len,
+diff_peaks, diff2_peaks, diff_var, diff2_var,
+kurtosis, skew
+</code></pre>
+<p>Группы:</p>
+<ul>
+<li>распределение: <code>mean</code>, <code>var</code>, <code>std</code>, <code>kurtosis</code>, <code>skew</code>;</li>
+<li>длина и время: <code>len</code>, <code>duration</code>, <code>len_weighted</code>, <code>gaps_squared</code>;</li>
+<li>пики: <code>n_peaks</code>, <code>smooth10_n_peaks</code>, <code>smooth20_n_peaks</code>, <code>diff_peaks</code>, <code>diff2_peaks</code>;</li>
+<li>динамика и масштаб: <code>diff_var</code>, <code>diff2_var</code>, <code>var_div_duration</code>, <code>var_div_len</code>.</li>
+</ul>
+<p>Это <strong>производные признаки</strong>, а не сырые значения и не метаданные. Они вычисляются по точкам внутри одного сегмента.</p>
+<h3 id="25">2.5. Как всё подаётся</h3>
+<pre><code class="language-text">сырой канал: точки (time, value), с паузами
+        ↓
+нарезка по паузам: сегменты S1, S2, S3, ...
+        ↓
+внутри каждого сегмента считаются 18 агрегатов CFG00
+        ↓
+автоэнкодер получает вектор из 18 чисел
+</code></pre>
+<p>Важно:</p>
+<ul>
+<li>точки <strong>не сжимаются</strong> в одну точку; сегмент — это группа точек;</li>
+<li>паузы <strong>не удаляются и не интерполируются</strong>; они служат границами;</li>
+<li>18 чисел описывают <strong>один сегмент одного канала</strong>, а не канал целиком;</li>
+<li>модель не видит ни сырые значения, ни порядок точек внутри сегмента, ни другие каналы.</li>
+</ul>
+<hr />
+<h2 id="3">3. Почему задача изменилась</h2>
+<p>Исходная формулировка предполагала многомерный временной ряд:</p>
+<pre><code class="language-text">X ∈ R^(T × C): T моментов времени, C каналов одновременно
+</code></pre>
+<p>Фактическая структура OPSSAT-AD другая:</p>
+<ul>
+<li>один сегмент — один канал;</li>
+<li>одна метка на весь сегмент;</li>
+<li>нет onset/offset;</li>
+<li>две частоты, паузы, переменная длина;</li>
+<li>каналы не выровнены в общую матрицу <code>(T, C)</code>.</li>
+</ul>
+<p>Поэтому работа была сужена до <strong>segment-level feature anomaly detection</strong>:</p>
+<pre><code class="language-text">S — сегмент одного канала
+φ(S) ∈ R^18 — его признаки CFG00
+f_θ: R^18 → R^18 — автоэнкодер
+</code></pre>
+<p>Это <strong>смена единицы анализа</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Было</th>
+<th>Стало</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>вход <code>(T, C)</code></td>
+<td>вход <code>φ(S) ∈ R^18</code></td>
+</tr>
+<tr>
+<td>точка/окно</td>
+<td>сегмент</td>
+</tr>
+<tr>
+<td>метка точки/события</td>
+<td>одна метка на сегмент</td>
+</tr>
+<tr>
+<td>порядок времени сохраняется</td>
+<td>порядок агрегируется</td>
+</tr>
+<tr>
+<td>межканальная динамика</td>
+<td>отсутствует</td>
+</tr>
+<tr>
+<td>LSTM-AE по последовательности</td>
+<td>MLP-AE/VAE по 18 признакам</td>
+</tr>
+<tr>
+<td>point/event F1</td>
+<td>segment PR-AUC/ROC-AUC/F1</td>
+</tr>
+</tbody>
+</table>
+<p>Что сохранилось:</p>
+<ul>
+<li>обучение только на нормальных сегментах;</li>
+<li>метки не участвуют в обучении и калибровке;</li>
+<li>аномальность — по ошибке реконструкции;</li>
+<li>порог фиксируется на нормальной калибровке до открытия оценки.</li>
+</ul>
+<p>Что это значит: результат относится к <strong>сегментному признаковому автоэнкодеру</strong>, а не к сырому многомерному временному ряду. LSTM на одном 18-мерном векторе не делает модель последовательностной.</p>
+<hr />
+<h2 id="4">4. Автоэнкодер</h2>
+<h3 id="41">4.1. Идея</h3>
+<p>Автоэнкодер состоит из двух частей:</p>
+<pre><code class="language-text">x (18) → encoder → z (4) → decoder → x̂ (18)
+</code></pre>
+<ul>
+<li><strong>Encoder</strong> сжимает вход в компактное представление.</li>
+<li><strong>Latent space</strong> (<code>z</code>) — узкое горлышко, 4 числа.</li>
+<li><strong>Decoder</strong> восстанавливает вход из этих 4 чисел.</li>
+<li>Модель обучается минимизировать ошибку восстановления.</li>
+</ul>
+<p>Смысл узкого горлышка: модель не может просто скопировать вход. Она вынуждена выучить компактные закономерности нормальных данных. Нормальный сегмент восстанавливается хорошо; аномальный — плохо, потому что его структура не была выучена.</p>
+<h3 id="42-latent-space">4.2. Latent space</h3>
+<p><strong>Latent space</strong> — 4 выученные координаты, в которых encoder представляет сегмент; это внутреннее представление модели.</p>
+<p>Например, одна координата может коррелировать с уровнем сигнала, другая — с разбросом, третья — с «изрезанностью», интерпретация как датчика не предполагается. Это внутреннее представление модели.</p>
+<h3 id="43-vae">4.3. VAE</h3>
+<p><strong>Вариационный автоэнкодер (VAE)</strong> отличается тем, что encoder выдаёт не одну точку <code>z</code>, а распределение:</p>
+<pre><code class="language-text">encoder → μ (4 числа), log σ² (4 числа)
+z = μ + σ ⊙ ε,   ε ~ N(0, I)
+</code></pre>
+<ul>
+<li><code>μ</code> — центр;</li>
+<li><code>σ</code> — разброс;</li>
+<li><code>ε</code> — случайный шум;</li>
+<li><code>z</code> — случайная выборка из распределения.</li>
+</ul>
+<p>Приём <code>z = μ + σ ⊙ ε</code> называется <strong>reparameterization trick</strong>: он позволяет обучать сеть через случайную выборку.</p>
+<p>Функция потерь:</p>
+<pre><code class="language-text">MSE(x, x̂) + β · KL(q(z|x) || N(0, I))
+</code></pre>
+<ul>
+<li><code>MSE</code> — качество восстановления;</li>
+<li><code>KL</code> — регулярization: заставляет распределение <code>z</code> быть близким к нормальному;</li>
+<li><code>β</code> — вес KL. В A7-L4 <code>β = 1</code>.</li>
+</ul>
+<p>Зачем KL: latent space становится гладким и заполненным, модель меньше запоминает обучающие примеры и лучше обобщает.</p>
+<h3 id="44-a7-l4">4.4. Победившая архитектура A7-L4</h3>
+<pre><code class="language-text">Input 18
+  → Linear 24
+  → latent 4: μ и log σ²
+  → z = μ + σ ⊙ ε
+  → Linear 24
+  → Output 18
+</code></pre>
+<p>Параметры:</p>
+<ul>
+<li><strong>1 226</strong> параметров;</li>
+<li>loss: <code>MSE + KL</code>, <code>β = 1</code>;</li>
+<li>обучение: до 200 эпох, batch 64, Adam, lr <code>1e-3</code>;</li>
+<li>early stopping: patience 20 по ошибке на 121 нормальном калибровочном сегменте;</li>
+<li>обучение только на <strong>1 014</strong> нормальных сегментах.</li>
+</ul>
+<hr />
+<h2 id="5">5. Как считается аномальность</h2>
+<p>Для сегмента <code>S</code>:</p>
+<pre><code class="language-text">x = φ(S) ∈ R^18
+x̂ = f_θ(x)
+r_j = x_j − x̂_j
+score(S) = max_j |r_j| / σ_j
+</code></pre>
+<ul>
+<li><code>r_j</code> — остаток по признаку <code>j</code>;</li>
+<li><code>σ_j</code> — масштаб остатка, оценённый на нормальной калибровке;</li>
+<li><code>max</code> — потому что аномалия может затронуть только один признак; усреднение его размывает;</li>
+<li>деление на <code>σ_j</code> — потому что признаки имеют разные масштабы.</li>
+</ul>
+<p>Порог:</p>
+<pre><code class="language-text">threshold = 98-й перцентиль score на 121 нормальном калибровочном сегменте
+решение: score &gt; threshold
+</code></pre>
+<p>Это <strong>q0.98</strong>: 98% нормальных калибровочных сегментов имеют score ниже порога. Порог фиксируется до открытия оценочного среза.</p>
+<hr />
+<h2 id="6">6. Эксперимент</h2>
+<p>Сравниваются:</p>
+<ul>
+<li><strong>13 вариантов автоэнкодера</strong> (A0–A7, включая VAE, denoising, sparse, residual);</li>
+<li><strong>16 конфигураций baseline</strong> в 7 семействах: Robust Z, PCA, Mahalanobis, kNN, LOF, Isolation Forest, One-Class SVM;</li>
+<li><strong>39 запусков AE</strong>: 13 архитектур × 3 seed’а (42/123/456);</li>
+<li>всего <strong>55 кандидатов</strong> на одном замороженном срезе.</li>
+</ul>
+<p>Разбиение:</p>
+<table>
+<thead>
+<tr>
+<th>Часть</th>
+<th style="text-align: right;">Сегментов</th>
+<th>Роль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train normal</td>
+<td style="text-align: right;">1 014</td>
+<td>обучение AE, scaler, baseline</td>
+</tr>
+<tr>
+<td>Calibration normal</td>
+<td style="text-align: right;">121</td>
+<td><code>σ_j</code>, порог q0.98, early stopping</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td style="text-align: right;">254</td>
+<td>119 нормальных + 135 аномальных</td>
+</tr>
+<tr>
+<td>Holdout</td>
+<td style="text-align: right;">392</td>
+<td>не используется</td>
+</tr>
+</tbody>
+</table>
+<p>Все модели получают одну и ту же матрицу 18 признаков и один и тот же scaler, обученный только на train.</p>
+<hr />
+<h2 id="7">7. Результаты</h2>
+<h3 id="71-f1">7.1. Лидер по F1</h3>
+<p><strong>A7-L4__s123</strong>:</p>
+<ul>
+<li>F1@q0.98 = <strong>0.670</strong>;</li>
+<li>recall = <strong>0.504</strong>;</li>
+<li>precision = <strong>1.000</strong>;</li>
+<li>FPR = <strong>0.000</strong>;</li>
+<li>PR-AUC = 0.859;</li>
+<li>ROC-AUC = 0.800.</li>
+</ul>
+<p>Confusion matrix:</p>
+<pre><code class="language-text">TP = 68   FP = 0
+FN = 67   TN = 119
+</code></pre>
+<p>Лучший baseline по F1 — <strong>B4-lof35</strong>: F1 0.319, recall 0.193, precision 0.929.</p>
+<p>Прямое сравнение A7-L4__s123 с B4-lof35:</p>
+<ul>
+<li>ΔF1 = <strong>+0.351</strong>, 95% CI <strong>[0.285; 0.424]</strong>;</li>
+<li>ΔPR-AUC = <strong>+0.069</strong>, 95% CI <strong>[0.033; 0.102]</strong>.</li>
+</ul>
+<p>Оба интервала не включают ноль.</p>
+<h3 id="72">7.2. Другие лидеры</h3>
+<ul>
+<li><strong>A2__s42</strong> — лучший AE по ранжированию: PR-AUC 0.909, ROC-AUC 0.886.</li>
+<li><strong>A4__s42</strong> — самый стабильный: PR-AUC 0.896 ± 0.005.</li>
+<li><strong>B4-lof10</strong> — лучший baseline по PR-AUC: 0.814.</li>
+<li><strong>B1-pca12</strong> — лучший baseline по ROC-AUC: 0.821.</li>
+</ul>
+<h3 id="73">7.3. Парные сравнения</h3>
+<ul>
+<li>AE выигрывает у baseline <strong>91/91</strong> по PR-AUC;</li>
+<li><strong>90/91</strong> по ROC-AUC;</li>
+<li><strong>69/78</strong> по F1;</li>
+<li>все 9 поражений по F1 — против B4-lof10.</li>
+</ul>
+<hr />
+<h2 id="8">8. Метрики</h2>
+<h3 id="81-precision-recall-f1">8.1. Precision, recall, F1</h3>
+<pre><code class="language-text">Precision = TP / (TP + FP)
+Recall    = TP / (TP + FN)
+F1        = 2 · Precision · Recall / (Precision + Recall)
+</code></pre>
+<ul>
+<li><strong>Precision</strong> — какая доля тревог была настоящей аномалией.</li>
+<li><strong>Recall</strong> — какую долю аномалий поймали.</li>
+<li><strong>F1</strong> — гармоническое среднее precision и recall.</li>
+</ul>
+<h3 id="82-fpr">8.2. FPR</h3>
+<pre><code class="language-text">FPR = FP / (FP + TN)
+</code></pre>
+<p>FPR считает только ложные тревоги на нормальных сегментах. Он <strong>не учитывает пропущенные аномалии</strong> (<code>FN</code>).</p>
+<h3 id="83-pr-auc-roc-auc">8.3. PR-AUC и ROC-AUC</h3>
+<ul>
+<li><strong>PR-AUC</strong> — качество ранжирования при разной доле аномалий; чувствительна к дисбалансу.</li>
+<li><strong>ROC-AUC</strong> — вероятность, что случайная аномалия получит score выше случайной нормы; не зависит от порога.</li>
+</ul>
+<p>F1 зависит от порога, PR-AUC и ROC-AUC — от порядка score.</p>
+<h3 id="84-f1-067-fpr-0">8.4. Почему F1 ≈ 0.67 при FPR = 0</h3>
+<p>Противоречия здесь нет.</p>
+<p>У A7-L4:</p>
+<pre><code class="language-text">TP = 68
+FP = 0
+FN = 67
+TN = 119
+</code></pre>
+<ul>
+<li><code>FPR = 0 / 119 = 0</code> — ни одной ложной тревоги на нормальных;</li>
+<li><code>Precision = 68 / 68 = 1.0</code>;</li>
+<li><code>Recall = 68 / 135 = 0.504</code>;</li>
+<li><code>F1 = 2 · 1 · 0.504 / 1.504 = 0.670</code>.</li>
+</ul>
+<p>F1 низкий не из-за ложных тревог, а из-за <strong>67 пропущенных аномалий</strong>. Высокий порог купил precision = 1 ценой recall = 0.5.</p>
+<p>При 119 нормальных сегментах «FPR = 0» — это оценка. Правило трёх даёт верхнюю 95% границу около <code>3 / 119 ≈ 2.5%</code>; истинный FPR может быть выше нуля.</p>
+<hr />
+<h2 id="9">9. Ограничения</h2>
+<ol>
+<li><strong>Один замороженный срез.</strong> 254 сегмента; перенос на другие периоды и каналы не проверялся.</li>
+<li><strong>Сегменты коррелированы.</strong> Соседние фрагменты могут пересекаться по времени; bootstrap-интервалы условные и оптимистичные.</li>
+<li><strong>254 сегмента — мало для тонких различий.</strong> 135 аномалий; стандартная ошибка recall около 4–5 п.п., у F1 — больше.</li>
+<li><strong>55 кандидатов на одном срезе.</strong> Победитель может быть частично «выигран» на удаче; это winner’s curse.</li>
+<li><strong>Seed-разброс.</strong> A7-L4 F1 по seed’ам 0.256–0.670; 0.670 — лучший запуск, не свойство архитектуры.</li>
+<li><strong>Сдвиг калибровки.</strong> Score на оценке выше, чем на калибровке; q0.98 становится консервативным.</li>
+<li><strong>Малые каналы.</strong> В CADC0886 и CADC0890 только аномальные сегменты; channel-level метрики там не определены.</li>
+<li><strong>Вырожденные baseline.</strong> B0 Robust Z и B6 One-Class SVM имеют технические дефекты (огромный порог / ноль алертов).</li>
+</ol>
+<hr />
+<h2 id="10">10. Что можно и нельзя утверждать</h2>
+<p>Можно:</p>
+<blockquote>
+<p>«На замороженном срезе OPSSAT-AD сегментный признаковый автоэнкодер, обученный только на нормальных сегментах, показал F1 0.670 при precision 1.0 и recall 0.504; A7-L4__s123 превзошёл лучший baseline по F1 на 0.351 с 95% CI [0.285; 0.424]».</p>
+</blockquote>
+<p>Нельзя:</p>
+<blockquote>
+<p>«A7-L4 — доказанно лучшая архитектура»;<br />
+«Модель решает задачу сырых многомерных временных рядов»;<br />
+«Модель детектирует любые аномалии»;<br />
+«FPR = 0 означает отсутствие ошибок»;<br />
+«Результат обобщается на другие спутники и периоды».</p>
+</blockquote>
+<p>Правильная формулировка:</p>
+<blockquote>
+<p>«Это сегментный признаковый AE: вход — 18 агрегатов одного сегмента одного канала, а не сырой <code>(T,C)</code>-ряд. Поэтому работа подтверждает эффективность сегментного признакового подхода, но не end-to-end MTS-детектора».</p>
+</blockquote>
+<hr />
+<h2 id="11">11. Защита в одном абзаце</h2>
+<blockquote>
+<p>«Работа решает задачу обнаружения аномалий в телеметрии на уровне сегментов. Каждый сегмент — непрерывный фрагмент одного канала, размеченный одной меткой; он описывается 18 признаками CFG00. Автоэнкодер обучается только на 1 014 нормальных сегментах, восстанавливает 18-мерный вектор и оценивает аномальность по стандартизованной ошибке реконструкции. Порог q0.98 фиксируется на 121 нормальном калибровочном сегменте до открытия оценки. На замороженном срезе 254 сегментов лучший запуск A7-L4__s123 дал F1 0.670 против 0.319 у лучшего baseline; при этом разброс по seed’ам 0.256–0.670, поэтому это лучший запуск на данном срезе, а не доказанно лучшая архитектура. Работа сознательно сужена до сегментного признакового AE; сырой многомерный временной ряд — отдельная задача».</p>
+</blockquote>
+<hr />
+<h2 id="12">12. Глоссарий</h2>
+<table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Канал</strong></td>
+<td>одна измеряемая величина во времени</td>
+</tr>
+<tr>
+<td><strong>Временная точка</strong></td>
+<td>одно измерение <code>(time, value)</code></td>
+</tr>
+<tr>
+<td><strong>Сегмент</strong></td>
+<td>непрерывный фрагмент одного канала между паузами</td>
+</tr>
+<tr>
+<td><strong>CFG00</strong></td>
+<td>18 производных признаков сегмента</td>
+</tr>
+<tr>
+<td><strong>Автоэнкодер</strong></td>
+<td>модель encoder → latent → decoder, обучаемая восстанавливать вход</td>
+</tr>
+<tr>
+<td><strong>Encoder</strong></td>
+<td>часть, сжимающая вход в latent</td>
+</tr>
+<tr>
+<td><strong>Decoder</strong></td>
+<td>часть, восстанавливающая вход из latent</td>
+</tr>
+<tr>
+<td><strong>Latent space</strong></td>
+<td>узкое представление внутри AE; 4 числа у A7-L4</td>
+</tr>
+<tr>
+<td><strong>Reconstruction error</strong></td>
+<td>ошибка восстановления <code>x̂</code> относительно <code>x</code></td>
+</tr>
+<tr>
+<td><strong>VAE</strong></td>
+<td>автоэнкодер, работающий с распределением в latent</td>
+</tr>
+<tr>
+<td><strong>KL</strong></td>
+<td>штраф за отклонение latent-распределения от нормального</td>
+</tr>
+<tr>
+<td><strong>q0.98</strong></td>
+<td>98-й перцентиль нормальных калибровочных score</td>
+</tr>
+<tr>
+<td><strong>PR-AUC</strong></td>
+<td>площадь под precision-recall кривой</td>
+</tr>
+<tr>
+<td><strong>ROC-AUC</strong></td>
+<td>площадь под ROC-кривой</td>
+</tr>
+<tr>
+<td><strong>F1</strong></td>
+<td>гармоническое среднее precision и recall</td>
+</tr>
+<tr>
+<td><strong>FPR</strong></td>
+<td>доля ложных тревог среди нормальных</td>
+</tr>
+<tr>
+<td><strong>Bootstrap</strong></td>
+<td>ресэмплинг для оценки неопределённости</td>
+</tr>
+<tr>
+<td><strong>Seed</strong></td>
+<td>фиксация случайности для воспроизводимости</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="13">13. Ключевые числа</h2>
+<table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th style="text-align: right;">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Каналов</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Временных точек</td>
+<td style="text-align: right;">303 493</td>
+</tr>
+<tr>
+<td>Сегментов</td>
+<td style="text-align: right;">2 123</td>
+</tr>
+<tr>
+<td>Нормальных сегментов</td>
+<td style="text-align: right;">1 689</td>
+</tr>
+<tr>
+<td>Аномальных сегментов</td>
+<td style="text-align: right;">434</td>
+</tr>
+<tr>
+<td>Признаков CFG00</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>Train normal</td>
+<td style="text-align: right;">1 014</td>
+</tr>
+<tr>
+<td>Calibration normal</td>
+<td style="text-align: right;">121</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td style="text-align: right;">254 (119 N + 135 A)</td>
+</tr>
+<tr>
+<td>Вариантов AE</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Baseline-конфигураций</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Запусков AE</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>Кандидатов всего</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>A7-L4__s123 F1</td>
+<td style="text-align: right;">0.670</td>
+</tr>
+<tr>
+<td>A7-L4__s123 recall</td>
+<td style="text-align: right;">0.504</td>
+</tr>
+<tr>
+<td>A7-L4__s123 precision</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td>A7-L4__s123 FPR</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>B4-lof35 F1</td>
+<td style="text-align: right;">0.319</td>
+</tr>
+<tr>
+<td>A2__s42 PR-AUC</td>
+<td style="text-align: right;">0.909</td>
+</tr>
+<tr>
+<td>A2__s42 ROC-AUC</td>
+<td style="text-align: right;">0.886</td>
+</tr>
+<tr>
+<td>A4__s42 PR-AUC</td>
+<td style="text-align: right;">0.896 ± 0.005</td>
+</tr>
+</tbody>
+</table>
+<footer class="doc-footer">
+  Источник: <code>docs/lab5_likbez_full.md</code>. Версия HTML сгенерирована из Markdown без изменения содержания.
+</footer>
+</main>
+</body>
+</html>

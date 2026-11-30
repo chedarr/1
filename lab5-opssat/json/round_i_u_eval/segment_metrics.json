@@ -1,0 +1,338 @@
+{
+  "artifact": "round_i_u_eval_segment_metrics",
+  "stage": "Stage-I-U-Eval-v1.0",
+  "created_at_utc": "2026-11-16T19:59:35.155327Z",
+  "result_status": "development_diagnostic",
+  "comparable_to_lab5": false,
+  "level": "segment",
+  "n_segments": 254,
+  "n_anomalous": 135,
+  "n_normal": 119,
+  "primary": {
+    "n": 254,
+    "n_positive": 135,
+    "n_negative": 119,
+    "confusion": {
+      "tp": 11,
+      "fp": 0,
+      "tn": 119,
+      "fn": 124
+    },
+    "precision": 1.0,
+    "precision_ci95_clopper_pearson": [
+      0.715086,
+      1.0
+    ],
+    "recall": 0.081481,
+    "recall_ci95_clopper_pearson": [
+      0.041378,
+      0.141115
+    ],
+    "f1": 0.150685,
+    "f0_5": 0.307263,
+    "f2": 0.099819,
+    "pr_auc_average_precision": 0.870986,
+    "roc_auc": 0.842639,
+    "false_positive_rate": 0.0,
+    "false_positive_rate_ci95_clopper_pearson": [
+      0.0,
+      0.030523
+    ],
+    "accuracy": 0.511811,
+    "alerts": 11,
+    "alert_rate": 0.043307,
+    "config": "frozen_candidate_primary_s42_A",
+    "model": "BASE-F0-MSE-18-20-12-20-18",
+    "model_seed": 42,
+    "scoring": "max_abs_standardized_residual",
+    "threshold": 6.542064544518901,
+    "threshold_method": "quantile_q0.98",
+    "alpha": 0.020000000000000018,
+    "alpha_cal_empirical": 0.024793388429752067,
+    "decision_rule": "score > threshold",
+    "result_status": "development_diagnostic",
+    "label_usage": "post-prediction only"
+  },
+  "score_distributions": {
+    "anomalous": {
+      "n": 135,
+      "mean": 3.272387,
+      "std": 3.526435,
+      "min": 0.194957,
+      "max": 31.41337,
+      "median": 2.792441,
+      "iqr": 3.045509,
+      "quantiles": {
+        "0.05": 0.534706,
+        "0.25": 0.98958,
+        "0.5": 2.792441,
+        "0.75": 4.035089,
+        "0.95": 8.909857
+      }
+    },
+    "normal": {
+      "n": 119,
+      "mean": 0.881086,
+      "std": 0.796451,
+      "min": 0.063644,
+      "max": 5.095993,
+      "median": 0.804662,
+      "iqr": 0.440874,
+      "quantiles": {
+        "0.05": 0.185093,
+        "0.25": 0.500516,
+        "0.5": 0.804662,
+        "0.75": 0.94139,
+        "0.95": 2.017614
+      }
+    },
+    "all": {
+      "n": 254,
+      "mean": 2.152053,
+      "std": 2.886285,
+      "min": 0.063644,
+      "max": 31.41337,
+      "median": 0.959492,
+      "iqr": 2.294826,
+      "quantiles": {
+        "0.05": 0.227864,
+        "0.25": 0.770541,
+        "0.5": 0.959492,
+        "0.75": 3.065367,
+        "0.95": 6.135369
+      }
+    },
+    "threshold": 6.542064544518901,
+    "normal_exceedance_rate": 0.0,
+    "anomalous_exceedance_rate": 0.081481,
+    "margin_anomalous": {
+      "n": 135,
+      "mean": -3.269678,
+      "std": 3.526435,
+      "min": -6.347108,
+      "max": 24.871306,
+      "median": -3.749624,
+      "iqr": 3.045509,
+      "quantiles": {
+        "0.05": -6.007358,
+        "0.25": -5.552485,
+        "0.5": -3.749624,
+        "0.75": -2.506976,
+        "0.95": 2.367793
+      }
+    },
+    "margin_normal": {
+      "n": 119,
+      "mean": -5.660979,
+      "std": 0.796451,
+      "min": -6.47842,
+      "max": -1.446072,
+      "median": -5.737403,
+      "iqr": 0.440874,
+      "quantiles": {
+        "0.05": -6.356972,
+        "0.25": -6.041548,
+        "0.5": -5.737403,
+        "0.75": -5.600674,
+        "0.95": -4.52445
+      }
+    },
+    "calibration_half_normal": {
+      "n": 121,
+      "score_distribution": {
+        "n": 121,
+        "mean": 1.083607,
+        "std": 1.328854,
+        "min": 0.053761,
+        "max": 8.890038,
+        "median": 0.89051,
+        "iqr": 0.403442,
+        "quantiles": {
+          "0.05": 0.187051,
+          "0.25": 0.581918,
+          "0.5": 0.89051,
+          "0.75": 0.98536,
+          "0.95": 2.550703
+        }
+      },
+      "exceedances_at_threshold": 3,
+      "exceedance_rate": 0.024793,
+      "note": "in-sample side of the frozen fit; shown for reference only"
+    }
+  },
+  "detected_anomalous_share": 0.081481,
+  "missed_anomalous_share": 0.918519,
+  "false_positive_share_of_normals": 0.0,
+  "invalid_missing": {
+    "n_non_finite_scores": 0,
+    "n_missing_features": 0,
+    "n_infinite_features": 0,
+    "n_duplicate_segment_ids": 0,
+    "n_segments_without_labels": 0,
+    "sigma_floor_hits": 0,
+    "n_features_retained": 18,
+    "n_features_dropped": 0
+  },
+  "label_checks": {
+    "checks": {
+      "eval_anomalous_all_labelled_1": true,
+      "eval_normal_all_labelled_0": true,
+      "no_missing_labels": true,
+      "labels_match_contract_roles": true
+    },
+    "all_pass": true
+  },
+  "frozen_rule_stability": {
+    "summary": {
+      "n_scenarios": 6,
+      "f2_mean": 0.323531,
+      "f2_min": 0.081967,
+      "f2_max": 0.582524,
+      "recall_mean": 0.288889,
+      "recall_min": 0.066667,
+      "recall_max": 0.533333,
+      "fpr_mean": 0.023416,
+      "fpr_min": 0.0,
+      "fpr_max": 0.049587,
+      "note": "Secondary, label-blind sensitivity block over the six frozen primary role-split fits (3 seeds x 2 directions). Not used to choose the primary configuration and not an ensemble."
+    },
+    "rows": [
+      {
+        "scenario_id": "primary_s42_A",
+        "model_seed": 42,
+        "n_eval_normal": 119,
+        "n_eval_anomalous": 135,
+        "threshold": 6.542064544518901,
+        "tp": 11,
+        "fp": 0,
+        "fn": 124,
+        "tn": 119,
+        "precision": 1.0,
+        "recall": 0.081481,
+        "f1": 0.150685,
+        "f2": 0.099819,
+        "pr_auc_average_precision": 0.870986,
+        "roc_auc": 0.842639,
+        "false_positive_rate": 0.0,
+        "is_primary_evaluation_config": true
+      },
+      {
+        "scenario_id": "primary_s42_B",
+        "model_seed": 42,
+        "n_eval_normal": 121,
+        "n_eval_anomalous": 135,
+        "threshold": 5.692939975888732,
+        "tp": 57,
+        "fp": 6,
+        "fn": 78,
+        "tn": 115,
+        "precision": 0.904762,
+        "recall": 0.422222,
+        "f1": 0.575758,
+        "f2": 0.472637,
+        "pr_auc_average_precision": 0.844981,
+        "roc_auc": 0.827977,
+        "false_positive_rate": 0.049587,
+        "is_primary_evaluation_config": false
+      },
+      {
+        "scenario_id": "primary_s123_A",
+        "model_seed": 123,
+        "n_eval_normal": 121,
+        "n_eval_anomalous": 135,
+        "threshold": 4.563435763913804,
+        "tp": 72,
+        "fp": 6,
+        "fn": 63,
+        "tn": 115,
+        "precision": 0.923077,
+        "recall": 0.533333,
+        "f1": 0.676056,
+        "f2": 0.582524,
+        "pr_auc_average_precision": 0.869484,
+        "roc_auc": 0.88393,
+        "false_positive_rate": 0.049587,
+        "is_primary_evaluation_config": false
+      },
+      {
+        "scenario_id": "primary_s123_B",
+        "model_seed": 123,
+        "n_eval_normal": 119,
+        "n_eval_anomalous": 135,
+        "threshold": 6.749941559408599,
+        "tp": 9,
+        "fp": 0,
+        "fn": 126,
+        "tn": 119,
+        "precision": 1.0,
+        "recall": 0.066667,
+        "f1": 0.125,
+        "f2": 0.081967,
+        "pr_auc_average_precision": 0.884757,
+        "roc_auc": 0.885839,
+        "false_positive_rate": 0.0,
+        "is_primary_evaluation_config": false
+      },
+      {
+        "scenario_id": "primary_s456_A",
+        "model_seed": 456,
+        "n_eval_normal": 119,
+        "n_eval_anomalous": 135,
+        "threshold": 6.527531836383019,
+        "tp": 15,
+        "fp": 0,
+        "fn": 120,
+        "tn": 119,
+        "precision": 1.0,
+        "recall": 0.111111,
+        "f1": 0.2,
+        "f2": 0.135135,
+        "pr_auc_average_precision": 0.893739,
+        "roc_auc": 0.874759,
+        "false_positive_rate": 0.0,
+        "is_primary_evaluation_config": false
+      },
+      {
+        "scenario_id": "primary_s456_B",
+        "model_seed": 456,
+        "n_eval_normal": 121,
+        "n_eval_anomalous": 135,
+        "threshold": 4.481112828157977,
+        "tp": 70,
+        "fp": 5,
+        "fn": 65,
+        "tn": 116,
+        "precision": 0.933333,
+        "recall": 0.518519,
+        "f1": 0.666667,
+        "f2": 0.569106,
+        "pr_auc_average_precision": 0.867354,
+        "roc_auc": 0.865075,
+        "false_positive_rate": 0.041322,
+        "is_primary_evaluation_config": false
+      }
+    ]
+  },
+  "calibration_partition_sensitivity": {
+    "description": "The frozen rule's sigma and threshold are fitted on a normal calibration half. The mirrored half of the same 240 validation normals is an equally frozen alternative fit; comparing them shows how much the operating point moves.",
+    "primary_scenario": "primary_s42_A",
+    "mirror_scenario": "primary_s42_B",
+    "sigma_ratio_B_over_A": {
+      "min": 0.315007,
+      "median": 0.711112,
+      "max": 0.937147,
+      "max_feature": "F0.skew",
+      "n_features_over_2x": 0,
+      "n_features_under_0_5x": 2
+    },
+    "threshold_A": 6.542064544518901,
+    "threshold_B": 5.692939975888732,
+    "recall_A": 0.081481,
+    "recall_B": 0.422222,
+    "fpr_A": 0.0,
+    "fpr_B": 0.049587,
+    "note": "This is a stability statement, not a second candidate: no configuration is chosen from these numbers."
+  },
+  "prediction_sha256": "99f6fe348cc29108896d79afa7d27ee4173a8cd16fe54e4c5c14c3e1406abe88",
+  "scores_sha256": "7df726e6e84ef4f8c78de71f5433eca97113184ae96d749fddea6750601bdca1"
+}

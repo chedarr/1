@@ -1,0 +1,11 @@
+{
+  "artifact": "frozen_scoring",
+  "stage": "D",
+  "comparable_to_lab5": false,
+  "score_formula": "mean((x_scaled - x_hat_scaled)**2) over 18 features",
+  "score_level": "segment",
+  "aggregation": "mean_over_18_features",
+  "score_space": "StandardScaler-transformed space",
+  "same_score_for_threshold_and_holdout": true,
+  "threshold_uses_same_score": true
+}

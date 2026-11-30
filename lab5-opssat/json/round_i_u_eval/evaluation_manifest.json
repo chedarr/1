@@ -1,0 +1,110 @@
+{
+  "artifact": "round_i_u_eval_evaluation_manifest",
+  "stage": "Stage-I-U-Eval-v1.0",
+  "created_at_utc": "2026-11-16T19:59:35.057161Z",
+  "result_status": "development_diagnostic",
+  "written_before_inference": true,
+  "written_before_labels_loaded": true,
+  "comparable_to_lab5": false,
+  "design": {
+    "frozen_candidate_dir": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised",
+    "branch": "unsupervised_branch",
+    "model": "BASE-F0-MSE-18-20-12-20-18",
+    "model_seed": 42,
+    "frozen_scenario_id": "primary_s42_A",
+    "selection_rule_for_scenario": "primary_s42_A is the first per-scenario fit recorded in frozen_threshold_object.json; seed 42 is the frozen run's PRIMARY_SEED and 'A' is the frozen calibration->evaluation orientation (cal=A, eval=B). The choice is label-blind and uses frozen artifacts only.",
+    "scoring": "max_abs_standardized_residual",
+    "score_formula": "max_j |e_j| / sigma_j",
+    "threshold": 6.542064544518901,
+    "threshold_method": "quantile_q0.98 (np.quantile, method=linear)",
+    "alpha": 0.020000000000000018,
+    "alpha_cal_empirical": 0.024793388429752067,
+    "decision_rule": "prediction = score > frozen_threshold",
+    "calibration_partition": {
+      "role": "frozen normal calibration half A",
+      "n": 121,
+      "ids_sha256": "e3ddf2e01d9c4b1c8b892378c92251aaf6452c7a3da51aa30452148198c4fedd",
+      "used_for": [
+        "sigma (per-feature residual scale)",
+        "q0.98 threshold"
+      ],
+      "used_for_model_training": false
+    },
+    "evaluation_partition": {
+      "role": "complementary validation evaluation half B + validation anomalous segments",
+      "normal": {
+        "n": 119,
+        "ids_sha256": "4bdf2c8840cbad41047df65f63efa15e147c7276eebc122908327989d2c8d1d5"
+      },
+      "anomalous": {
+        "n": 135,
+        "ids_sha256": "201abfe5431e2954dc9e738380e74c815cb3484305b5744597af06c53d5581e3"
+      },
+      "total": 254,
+      "ids_sha256": "0810bfafc5772a563ef8035d521ce3fc3aa1e0ba0f3b5cd9799a290ac977427a"
+    },
+    "not_used_for_calibration": {
+      "evaluation_normals": true,
+      "evaluation_anomalous": true,
+      "note": "The evaluation normals were not used for this threshold/sigma fit. They did participate, as normal-only unlabeled segments, in the frozen run's 30-scenario selection evidence; see limitations."
+    },
+    "point_level_metrics": {
+      "status": "not_applicable",
+      "reason": "The frozen model is a segment-level feature autoencoder over 18 aggregate features; it produces no timestep-level residuals, so point-level (timestep) metrics cannot be computed without inventing a scoring rule."
+    },
+    "bootstrap": {
+      "primary_unit": "segment (frozen Stage A block rule yields singleton blocks)",
+      "sensitivity_unit": "coarse contiguous per-channel temporal chunk",
+      "reason": "The frozen Stage A rule merges only overlapping/touching intervals; no such pairs exist, so the declared independence unit is the segment. The coarser chunk bootstrap is a sensitivity check for residual temporal dependence.",
+      "n_resamples": 1000,
+      "seed": 42,
+      "ci": "percentile 95%",
+      "paired": true,
+      "independence_confirmed": false,
+      "conditional": true
+    }
+  },
+  "overlap_and_exclusion_checks": {
+    "checks": {
+      "eval_normal_in_contract_validation_normal": true,
+      "eval_anomalous_in_contract_validation_anomalous": true,
+      "eval_normal_disjoint_from_calibration_half": true,
+      "eval_disjoint_from_train_normal": true,
+      "eval_disjoint_from_anomalous_train": true,
+      "eval_disjoint_from_mode_b": true,
+      "eval_disjoint_from_cadc0884": true,
+      "eval_disjoint_from_holdout": true,
+      "eval_ids_subset_of_contract_validation": true,
+      "calibration_half_in_contract_validation_normal": true,
+      "no_duplicate_eval_ids": true,
+      "eval_normal_count_119": true,
+      "eval_anomalous_count_135": true
+    },
+    "all_pass": true,
+    "failed_checks": [],
+    "vacuous_checks": [
+      "eval_disjoint_from_holdout"
+    ],
+    "holdout_id_level_test_available": false,
+    "holdout_note": "Holdout IDs are withheld in the frozen manifest, so `eval_disjoint_from_holdout` is vacuously true and is not used as evidence. The substantive guarantee is that the evaluation set is a subset of the Stage B contract validation lists and no other segment IDs are written to outputs."
+  },
+  "holdout_usage": {
+    "loaded": false,
+    "scored": false,
+    "ids_written_to_outputs": false,
+    "used_in_evaluation_selection": false,
+    "ids_withheld_in_frozen_manifest": true,
+    "holdout_count": 392,
+    "holdout_flags": {
+      "used": false,
+      "features_read": false,
+      "labels_read": false
+    }
+  },
+  "label_usage": {
+    "loaded_at_manifest_time": false,
+    "intended_use": "post-prediction metrics only",
+    "forbidden_use": "any decision, threshold, score or selection"
+  },
+  "pass": true
+}

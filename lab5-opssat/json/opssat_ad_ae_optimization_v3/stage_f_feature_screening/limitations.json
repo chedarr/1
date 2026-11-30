@@ -1,0 +1,21 @@
+{
+  "artifact": "stage_f_limitations",
+  "stage": "Stage-F-Nested-Feature-Screening-v1.0",
+  "created_at_utc": "2026-11-16T14:18:52.825480Z",
+  "comparable_to_lab5": false,
+  "temporal_adjacency_disclosed": true,
+  "n_limitations": 8,
+  "limitations": [
+    "Nested folds are interleaved at temporal-block level, not chronological. Inner-validation segments can be temporally adjacent to inner-train segments (small gap, zero interval overlap). Counts are disclosed in inner_fold_input_audit.json; this is a split-design property inherited from the existing nested split and was not changed.",
+    "Per-channel positive support is thin: several channels have zero anomalous segments in some inner folds. Those channels are kept and their PR-AUC/ROC-AUC/F2 are null with a reason; channel macro averages therefore use fewer channels in some folds (n_defined_* fields in channel_metrics.json).",
+    "F5.kurtosis and F5.skew duplicate F0.kurtosis and F0.skew semantically (identical values, separate columns). They were not pre-excluded because the spec forbids pre-exclusion, so F5 configs contain two redundant dimensions each.",
+    "F4 spectral features are undefined for segments shorter than 16 samples (availability_flag=0) and are median-imputed per fold; this is the only source of missing values in the raw feature matrix.",
+    "The 135 anomalous segments are partitioned across inner folds (about 1/3 scored per fold, the rest sit in inner-train and are excluded from gradients). Absolute metric levels are therefore fold-dependent and small differences between configs are within fold noise.",
+    "Screening compares feature representations only. No baseline (AE-B3/R0 or other) was run, so results are not comparable to Lab 5 (`comparable_to_lab5=false`).",
+    "Selection is based on 3 seeds x 12 inner folds. With 36 observations per finalist, differences below roughly one standard deviation should be treated as ties; the `unstable` flag records whether the top two finalists are within 0.01 Point F2.",
+    "The AE bottleneck is fixed at 12 latent dimensions while the input width ranges from 18 to 65. Wider feature sets are compressed more aggressively by the same architecture, so part of the drop for added groups reflects fixed model capacity rather than feature uselessness. This is a screening limitation, not evidence that F1-F6 carry no information."
+  ],
+  "failed_runs": [],
+  "n_failed_runs": 0,
+  "failed_runs_note": "Complete list of errored runs; empty list means every planned run succeeded."
+}

@@ -1,0 +1,15 @@
+{
+  "names": [
+    "dec1.bias",
+    "dec1.weight",
+    "dec2.bias",
+    "dec2.weight",
+    "enc1.bias",
+    "enc1.weight",
+    "enc2.bias",
+    "enc2.weight"
+  ],
+  "serialization": "canonical_T21",
+  "sha256": "c02ab43994555cc4ad932ae1f4cea7947e9b2903da5edc09c65ee779ba71e95d",
+  "tensor_count": 8
+}

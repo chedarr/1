@@ -1,0 +1,122 @@
+{
+  "artifact": "stage_g_inner_selection_audit",
+  "stage": "Stage-G-Nested-Outer-Evaluation-v1.0",
+  "created_at_utc": "2026-11-16T14:56:09.689508Z",
+  "comparable_to_lab5": false,
+  "source": "stage_f inner_fold_metrics.json",
+  "source_sha256": "e1e6987029b36e51d8639d5aafb4d01cdac6808a6bc75a9dd16d3045c678d0b4",
+  "checks": {
+    "all_entries_from_own_inner_folds": true,
+    "no_cross_outer_contamination": true,
+    "outer_validation_not_used": true,
+    "nine_entries_per_candidate_per_fold": true,
+    "selection_frozen_before_outer": true
+  },
+  "folds": [
+    {
+      "outer_fold": "outer_0",
+      "inner_folds_used": [
+        "outer_0_inner_0",
+        "outer_0_inner_1",
+        "outer_0_inner_2"
+      ],
+      "inner_entries_used": 54,
+      "expected_inner_entries": 54,
+      "all_entries_from_own_inner_folds": true,
+      "no_entries_from_other_outer_folds": true,
+      "no_outer_validation_ids_in_selection_input": true,
+      "selected_config_id": "CFG00",
+      "selection_unstable": false,
+      "lead_over_runner_up_point_f2": 0.03936441701359705,
+      "inner_fold_leaders": {
+        "outer_0_inner_0": "CFG00",
+        "outer_0_inner_1": "CFG00",
+        "outer_0_inner_2": "CFG00"
+      },
+      "leave_one_inner_fold_out_winners": {
+        "without_outer_0_inner_0": "CFG00",
+        "without_outer_0_inner_1": "CFG00",
+        "without_outer_0_inner_2": "CFG00"
+      }
+    },
+    {
+      "outer_fold": "outer_1",
+      "inner_folds_used": [
+        "outer_1_inner_0",
+        "outer_1_inner_1",
+        "outer_1_inner_2"
+      ],
+      "inner_entries_used": 54,
+      "expected_inner_entries": 54,
+      "all_entries_from_own_inner_folds": true,
+      "no_entries_from_other_outer_folds": true,
+      "no_outer_validation_ids_in_selection_input": true,
+      "selected_config_id": "CFG00",
+      "selection_unstable": true,
+      "lead_over_runner_up_point_f2": 0.003097258759527155,
+      "inner_fold_leaders": {
+        "outer_1_inner_0": "CFG03",
+        "outer_1_inner_1": "CFG01",
+        "outer_1_inner_2": "CFG00"
+      },
+      "leave_one_inner_fold_out_winners": {
+        "without_outer_1_inner_0": "CFG00",
+        "without_outer_1_inner_1": "CFG00",
+        "without_outer_1_inner_2": "CFG03"
+      }
+    },
+    {
+      "outer_fold": "outer_2",
+      "inner_folds_used": [
+        "outer_2_inner_0",
+        "outer_2_inner_1",
+        "outer_2_inner_2"
+      ],
+      "inner_entries_used": 54,
+      "expected_inner_entries": 54,
+      "all_entries_from_own_inner_folds": true,
+      "no_entries_from_other_outer_folds": true,
+      "no_outer_validation_ids_in_selection_input": true,
+      "selected_config_id": "CFG00",
+      "selection_unstable": true,
+      "lead_over_runner_up_point_f2": 0.00270177785765624,
+      "inner_fold_leaders": {
+        "outer_2_inner_0": "CFG01",
+        "outer_2_inner_1": "CFG32",
+        "outer_2_inner_2": "CFG03"
+      },
+      "leave_one_inner_fold_out_winners": {
+        "without_outer_2_inner_0": "CFG00",
+        "without_outer_2_inner_1": "CFG03",
+        "without_outer_2_inner_2": "CFG01"
+      }
+    },
+    {
+      "outer_fold": "outer_3",
+      "inner_folds_used": [
+        "outer_3_inner_0",
+        "outer_3_inner_1",
+        "outer_3_inner_2"
+      ],
+      "inner_entries_used": 54,
+      "expected_inner_entries": 54,
+      "all_entries_from_own_inner_folds": true,
+      "no_entries_from_other_outer_folds": true,
+      "no_outer_validation_ids_in_selection_input": true,
+      "selected_config_id": "CFG00",
+      "selection_unstable": true,
+      "lead_over_runner_up_point_f2": 0.008681187800446688,
+      "inner_fold_leaders": {
+        "outer_3_inner_0": "CFG03",
+        "outer_3_inner_1": "CFG01",
+        "outer_3_inner_2": "CFG00"
+      },
+      "leave_one_inner_fold_out_winners": {
+        "without_outer_3_inner_0": "CFG00",
+        "without_outer_3_inner_1": "CFG00",
+        "without_outer_3_inner_2": "CFG01"
+      }
+    }
+  ],
+  "caveat": "The inner ranking metric (length-weighted Point F2) is Stage F's inner-validation metric, computed at a threshold fitted on inner-validation labels inside each inner fold. It is inner-only (no outer leakage) but optimistically biased as a selection criterion; Stage G's outer threshold is unrelated (q0.99 of normal-only inner OOF)."
+}

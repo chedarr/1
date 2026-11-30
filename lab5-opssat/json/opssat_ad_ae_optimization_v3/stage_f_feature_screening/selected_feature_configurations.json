@@ -1,0 +1,306 @@
+{
+  "artifact": "stage_f_selected_feature_configurations",
+  "stage": "Stage-F-Nested-Feature-Screening-v1.0",
+  "created_at_utc": "2026-11-16T14:18:51.664295Z",
+  "comparable_to_lab5": false,
+  "selection_order": [
+    "1. Pareto shortlist (max 8 finalists)",
+    "2. mean length-weighted Point F2 (3 seeds)",
+    "3. mean PR-AUC (3 seeds)",
+    "4. lower variance (coefficient of variation of Point F2)",
+    "5. fewer features"
+  ],
+  "definitions": {
+    "best_pr_auc_config": "highest 3-seed mean PR-AUC among shortlist finalists",
+    "best_point_f2_config": "highest 3-seed mean length-weighted Point F2 among shortlist finalists",
+    "best_stable_config": "lowest Point-F2 coefficient of variation among finalists within 0.02 absolute of the best mean Point F2 (tie: higher Point F2, then PR-AUC)",
+    "best_compromise_config": "within 0.005 of best mean Point F2: highest PR-AUC, then lowest Point-F2 CV, then fewer features"
+  },
+  "shortlist": [
+    "CFG00",
+    "CFG01",
+    "CFG02",
+    "CFG03",
+    "CFG08",
+    "CFG32"
+  ],
+  "best_pr_auc_config": {
+    "config_id": "CFG00",
+    "label": "F0",
+    "subset": [],
+    "n_features": 18,
+    "features": [
+      "F0.mean",
+      "F0.var",
+      "F0.std",
+      "F0.len",
+      "F0.duration",
+      "F0.len_weighted",
+      "F0.gaps_squared",
+      "F0.n_peaks",
+      "F0.smooth10_n_peaks",
+      "F0.smooth20_n_peaks",
+      "F0.var_div_duration",
+      "F0.var_div_len",
+      "F0.diff_peaks",
+      "F0.diff2_peaks",
+      "F0.diff_var",
+      "F0.diff2_var",
+      "F0.kurtosis",
+      "F0.skew"
+    ],
+    "reason": "highest 3-seed mean PR-AUC",
+    "screening_seed42": {
+      "pr_auc_mean": 0.7461068299617605,
+      "pr_auc_std": 0.1326328269264573,
+      "point_f2_mean": 0.8166995071403892,
+      "point_f2_std": 0.11008332040688433,
+      "segment_f2_mean": 0.7696974393456116,
+      "channel_macro_pr_auc_mean": 0.8478617150633757,
+      "successful_folds": 12
+    },
+    "three_seed": {
+      "pr_auc_mean": 0.737255422908195,
+      "pr_auc_std": 0.007242840326661132,
+      "point_f2_mean": 0.8067918295427291,
+      "point_f2_std": 0.0076166632981411,
+      "point_f2_cv": 0.009440679763028896,
+      "inter_seed_variance_point_f2": 5.801355979724967e-05,
+      "inter_fold_variance_point_f2": 0.012482301191961748,
+      "success_rate": 1.0,
+      "fold_spread_point_f2": {
+        "min": 0.5258391994321587,
+        "max": 0.9424948386774542,
+        "range": 0.4166556392452955
+      },
+      "seed_spread_point_f2": {
+        "min": 0.7981775559116021,
+        "max": 0.8166995071403892,
+        "range": 0.01852195122878708
+      }
+    }
+  },
+  "best_point_f2_config": {
+    "config_id": "CFG00",
+    "label": "F0",
+    "subset": [],
+    "n_features": 18,
+    "features": [
+      "F0.mean",
+      "F0.var",
+      "F0.std",
+      "F0.len",
+      "F0.duration",
+      "F0.len_weighted",
+      "F0.gaps_squared",
+      "F0.n_peaks",
+      "F0.smooth10_n_peaks",
+      "F0.smooth20_n_peaks",
+      "F0.var_div_duration",
+      "F0.var_div_len",
+      "F0.diff_peaks",
+      "F0.diff2_peaks",
+      "F0.diff_var",
+      "F0.diff2_var",
+      "F0.kurtosis",
+      "F0.skew"
+    ],
+    "reason": "highest 3-seed mean Point F2",
+    "screening_seed42": {
+      "pr_auc_mean": 0.7461068299617605,
+      "pr_auc_std": 0.1326328269264573,
+      "point_f2_mean": 0.8166995071403892,
+      "point_f2_std": 0.11008332040688433,
+      "segment_f2_mean": 0.7696974393456116,
+      "channel_macro_pr_auc_mean": 0.8478617150633757,
+      "successful_folds": 12
+    },
+    "three_seed": {
+      "pr_auc_mean": 0.737255422908195,
+      "pr_auc_std": 0.007242840326661132,
+      "point_f2_mean": 0.8067918295427291,
+      "point_f2_std": 0.0076166632981411,
+      "point_f2_cv": 0.009440679763028896,
+      "inter_seed_variance_point_f2": 5.801355979724967e-05,
+      "inter_fold_variance_point_f2": 0.012482301191961748,
+      "success_rate": 1.0,
+      "fold_spread_point_f2": {
+        "min": 0.5258391994321587,
+        "max": 0.9424948386774542,
+        "range": 0.4166556392452955
+      },
+      "seed_spread_point_f2": {
+        "min": 0.7981775559116021,
+        "max": 0.8166995071403892,
+        "range": 0.01852195122878708
+      }
+    }
+  },
+  "best_stable_config": {
+    "config_id": "CFG01",
+    "label": "F0+F1",
+    "subset": [
+      "F1"
+    ],
+    "n_features": 29,
+    "features": [
+      "F0.mean",
+      "F0.var",
+      "F0.std",
+      "F0.len",
+      "F0.duration",
+      "F0.len_weighted",
+      "F0.gaps_squared",
+      "F0.n_peaks",
+      "F0.smooth10_n_peaks",
+      "F0.smooth20_n_peaks",
+      "F0.var_div_duration",
+      "F0.var_div_len",
+      "F0.diff_peaks",
+      "F0.diff2_peaks",
+      "F0.diff_var",
+      "F0.diff2_var",
+      "F0.kurtosis",
+      "F0.skew",
+      "F1.q05",
+      "F1.q10",
+      "F1.q25",
+      "F1.q50",
+      "F1.q75",
+      "F1.q90",
+      "F1.q95",
+      "F1.iqr",
+      "F1.robust_range",
+      "F1.mad",
+      "F1.trimmed_mean"
+    ],
+    "reason": "lowest Point-F2 CV within 0.02 of best mean Point F2",
+    "screening_seed42": {
+      "pr_auc_mean": 0.6802775696371789,
+      "pr_auc_std": 0.16388095154227697,
+      "point_f2_mean": 0.8002767897705004,
+      "point_f2_std": 0.13101995846085798,
+      "segment_f2_mean": 0.744602982307557,
+      "channel_macro_pr_auc_mean": 0.8224684480295479,
+      "successful_folds": 12
+    },
+    "three_seed": {
+      "pr_auc_mean": 0.6884916254851666,
+      "pr_auc_std": 0.005991224661361887,
+      "point_f2_mean": 0.7933306691849222,
+      "point_f2_std": 0.007429403528990881,
+      "point_f2_cv": 0.009364825812953812,
+      "inter_seed_variance_point_f2": 5.519603679658215e-05,
+      "inter_fold_variance_point_f2": 0.016121484888865056,
+      "success_rate": 1.0,
+      "fold_spread_point_f2": {
+        "min": 0.4611006406523847,
+        "max": 0.9500613021657154,
+        "range": 0.4889606615133307
+      },
+      "seed_spread_point_f2": {
+        "min": 0.7830306321232531,
+        "max": 0.8002767897705004,
+        "range": 0.01724615764724735
+      }
+    }
+  },
+  "best_compromise_config": {
+    "config_id": "CFG00",
+    "label": "F0",
+    "subset": [],
+    "n_features": 18,
+    "features": [
+      "F0.mean",
+      "F0.var",
+      "F0.std",
+      "F0.len",
+      "F0.duration",
+      "F0.len_weighted",
+      "F0.gaps_squared",
+      "F0.n_peaks",
+      "F0.smooth10_n_peaks",
+      "F0.smooth20_n_peaks",
+      "F0.var_div_duration",
+      "F0.var_div_len",
+      "F0.diff_peaks",
+      "F0.diff2_peaks",
+      "F0.diff_var",
+      "F0.diff2_var",
+      "F0.kurtosis",
+      "F0.skew"
+    ],
+    "reason": "highest PR-AUC within 0.005 of best mean Point F2",
+    "screening_seed42": {
+      "pr_auc_mean": 0.7461068299617605,
+      "pr_auc_std": 0.1326328269264573,
+      "point_f2_mean": 0.8166995071403892,
+      "point_f2_std": 0.11008332040688433,
+      "segment_f2_mean": 0.7696974393456116,
+      "channel_macro_pr_auc_mean": 0.8478617150633757,
+      "successful_folds": 12
+    },
+    "three_seed": {
+      "pr_auc_mean": 0.737255422908195,
+      "pr_auc_std": 0.007242840326661132,
+      "point_f2_mean": 0.8067918295427291,
+      "point_f2_std": 0.0076166632981411,
+      "point_f2_cv": 0.009440679763028896,
+      "inter_seed_variance_point_f2": 5.801355979724967e-05,
+      "inter_fold_variance_point_f2": 0.012482301191961748,
+      "success_rate": 1.0,
+      "fold_spread_point_f2": {
+        "min": 0.5258391994321587,
+        "max": 0.9424948386774542,
+        "range": 0.4166556392452955
+      },
+      "seed_spread_point_f2": {
+        "min": 0.7981775559116021,
+        "max": 0.8166995071403892,
+        "range": 0.01852195122878708
+      }
+    }
+  },
+  "deltas": {
+    "CFG00": {
+      "vs_f0_seed42": {
+        "delta_pr_auc_mean": 0.0,
+        "delta_point_f2_mean": 0.0
+      },
+      "vs_f0_three_seed": {
+        "delta_pr_auc_mean": 0.0,
+        "delta_point_f2_mean": 0.0
+      },
+      "n_features_delta_vs_f0": 0
+    },
+    "CFG01": {
+      "vs_f0_seed42": {
+        "delta_pr_auc_mean": -0.06582926032458158,
+        "delta_point_f2_mean": -0.016422717369888762
+      },
+      "vs_f0_three_seed": {
+        "delta_pr_auc_mean": -0.04876379742302839,
+        "delta_point_f2_mean": -0.013461160357806867
+      },
+      "n_features_delta_vs_f0": 11
+    }
+  },
+  "f0_reference": {
+    "screening_seed42": {
+      "pr_auc_mean": 0.7461068299617605,
+      "point_f2_mean": 0.8166995071403892,
+      "pr_auc_std": 0.1326328269264573,
+      "point_f2_std": 0.11008332040688433
+    },
+    "three_seed": {
+      "pr_auc_mean": 0.737255422908195,
+      "point_f2_mean": 0.8067918295427291,
+      "point_f2_std": 0.0076166632981411
+    }
+  },
+  "unstable": false,
+  "recommendation_for_outer_evaluation": "Recommend `CFG00` (F0, 18 features) for a single Outer Evaluation run under the existing frozen protocol. It has the best trade-off of mean Point F2 and PR-AUC among the shortlisted configurations. F0 is the only Pareto-optimal representation: no F1-F6 extension improved either mean PR-AUC or mean Point F2 in this screening, so the original 18 features remain the reference representation for Outer Evaluation. No Outer Evaluation was run in Stage F and the holdout remains closed.",
+  "outer_evaluation_run": false,
+  "holdout_used": false,
+  "status": "pass"
+}

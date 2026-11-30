@@ -1,0 +1,42 @@
+{
+  "artifact": "frozen_threshold",
+  "stage": "D",
+  "comparable_to_lab5": false,
+  "value": 27.550405502319336,
+  "rule": "quantile",
+  "quantile": 0.99,
+  "quantile_method": "linear",
+  "source": "normal_validation",
+  "uses_labels": false,
+  "n_validation_scores": 240,
+  "validation_scores_sha256": "71b1393d0c6b1a01a37a39f519a989cde10bddf2ebbb5b1990f68191a8aad6ba",
+  "validation_scores_available": false,
+  "recomputed_threshold": null,
+  "threshold_recomputed_match": null,
+  "threshold_recomputed_reason": "Full validation scores were not saved by Stage C; independent recomputation is not possible without re-running the selected model, which is forbidden.",
+  "extended_stats": {
+    "count": 240,
+    "finite": null,
+    "nan": null,
+    "inf": null,
+    "mean": null,
+    "std": null,
+    "median": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "above_threshold_count": null,
+    "stats_reason": "Validation scores were not saved; only threshold value and score hash are available."
+  },
+  "canonical_hash_format": {
+    "dtype": "float64",
+    "shape": [
+      240
+    ],
+    "order": "segment_id_lexicographic",
+    "endianness": "little",
+    "serialization": "numpy_tobytes",
+    "available": false
+  },
+  "heavy_tail_note": "q0.99 threshold 27.5504 is far above the selected model's mean validation MSE 0.9874, indicating a heavy-tailed validation score distribution. This note is descriptive; it does not change the frozen threshold."
+}

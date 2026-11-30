@@ -1,0 +1,604 @@
+{
+  "artifact": "round_j_cfg00_feature_manifest",
+  "stage": "Stage-J-Architecture-Benchmark-v1.1",
+  "created_at_utc": "2026-11-16T20:43:49.082374Z",
+  "comparable_to_lab5": false,
+  "config_id": "CFG00",
+  "label": "F0",
+  "n_features": 18,
+  "sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+  "order_is_semantic": true,
+  "features": [
+    {
+      "index": 0,
+      "column": "F0.mean",
+      "name": "mean",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 1,
+      "column": "F0.var",
+      "name": "var",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 2,
+      "column": "F0.std",
+      "name": "std",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 3,
+      "column": "F0.len",
+      "name": "len",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 4,
+      "column": "F0.duration",
+      "name": "duration",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 5,
+      "column": "F0.len_weighted",
+      "name": "len_weighted",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 6,
+      "column": "F0.gaps_squared",
+      "name": "gaps_squared",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 7,
+      "column": "F0.n_peaks",
+      "name": "n_peaks",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 8,
+      "column": "F0.smooth10_n_peaks",
+      "name": "smooth10_n_peaks",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 9,
+      "column": "F0.smooth20_n_peaks",
+      "name": "smooth20_n_peaks",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 10,
+      "column": "F0.var_div_duration",
+      "name": "var_div_duration",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 11,
+      "column": "F0.var_div_len",
+      "name": "var_div_len",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 12,
+      "column": "F0.diff_peaks",
+      "name": "diff_peaks",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 13,
+      "column": "F0.diff2_peaks",
+      "name": "diff2_peaks",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 14,
+      "column": "F0.diff_var",
+      "name": "diff_var",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 15,
+      "column": "F0.diff2_var",
+      "name": "diff2_var",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 16,
+      "column": "F0.kurtosis",
+      "name": "kurtosis",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    },
+    {
+      "index": 17,
+      "column": "F0.skew",
+      "name": "skew",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "group": "F0",
+      "availability": "always"
+    }
+  ],
+  "feature_matrix": {
+    "cache": "json/opssat_ad_ae_optimization_v3/stage_f_feature_screening/_cache/feature_matrix_raw.npz",
+    "cache_sha256": "6a2cdfbd9ec41c2e112c304f7550662e3f657f2bdb8dff6dc256d566ceadeed4",
+    "shape": [
+      1389,
+      65
+    ],
+    "used_columns": [
+      "F0.mean",
+      "F0.var",
+      "F0.std",
+      "F0.len",
+      "F0.duration",
+      "F0.len_weighted",
+      "F0.gaps_squared",
+      "F0.n_peaks",
+      "F0.smooth10_n_peaks",
+      "F0.smooth20_n_peaks",
+      "F0.var_div_duration",
+      "F0.var_div_len",
+      "F0.diff_peaks",
+      "F0.diff2_peaks",
+      "F0.diff_var",
+      "F0.diff2_var",
+      "F0.kurtosis",
+      "F0.skew"
+    ],
+    "raw_stats": {
+      "train_normal": {
+        "n": 1014,
+        "per_feature": {
+          "F0.mean": {
+            "mean": 0.104572,
+            "std": 0.207855,
+            "min": -3.8e-05,
+            "max": 1.118632,
+            "n_unique": 1014
+          },
+          "F0.var": {
+            "mean": 0.026621,
+            "std": 0.052145,
+            "min": 0.0,
+            "max": 0.27248,
+            "n_unique": 1014
+          },
+          "F0.std": {
+            "mean": 0.083713,
+            "std": 0.140046,
+            "min": 5e-06,
+            "max": 0.521996,
+            "n_unique": 1014
+          },
+          "F0.len": {
+            "mean": 62.873767,
+            "std": 78.271047,
+            "min": 8.0,
+            "max": 638.0,
+            "n_unique": 188
+          },
+          "F0.duration": {
+            "mean": 208.20217,
+            "std": 143.835957,
+            "min": 35.0,
+            "max": 1335.0,
+            "n_unique": 208
+          },
+          "F0.len_weighted": {
+            "mean": 212.715976,
+            "std": 143.623344,
+            "min": 40.0,
+            "max": 1340.0,
+            "n_unique": 174
+          },
+          "F0.gaps_squared": {
+            "mean": 941.320513,
+            "std": 731.661468,
+            "min": 148.0,
+            "max": 6675.0,
+            "n_unique": 260
+          },
+          "F0.n_peaks": {
+            "mean": 1.048323,
+            "std": 0.274907,
+            "min": 1.0,
+            "max": 4.0,
+            "n_unique": 4
+          },
+          "F0.smooth10_n_peaks": {
+            "mean": 1.000986,
+            "std": 0.031388,
+            "min": 1.0,
+            "max": 2.0,
+            "n_unique": 2
+          },
+          "F0.smooth20_n_peaks": {
+            "mean": 1.250493,
+            "std": 0.448947,
+            "min": 0.0,
+            "max": 2.0,
+            "n_unique": 3
+          },
+          "F0.var_div_duration": {
+            "mean": 0.000128,
+            "std": 0.000234,
+            "min": 0.0,
+            "max": 0.001349,
+            "n_unique": 1014
+          },
+          "F0.var_div_len": {
+            "mean": 0.000456,
+            "std": 0.000948,
+            "min": 0.0,
+            "max": 0.006646,
+            "n_unique": 1014
+          },
+          "F0.diff_peaks": {
+            "mean": 7.619329,
+            "std": 13.432021,
+            "min": 0.0,
+            "max": 181.0,
+            "n_unique": 59
+          },
+          "F0.diff2_peaks": {
+            "mean": 13.35503,
+            "std": 16.046413,
+            "min": 0.0,
+            "max": 194.0,
+            "n_unique": 67
+          },
+          "F0.diff_var": {
+            "mean": 0.000764,
+            "std": 0.001713,
+            "min": 0.0,
+            "max": 0.010739,
+            "n_unique": 1014
+          },
+          "F0.diff2_var": {
+            "mean": 0.000202,
+            "std": 0.000485,
+            "min": 0.0,
+            "max": 0.00353,
+            "n_unique": 1014
+          },
+          "F0.kurtosis": {
+            "mean": -1.245244,
+            "std": 0.303331,
+            "min": -1.589265,
+            "max": 0.296484,
+            "n_unique": 1014
+          },
+          "F0.skew": {
+            "mean": 0.109468,
+            "std": 0.428778,
+            "min": -0.959818,
+            "max": 1.417167,
+            "n_unique": 1014
+          }
+        }
+      },
+      "normal_calibration": {
+        "n": 121,
+        "per_feature": {
+          "F0.mean": {
+            "mean": 0.056158,
+            "std": 0.099381,
+            "min": -1.3e-05,
+            "max": 0.340965,
+            "n_unique": 121
+          },
+          "F0.var": {
+            "mean": 0.023755,
+            "std": 0.045859,
+            "min": 0.0,
+            "max": 0.169481,
+            "n_unique": 121
+          },
+          "F0.std": {
+            "mean": 0.075289,
+            "std": 0.134485,
+            "min": 5e-06,
+            "max": 0.411681,
+            "n_unique": 121
+          },
+          "F0.len": {
+            "mean": 218.842975,
+            "std": 109.787398,
+            "min": 40.0,
+            "max": 517.0,
+            "n_unique": 91
+          },
+          "F0.duration": {
+            "mean": 277.247934,
+            "std": 155.563188,
+            "min": 161.0,
+            "max": 1245.0,
+            "n_unique": 92
+          },
+          "F0.len_weighted": {
+            "mean": 278.975207,
+            "std": 156.182795,
+            "min": 162.0,
+            "max": 1250.0,
+            "n_unique": 90
+          },
+          "F0.gaps_squared": {
+            "mean": 574.272727,
+            "std": 900.119074,
+            "min": 161.0,
+            "max": 6225.0,
+            "n_unique": 93
+          },
+          "F0.n_peaks": {
+            "mean": 2.942149,
+            "std": 6.907054,
+            "min": 1.0,
+            "max": 47.0,
+            "n_unique": 14
+          },
+          "F0.smooth10_n_peaks": {
+            "mean": 1.016529,
+            "std": 0.127498,
+            "min": 1.0,
+            "max": 2.0,
+            "n_unique": 2
+          },
+          "F0.smooth20_n_peaks": {
+            "mean": 1.016529,
+            "std": 0.127498,
+            "min": 1.0,
+            "max": 2.0,
+            "n_unique": 2
+          },
+          "F0.var_div_duration": {
+            "mean": 8.2e-05,
+            "std": 0.000158,
+            "min": 0.0,
+            "max": 0.000675,
+            "n_unique": 121
+          },
+          "F0.var_div_len": {
+            "mean": 0.000243,
+            "std": 0.000576,
+            "min": 0.0,
+            "max": 0.003305,
+            "n_unique": 121
+          },
+          "F0.diff_peaks": {
+            "mean": 43.322314,
+            "std": 30.361245,
+            "min": 1.0,
+            "max": 143.0,
+            "n_unique": 62
+          },
+          "F0.diff2_peaks": {
+            "mean": 51.975207,
+            "std": 32.47541,
+            "min": 4.0,
+            "max": 159.0,
+            "n_unique": 64
+          },
+          "F0.diff_var": {
+            "mean": 0.000329,
+            "std": 0.000895,
+            "min": 0.0,
+            "max": 0.005378,
+            "n_unique": 121
+          },
+          "F0.diff2_var": {
+            "mean": 7.4e-05,
+            "std": 0.000231,
+            "min": 0.0,
+            "max": 0.002154,
+            "n_unique": 121
+          },
+          "F0.kurtosis": {
+            "mean": -1.004556,
+            "std": 0.665931,
+            "min": -1.762902,
+            "max": 2.048091,
+            "n_unique": 121
+          },
+          "F0.skew": {
+            "mean": 0.20731,
+            "std": 0.615171,
+            "min": -0.899548,
+            "max": 1.887363,
+            "n_unique": 121
+          }
+        }
+      },
+      "evaluation": {
+        "n": 254,
+        "per_feature": {
+          "F0.mean": {
+            "mean": 0.053985,
+            "std": 0.097687,
+            "min": -1.2e-05,
+            "max": 0.397194,
+            "n_unique": 254
+          },
+          "F0.var": {
+            "mean": 0.017765,
+            "std": 0.037493,
+            "min": 0.0,
+            "max": 0.181868,
+            "n_unique": 254
+          },
+          "F0.std": {
+            "mean": 0.063892,
+            "std": 0.116973,
+            "min": 5e-06,
+            "max": 0.42646,
+            "n_unique": 254
+          },
+          "F0.len": {
+            "mean": 237.732283,
+            "std": 131.550173,
+            "min": 15.0,
+            "max": 595.0,
+            "n_unique": 161
+          },
+          "F0.duration": {
+            "mean": 286.46063,
+            "std": 126.68653,
+            "min": 145.0,
+            "max": 1070.0,
+            "n_unique": 150
+          },
+          "F0.len_weighted": {
+            "mean": 287.685039,
+            "std": 127.526449,
+            "min": 75.0,
+            "max": 1075.0,
+            "n_unique": 153
+          },
+          "F0.gaps_squared": {
+            "mean": 599.137795,
+            "std": 1234.585015,
+            "min": 161.0,
+            "max": 17225.0,
+            "n_unique": 163
+          },
+          "F0.n_peaks": {
+            "mean": 2.393701,
+            "std": 3.882441,
+            "min": 1.0,
+            "max": 34.0,
+            "n_unique": 16
+          },
+          "F0.smooth10_n_peaks": {
+            "mean": 1.283465,
+            "std": 0.530898,
+            "min": 1.0,
+            "max": 4.0,
+            "n_unique": 4
+          },
+          "F0.smooth20_n_peaks": {
+            "mean": 1.145669,
+            "std": 0.384801,
+            "min": 1.0,
+            "max": 4.0,
+            "n_unique": 3
+          },
+          "F0.var_div_duration": {
+            "mean": 6.2e-05,
+            "std": 0.000138,
+            "min": 0.0,
+            "max": 0.000869,
+            "n_unique": 254
+          },
+          "F0.var_div_len": {
+            "mean": 0.000198,
+            "std": 0.000501,
+            "min": 0.0,
+            "max": 0.004218,
+            "n_unique": 254
+          },
+          "F0.diff_peaks": {
+            "mean": 26.259843,
+            "std": 28.273471,
+            "min": 1.0,
+            "max": 160.0,
+            "n_unique": 69
+          },
+          "F0.diff2_peaks": {
+            "mean": 34.007874,
+            "std": 32.080974,
+            "min": 1.0,
+            "max": 178.0,
+            "n_unique": 85
+          },
+          "F0.diff_var": {
+            "mean": 0.000642,
+            "std": 0.003435,
+            "min": 0.0,
+            "max": 0.041306,
+            "n_unique": 254
+          },
+          "F0.diff2_var": {
+            "mean": 0.001077,
+            "std": 0.008142,
+            "min": 0.0,
+            "max": 0.107291,
+            "n_unique": 254
+          },
+          "F0.kurtosis": {
+            "mean": -0.84135,
+            "std": 1.261062,
+            "min": -1.68601,
+            "max": 11.27667,
+            "n_unique": 254
+          },
+          "F0.skew": {
+            "mean": 0.21797,
+            "std": 0.651779,
+            "min": -1.509396,
+            "max": 3.371883,
+            "n_unique": 254
+          }
+        }
+      }
+    }
+  },
+  "provenance": {
+    "not_recreated": true,
+    "not_reordered": true,
+    "substitution": false,
+    "note": "read directly from the Stage F feature cache; no recomputation of segment features"
+  }
+}

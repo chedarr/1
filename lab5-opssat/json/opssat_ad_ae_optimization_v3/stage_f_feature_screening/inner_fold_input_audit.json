@@ -1,0 +1,765 @@
+{
+  "artifact": "stage_f_inner_fold_input_audit",
+  "stage": "Stage-F-Nested-Feature-Screening-v1.0",
+  "created_at_utc": "2026-11-16T13:45:34.019525Z",
+  "comparable_to_lab5": false,
+  "population": {
+    "total": 1389,
+    "normal": 1254,
+    "anomalous": 135,
+    "n_channels": 8,
+    "channels": [
+      "CADC0872",
+      "CADC0873",
+      "CADC0874",
+      "CADC0886",
+      "CADC0888",
+      "CADC0890",
+      "CADC0892",
+      "CADC0894"
+    ]
+  },
+  "n_inner_folds": 12,
+  "folds": [
+    {
+      "fold_id": "outer_0_inner_0",
+      "outer_fold": "outer_0",
+      "train_total": 693,
+      "train_normal_used_for_ae": 635,
+      "train_anomalous_excluded_from_ae": 58,
+      "validation_total": 347,
+      "validation_normal": 306,
+      "validation_anomalous": 41,
+      "train_ids_sha256": "78e600e3502e45b4bba8890378b285f2a281cff4dbfa396844c54683cdd72af0",
+      "validation_ids_sha256": "3f2a6292287d8b8213082882978c54852b95906d5fe3e72f2d5e78ca20aed993",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 95,
+        "CADC0873": 112,
+        "CADC0874": 34,
+        "CADC0886": 2,
+        "CADC0888": 40,
+        "CADC0890": 1,
+        "CADC0892": 36,
+        "CADC0894": 27
+      },
+      "channels_validation_anomalous": {
+        "CADC0873": 21,
+        "CADC0874": 13,
+        "CADC0888": 6,
+        "CADC0890": 1
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 135,
+        "missing_values_inner_validation": 0,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 15,
+        "adjacent_pairs_le_300s": 53,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_0_inner_1",
+      "outer_fold": "outer_0",
+      "train_total": 694,
+      "train_normal_used_for_ae": 638,
+      "train_anomalous_excluded_from_ae": 56,
+      "validation_total": 346,
+      "validation_normal": 303,
+      "validation_anomalous": 43,
+      "train_ids_sha256": "32708b29bf02366ae76beb5ef7c4ad4284a74fab0289b74f6db5dea734b56261",
+      "validation_ids_sha256": "bc3bdd516037c796a29aafe88aec42e45ba9296becdc9b704ab86126b7610b8e",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 93,
+        "CADC0873": 112,
+        "CADC0874": 35,
+        "CADC0886": 2,
+        "CADC0888": 40,
+        "CADC0890": 1,
+        "CADC0892": 35,
+        "CADC0894": 28
+      },
+      "channels_validation_anomalous": {
+        "CADC0872": 10,
+        "CADC0873": 16,
+        "CADC0888": 9,
+        "CADC0892": 5,
+        "CADC0894": 3
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 35,
+        "missing_values_inner_validation": 100,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 20,
+        "adjacent_pairs_le_300s": 58,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_0_inner_2",
+      "outer_fold": "outer_0",
+      "train_total": 693,
+      "train_normal_used_for_ae": 609,
+      "train_anomalous_excluded_from_ae": 84,
+      "validation_total": 347,
+      "validation_normal": 332,
+      "validation_anomalous": 15,
+      "train_ids_sha256": "f19288d79132020d0967bc70ef16e6926e2287018a1d105d8588c5ba955254ff",
+      "validation_ids_sha256": "99b621b580ca43815edced479edb39947b8e5a5129c82f484ef230513b5b98f2",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 94,
+        "CADC0873": 112,
+        "CADC0874": 34,
+        "CADC0886": 2,
+        "CADC0888": 40,
+        "CADC0890": 1,
+        "CADC0892": 36,
+        "CADC0894": 28
+      },
+      "channels_validation_anomalous": {
+        "CADC0872": 8,
+        "CADC0874": 1,
+        "CADC0886": 1,
+        "CADC0888": 5
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 100,
+        "missing_values_inner_validation": 35,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 19,
+        "adjacent_pairs_le_300s": 59,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_1_inner_0",
+      "outer_fold": "outer_1",
+      "train_total": 690,
+      "train_normal_used_for_ae": 613,
+      "train_anomalous_excluded_from_ae": 77,
+      "validation_total": 349,
+      "validation_normal": 315,
+      "validation_anomalous": 34,
+      "train_ids_sha256": "1010097732351a330ca4e7c436a98922ddd4e361d83117aa204f47b9b2354e12",
+      "validation_ids_sha256": "3e0fe170b42160942ac4e07a42686651bc78fadb56c1dbac3907ed387752b226",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 93,
+        "CADC0873": 113,
+        "CADC0874": 34,
+        "CADC0886": 3,
+        "CADC0888": 41,
+        "CADC0890": 2,
+        "CADC0892": 36,
+        "CADC0894": 27
+      },
+      "channels_validation_anomalous": {
+        "CADC0873": 11,
+        "CADC0874": 8,
+        "CADC0888": 6,
+        "CADC0890": 1,
+        "CADC0892": 2,
+        "CADC0894": 6
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 195,
+        "missing_values_inner_validation": 65,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 23,
+        "adjacent_pairs_le_300s": 65,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_1_inner_1",
+      "outer_fold": "outer_1",
+      "train_total": 697,
+      "train_normal_used_for_ae": 626,
+      "train_anomalous_excluded_from_ae": 71,
+      "validation_total": 342,
+      "validation_normal": 302,
+      "validation_anomalous": 40,
+      "train_ids_sha256": "0102b0b32ac35a5308fbc1ebb4d9b563da171c50678dd663e5f7604a519a1549",
+      "validation_ids_sha256": "b4f4310a8c67cd5c2cb2cf18df37208d967133fef75b5f1c76116974cf41d5fa",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 93,
+        "CADC0873": 112,
+        "CADC0874": 33,
+        "CADC0886": 2,
+        "CADC0888": 39,
+        "CADC0890": 1,
+        "CADC0892": 35,
+        "CADC0894": 27
+      },
+      "channels_validation_anomalous": {
+        "CADC0872": 5,
+        "CADC0873": 10,
+        "CADC0874": 15,
+        "CADC0886": 1,
+        "CADC0888": 3,
+        "CADC0890": 1,
+        "CADC0892": 5
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 230,
+        "missing_values_inner_validation": 35,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 19,
+        "adjacent_pairs_le_300s": 39,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_1_inner_2",
+      "outer_fold": "outer_1",
+      "train_total": 691,
+      "train_normal_used_for_ae": 617,
+      "train_anomalous_excluded_from_ae": 74,
+      "validation_total": 348,
+      "validation_normal": 311,
+      "validation_anomalous": 37,
+      "train_ids_sha256": "a9da7b093fd62f1a3323baff40717198503532188a122a14bf8394cf5d354d9d",
+      "validation_ids_sha256": "1a5cb749214dcee1b8c70f423afeb191970177f6c9205eccc86a509c7bd77a08",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 94,
+        "CADC0873": 112,
+        "CADC0874": 35,
+        "CADC0886": 2,
+        "CADC0888": 42,
+        "CADC0890": 1,
+        "CADC0892": 35,
+        "CADC0894": 27
+      },
+      "channels_validation_anomalous": {
+        "CADC0872": 17,
+        "CADC0873": 16,
+        "CADC0892": 4
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 95,
+        "missing_values_inner_validation": 165,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 16,
+        "adjacent_pairs_le_300s": 56,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_2_inner_0",
+      "outer_fold": "outer_2",
+      "train_total": 695,
+      "train_normal_used_for_ae": 636,
+      "train_anomalous_excluded_from_ae": 59,
+      "validation_total": 350,
+      "validation_normal": 319,
+      "validation_anomalous": 31,
+      "train_ids_sha256": "2a6a03e37c968e8e6a38edcc9ab146694fafee68def135371f9bdf6639c58981",
+      "validation_ids_sha256": "43fd50579f7fba9d3daa6c243320a4ed893b0f4c7283b497e1d2b26e3f5baea5",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 94,
+        "CADC0873": 113,
+        "CADC0874": 34,
+        "CADC0886": 3,
+        "CADC0888": 40,
+        "CADC0890": 2,
+        "CADC0892": 36,
+        "CADC0894": 28
+      },
+      "channels_validation_anomalous": {
+        "CADC0872": 9,
+        "CADC0874": 1,
+        "CADC0886": 2,
+        "CADC0888": 11,
+        "CADC0890": 1,
+        "CADC0892": 2,
+        "CADC0894": 5
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 260,
+        "missing_values_inner_validation": 40,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 21,
+        "adjacent_pairs_le_300s": 73,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_2_inner_1",
+      "outer_fold": "outer_2",
+      "train_total": 698,
+      "train_normal_used_for_ae": 624,
+      "train_anomalous_excluded_from_ae": 74,
+      "validation_total": 347,
+      "validation_normal": 331,
+      "validation_anomalous": 16,
+      "train_ids_sha256": "3034539dec52b1fb6b389e295ef15fa95aee216f3822676131f6933ea2f528ad",
+      "validation_ids_sha256": "c98975dfdc954dd96a2d77fd9b8fa07cca21b4ab3ae822c67840912b2094e098",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 93,
+        "CADC0873": 112,
+        "CADC0874": 35,
+        "CADC0886": 2,
+        "CADC0888": 42,
+        "CADC0890": 1,
+        "CADC0892": 35,
+        "CADC0894": 27
+      },
+      "channels_validation_anomalous": {
+        "CADC0872": 10,
+        "CADC0892": 4,
+        "CADC0894": 2
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 95,
+        "missing_values_inner_validation": 200,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 19,
+        "adjacent_pairs_le_300s": 68,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_2_inner_2",
+      "outer_fold": "outer_2",
+      "train_total": 697,
+      "train_normal_used_for_ae": 650,
+      "train_anomalous_excluded_from_ae": 47,
+      "validation_total": 348,
+      "validation_normal": 305,
+      "validation_anomalous": 43,
+      "train_ids_sha256": "6f722d30984e14e706218e76fd5f1c57aa52cc08645d51ae42f08e140b487935",
+      "validation_ids_sha256": "a28cecc4b3dc2d5d33904e686b63a06bf1e1496e041cbf244e21e64508f12d9a",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 95,
+        "CADC0873": 112,
+        "CADC0874": 35,
+        "CADC0886": 2,
+        "CADC0888": 40,
+        "CADC0890": 1,
+        "CADC0892": 35,
+        "CADC0894": 28
+      },
+      "channels_validation_anomalous": {
+        "CADC0872": 5,
+        "CADC0873": 16,
+        "CADC0874": 9,
+        "CADC0888": 6,
+        "CADC0890": 1,
+        "CADC0892": 5,
+        "CADC0894": 1
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 235,
+        "missing_values_inner_validation": 60,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 24,
+        "adjacent_pairs_le_300s": 81,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_3_inner_0",
+      "outer_fold": "outer_3",
+      "train_total": 696,
+      "train_normal_used_for_ae": 616,
+      "train_anomalous_excluded_from_ae": 80,
+      "validation_total": 347,
+      "validation_normal": 322,
+      "validation_anomalous": 25,
+      "train_ids_sha256": "879e2ed0d1e6d83189321e0ba6f13ff0b22bf30a9132b90270ba36235b154b39",
+      "validation_ids_sha256": "3752dbd0483762b47148cd9c345d1a0a407bfd48a4fb1ebe5e821eff8e8899be",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 93,
+        "CADC0873": 112,
+        "CADC0874": 33,
+        "CADC0886": 3,
+        "CADC0888": 42,
+        "CADC0890": 2,
+        "CADC0892": 35,
+        "CADC0894": 27
+      },
+      "channels_validation_anomalous": {
+        "CADC0872": 5,
+        "CADC0874": 13,
+        "CADC0886": 1,
+        "CADC0892": 6
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 75,
+        "missing_values_inner_validation": 140,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 16,
+        "adjacent_pairs_le_300s": 48,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_3_inner_1",
+      "outer_fold": "outer_3",
+      "train_total": 695,
+      "train_normal_used_for_ae": 631,
+      "train_anomalous_excluded_from_ae": 64,
+      "validation_total": 348,
+      "validation_normal": 307,
+      "validation_anomalous": 41,
+      "train_ids_sha256": "dbe6d9114eee8c3a3a9570dc3b706ecec0af38d825eab991b705a8c8ac630b51",
+      "validation_ids_sha256": "deea0785c8d1c88259752024b493b8adf08fa07ec4bf3cfb0fb19bc31394727b",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 95,
+        "CADC0873": 113,
+        "CADC0874": 34,
+        "CADC0886": 2,
+        "CADC0888": 39,
+        "CADC0890": 1,
+        "CADC0892": 36,
+        "CADC0894": 28
+      },
+      "channels_validation_anomalous": {
+        "CADC0872": 10,
+        "CADC0873": 10,
+        "CADC0874": 9,
+        "CADC0886": 1,
+        "CADC0888": 9,
+        "CADC0894": 2
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 205,
+        "missing_values_inner_validation": 5,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 17,
+        "adjacent_pairs_le_300s": 38,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    },
+    {
+      "fold_id": "outer_3_inner_2",
+      "outer_fold": "outer_3",
+      "train_total": 695,
+      "train_normal_used_for_ae": 629,
+      "train_anomalous_excluded_from_ae": 66,
+      "validation_total": 348,
+      "validation_normal": 309,
+      "validation_anomalous": 39,
+      "train_ids_sha256": "48986129f45c68f0c3dc67a48ae8e82e7b16e3c670a61ca9c4be62eae66cb7e1",
+      "validation_ids_sha256": "8362e40ee441e31964314fe4acec7562d9a0c03fe78beb3bdcbccc83f291e2b5",
+      "checks": {
+        "train_validation_disjoint": true,
+        "validation_not_in_outer_validation": true,
+        "validation_inside_outer_train": true,
+        "only_normal_used_for_ae_training": true,
+        "no_holdout_ids": true,
+        "counts_match_manifest": true
+      },
+      "channels_validation": {
+        "CADC0872": 93,
+        "CADC0873": 112,
+        "CADC0874": 35,
+        "CADC0886": 2,
+        "CADC0888": 41,
+        "CADC0890": 1,
+        "CADC0892": 36,
+        "CADC0894": 28
+      },
+      "channels_validation_anomalous": {
+        "CADC0872": 17,
+        "CADC0873": 11,
+        "CADC0888": 5,
+        "CADC0890": 1,
+        "CADC0894": 5
+      },
+      "feature_input": {
+        "raw_dim": 65,
+        "missing_values_inner_train": 140,
+        "missing_values_inner_validation": 70,
+        "inf_values_inner_train": 0,
+        "inf_values_inner_validation": 0,
+        "constant_columns_inner_train_normal": [],
+        "n_constant_columns_inner_train_normal": 0,
+        "note": "constant set is computed on normal inner-train only; per-config dimensions are in preprocessing_manifest.json"
+      },
+      "temporal_adjacency": {
+        "interval_overlap_pairs": 0,
+        "adjacent_pairs_le_60s": 15,
+        "adjacent_pairs_le_300s": 44,
+        "min_cross_gap_seconds": 1.0,
+        "disclosed": true
+      },
+      "labels": {
+        "used_in_training": false,
+        "used_in_preprocessing": false,
+        "used_for_threshold_selection": true,
+        "used_for_model_selection": true,
+        "scope": "inner validation only"
+      }
+    }
+  ],
+  "all_checks_pass": true,
+  "temporal_adjacency_summary": {
+    "note": "Nested folds are interleaved at temporal-block level: inner-validation segments can be temporally adjacent (small gap) to inner-train segments without any interval overlap. Counts below are sums over the 12 inner folds.",
+    "total_interval_overlap_pairs": 0,
+    "total_adjacent_pairs_le_60s": 224,
+    "total_adjacent_pairs_le_300s": 682
+  }
+}

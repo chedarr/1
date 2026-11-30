@@ -1,0 +1,534 @@
+{
+  "artifact": "ae_optimization_v3_nested_split_summary",
+  "stage": "AE-Optimization-v3",
+  "created_at_utc": "2026-11-16T11:29:37.076164Z",
+  "comparable_to_lab5": false,
+  "design": {
+    "n_outer_folds": 4,
+    "n_inner_folds": 3,
+    "seed": 42,
+    "assignment_unit": "contiguous temporal block per channel",
+    "labels_used_for_assignment": false,
+    "chronological_folds": false,
+    "holdout_used": false
+  },
+  "population": {
+    "total": 1389,
+    "normal": 1254,
+    "anomalous": 135,
+    "train_normal": 1014,
+    "validation_normal": 240,
+    "validation_anomalous": 135,
+    "n_channels": 8,
+    "channels": [
+      "CADC0872",
+      "CADC0873",
+      "CADC0874",
+      "CADC0886",
+      "CADC0888",
+      "CADC0890",
+      "CADC0892",
+      "CADC0894"
+    ],
+    "excluded_mode_b": 53,
+    "excluded_cadc0884": 158,
+    "excluded_anomalous_train": 153,
+    "holdout_total": 392
+  },
+  "fold_sizes": [
+    {
+      "fold_id": "outer_0",
+      "outer_train_total": 1040,
+      "outer_train_normal": 941,
+      "outer_train_anomalous": 99,
+      "outer_validation_total": 349,
+      "outer_validation_normal": 313,
+      "outer_validation_anomalous": 36,
+      "outer_validation_channels": 8,
+      "outer_validation_temporal_blocks": 23,
+      "inner_validation_sizes": [
+        347,
+        346,
+        347
+      ],
+      "inner_validation_positives": [
+        41,
+        43,
+        15
+      ]
+    },
+    {
+      "fold_id": "outer_1",
+      "outer_train_total": 1039,
+      "outer_train_normal": 928,
+      "outer_train_anomalous": 111,
+      "outer_validation_total": 350,
+      "outer_validation_normal": 326,
+      "outer_validation_anomalous": 24,
+      "outer_validation_channels": 8,
+      "outer_validation_temporal_blocks": 21,
+      "inner_validation_sizes": [
+        349,
+        342,
+        348
+      ],
+      "inner_validation_positives": [
+        34,
+        40,
+        37
+      ]
+    },
+    {
+      "fold_id": "outer_2",
+      "outer_train_total": 1045,
+      "outer_train_normal": 955,
+      "outer_train_anomalous": 90,
+      "outer_validation_total": 344,
+      "outer_validation_normal": 299,
+      "outer_validation_anomalous": 45,
+      "outer_validation_channels": 8,
+      "outer_validation_temporal_blocks": 21,
+      "inner_validation_sizes": [
+        350,
+        347,
+        348
+      ],
+      "inner_validation_positives": [
+        31,
+        16,
+        43
+      ]
+    },
+    {
+      "fold_id": "outer_3",
+      "outer_train_total": 1043,
+      "outer_train_normal": 938,
+      "outer_train_anomalous": 105,
+      "outer_validation_total": 346,
+      "outer_validation_normal": 316,
+      "outer_validation_anomalous": 30,
+      "outer_validation_channels": 8,
+      "outer_validation_temporal_blocks": 21,
+      "inner_validation_sizes": [
+        347,
+        348,
+        348
+      ],
+      "inner_validation_positives": [
+        25,
+        41,
+        39
+      ]
+    }
+  ],
+  "positives_per_outer_fold": {
+    "outer_0": 36,
+    "outer_1": 24,
+    "outer_2": 45,
+    "outer_3": 30
+  },
+  "positives_per_inner_fold": {
+    "outer_0_inner_0": 41,
+    "outer_0_inner_1": 43,
+    "outer_0_inner_2": 15,
+    "outer_1_inner_0": 34,
+    "outer_1_inner_1": 40,
+    "outer_1_inner_2": 37,
+    "outer_2_inner_0": 31,
+    "outer_2_inner_1": 16,
+    "outer_2_inner_2": 43,
+    "outer_3_inner_0": 25,
+    "outer_3_inner_1": 41,
+    "outer_3_inner_2": 39
+  },
+  "positives_by_channel_per_outer_fold": {
+    "outer_0": {
+      "CADC0872": 14,
+      "CADC0873": 0,
+      "CADC0874": 9,
+      "CADC0886": 1,
+      "CADC0888": 0,
+      "CADC0890": 1,
+      "CADC0892": 6,
+      "CADC0894": 5
+    },
+    "outer_1": {
+      "CADC0872": 10,
+      "CADC0873": 0,
+      "CADC0874": 0,
+      "CADC0886": 1,
+      "CADC0888": 11,
+      "CADC0890": 0,
+      "CADC0892": 0,
+      "CADC0894": 2
+    },
+    "outer_2": {
+      "CADC0872": 8,
+      "CADC0873": 21,
+      "CADC0874": 13,
+      "CADC0886": 0,
+      "CADC0888": 3,
+      "CADC0890": 0,
+      "CADC0892": 0,
+      "CADC0894": 0
+    },
+    "outer_3": {
+      "CADC0872": 0,
+      "CADC0873": 16,
+      "CADC0874": 1,
+      "CADC0886": 0,
+      "CADC0888": 6,
+      "CADC0890": 1,
+      "CADC0892": 5,
+      "CADC0894": 1
+    }
+  },
+  "insufficient_support": [],
+  "low_positive_support": [],
+  "channel_insufficient_support": [
+    {
+      "split": "outer_0",
+      "channel": "CADC0873",
+      "validation_segments": 113,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0",
+      "channel": "CADC0888",
+      "validation_segments": 42,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1",
+      "channel": "CADC0873",
+      "validation_segments": 112,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1",
+      "channel": "CADC0874",
+      "validation_segments": 35,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1",
+      "channel": "CADC0890",
+      "validation_segments": 1,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1",
+      "channel": "CADC0892",
+      "validation_segments": 36,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2",
+      "channel": "CADC0886",
+      "validation_segments": 2,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2",
+      "channel": "CADC0890",
+      "validation_segments": 1,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2",
+      "channel": "CADC0892",
+      "validation_segments": 36,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2",
+      "channel": "CADC0894",
+      "validation_segments": 27,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3",
+      "channel": "CADC0872",
+      "validation_segments": 94,
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3",
+      "channel": "CADC0886",
+      "validation_segments": 2,
+      "validation_anomalous": 0
+    }
+  ],
+  "inner_channel_insufficient_support": [
+    {
+      "split": "outer_0_inner_0",
+      "channel": "CADC0872",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0_inner_0",
+      "channel": "CADC0886",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0_inner_0",
+      "channel": "CADC0892",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0_inner_0",
+      "channel": "CADC0894",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0_inner_1",
+      "channel": "CADC0874",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0_inner_1",
+      "channel": "CADC0886",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0_inner_1",
+      "channel": "CADC0890",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0_inner_2",
+      "channel": "CADC0873",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0_inner_2",
+      "channel": "CADC0890",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0_inner_2",
+      "channel": "CADC0892",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_0_inner_2",
+      "channel": "CADC0894",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1_inner_0",
+      "channel": "CADC0872",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1_inner_0",
+      "channel": "CADC0886",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1_inner_1",
+      "channel": "CADC0894",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1_inner_2",
+      "channel": "CADC0874",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1_inner_2",
+      "channel": "CADC0886",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1_inner_2",
+      "channel": "CADC0888",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1_inner_2",
+      "channel": "CADC0890",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_1_inner_2",
+      "channel": "CADC0894",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2_inner_0",
+      "channel": "CADC0873",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2_inner_1",
+      "channel": "CADC0873",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2_inner_1",
+      "channel": "CADC0874",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2_inner_1",
+      "channel": "CADC0886",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2_inner_1",
+      "channel": "CADC0888",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2_inner_1",
+      "channel": "CADC0890",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_2_inner_2",
+      "channel": "CADC0886",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3_inner_0",
+      "channel": "CADC0873",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3_inner_0",
+      "channel": "CADC0888",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3_inner_0",
+      "channel": "CADC0890",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3_inner_0",
+      "channel": "CADC0894",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3_inner_1",
+      "channel": "CADC0890",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3_inner_1",
+      "channel": "CADC0892",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3_inner_2",
+      "channel": "CADC0874",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3_inner_2",
+      "channel": "CADC0886",
+      "validation_anomalous": 0
+    },
+    {
+      "split": "outer_3_inner_2",
+      "channel": "CADC0892",
+      "validation_anomalous": 0
+    }
+  ],
+  "integrity_flags": {
+    "no_holdout_ids": true,
+    "no_mode_b_ids": true,
+    "no_cadc0884_ids": true,
+    "no_anomalous_train_ids": true,
+    "all_ids_in_population": true,
+    "all_population_ids_used": true,
+    "no_segment_crosses_train_validation": true,
+    "no_temporal_block_split": true,
+    "no_temporal_overlap": true,
+    "outer_validation_partition_exact": true,
+    "inner_contained_in_outer_train": true,
+    "counts_match_data_manifest": true,
+    "id_hashes_match_stage_b_contract": true,
+    "source_hashes_match_manifest": true,
+    "no_labels_in_assignment": true,
+    "no_training_performed": true,
+    "no_metrics_computed": true
+  },
+  "checks": {
+    "count_checks": {
+      "train_normal_1014": true,
+      "validation_normal_240": true,
+      "anomalous_validation_135": true,
+      "anomalous_train_153": true,
+      "mode_b_53": true,
+      "cadc0884_158": true,
+      "holdout_392": true,
+      "train_normal_subset_stage_a_train": true,
+      "validation_normal_subset_stage_a_val": true,
+      "anomalous_validation_subset_stage_a_val": true,
+      "train_normal_disjoint_validation_normal": true,
+      "no_holdout_in_train_normal": true,
+      "no_holdout_in_validation_normal": true,
+      "no_holdout_in_anomalous_validation": true,
+      "mode_b_disjoint_population": true,
+      "cadc0884_disjoint_population": true,
+      "mode_b_stage_a_decomposition_12_19_22": true,
+      "mode_b_not_anomalous": true,
+      "mode_b_subset_confirmed_normal_v2": true
+    },
+    "id_hash_checks": {
+      "train_normal": true,
+      "validation_normal": true,
+      "anomalous_validation": true,
+      "mode_b": true,
+      "cadc0884": true
+    },
+    "source_sha256_verification": {
+      "split_design": {
+        "path": "json/opssat_ad_ae_improvement/split/split_design.json",
+        "sha256": "bba3b2a6a722e46abb4cf5499d5eb9916bf17a4b1eb049856606f4ac92ddfb70",
+        "matches_manifest": true
+      },
+      "split_manifest": {
+        "path": "json/opssat_ad_ae_improvement/split/split_manifest.json",
+        "sha256": "b336a884bc4fedb19b4720944317b02ae171691c1b4152c0583c4dc9678e09f8",
+        "matches_manifest": true
+      },
+      "stage_b_contract": {
+        "path": "json/opssat_ad_ae_improvement/contracts/stage_b/stage_b_contract.json",
+        "sha256": "08aeb10063ba22277f6cf563bc8a1b5b1e7ea4da115ff69ed138f1a18535776c",
+        "matches_manifest": true
+      },
+      "confirmed_normal_v2": {
+        "path": "json/opssat_ad_temporal_independence/confirmed_normal_v2.json",
+        "sha256": "a535d4c3eaedacfc7774c0728e685301e092820217d29d148926cc507dd3fc20",
+        "matches_manifest": true
+      }
+    },
+    "leakage": {
+      "holdout_ids_in_any_split": [],
+      "mode_b_ids_in_any_split": [],
+      "cadc0884_ids_in_any_split": [],
+      "anomalous_train_ids_in_any_split": [],
+      "ids_outside_population": [],
+      "population_ids_never_used": []
+    }
+  },
+  "temporal_adjacency": {
+    "note": "Folds are interleaved at temporal-block level, so a validation segment can sit next to a train segment in time (small gap) without any interval overlap.",
+    "outer_adjacent_pairs_le_60s": 106,
+    "outer_adjacent_pairs_le_300s": 356,
+    "outer_validation_segment_slots": 1389,
+    "interval_overlap_pairs": 0
+  },
+  "limitations": [
+    "Frozen Stage A blocks are singletons (no gap<=0 merge exists in the population), so block-level protection comes from the coarser contiguous temporal blocks used as assignment units.",
+    "Outer folds are interleaved in time, not chronological: each fold validates 3 contiguous temporal blocks per channel. This is required for positive coverage in every fold and is label-blind.",
+    "No train/validation interval overlap exists, but block-boundary temporal adjacency exists and is disclosed in temporal_adjacency and channel_temporal_overlap_audit.json.",
+    "Per-channel positive counts can be zero in some folds (channel_insufficient_support); channels are never removed from overall evaluation.",
+    "Anomalous Stage A train segments (153) are outside the nested population per data_manifest.",
+    "Holdout (392) was never read or assigned; no features or metrics were computed."
+  ],
+  "status": "pass"
+}

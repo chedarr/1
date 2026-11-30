@@ -1,0 +1,574 @@
+{
+  "artifact": "round_j_architecture_registry",
+  "stage": "Stage-J-Architecture-Benchmark-v1.1",
+  "created_at_utc": "2026-11-16T21:01:06.263441Z",
+  "comparable_to_lab5": false,
+  "input_dim": 18,
+  "features": [
+    "F0.mean",
+    "F0.var",
+    "F0.std",
+    "F0.len",
+    "F0.duration",
+    "F0.len_weighted",
+    "F0.gaps_squared",
+    "F0.n_peaks",
+    "F0.smooth10_n_peaks",
+    "F0.smooth20_n_peaks",
+    "F0.var_div_duration",
+    "F0.var_div_len",
+    "F0.diff_peaks",
+    "F0.diff2_peaks",
+    "F0.diff_var",
+    "F0.diff2_var",
+    "F0.kurtosis",
+    "F0.skew"
+  ],
+  "config_sha256": "2930a2e4798c9fb52c5617dcb50cb90ee1ef03d508c556f4089d422a634e8fb1",
+  "training_protocol": {
+    "max_epochs": 200,
+    "patience": 20,
+    "batch_size": 64,
+    "lr": 0.001,
+    "optimizer": "Adam",
+    "weight_decay": 0.0,
+    "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+  },
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "n_variants": 13,
+  "n_runs": 39,
+  "selection": {
+    "selected_by_anomaly_metric": false,
+    "selected_by_label": false,
+    "note": "all 13 variants are retained; no architecture pruning used labels"
+  },
+  "variants": [
+    {
+      "variant_id": "A0",
+      "config_id": "A0",
+      "family": "control",
+      "label": "control MLP-AE (Stage F/G/I-U reference shape)",
+      "architecture": "18-20-12-20-18",
+      "kind": "plain",
+      "hidden": [
+        20,
+        12,
+        20
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.0,
+      "l1_latent": 0.0,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1270,
+        "123": 1270,
+        "456": 1270
+      }
+    },
+    {
+      "variant_id": "A1",
+      "config_id": "A1",
+      "family": "compact",
+      "label": "compact bottleneck",
+      "architecture": "18-16-4-16-18",
+      "kind": "plain",
+      "hidden": [
+        16,
+        4,
+        16
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.0,
+      "l1_latent": 0.0,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 758,
+        "123": 758,
+        "456": 758
+      }
+    },
+    {
+      "variant_id": "A2",
+      "config_id": "A2",
+      "family": "wide",
+      "label": "wider MLP-AE",
+      "architecture": "18-24-8-24-18",
+      "kind": "plain",
+      "hidden": [
+        24,
+        8,
+        24
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.0,
+      "l1_latent": 0.0,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1322,
+        "123": 1322,
+        "456": 1322
+      }
+    },
+    {
+      "variant_id": "A3",
+      "config_id": "A3",
+      "family": "deep",
+      "label": "deep MLP-AE",
+      "architecture": "18-32-16-8-16-32-18",
+      "kind": "plain",
+      "hidden": [
+        32,
+        16,
+        8,
+        16,
+        32
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.0,
+      "l1_latent": 0.0,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 2554,
+        "123": 2554,
+        "456": 2554
+      }
+    },
+    {
+      "variant_id": "A4",
+      "config_id": "A4",
+      "family": "residual",
+      "label": "residual MLP-AE, additive skips at matching hidden widths",
+      "architecture": "18-20-12-20-18+skip",
+      "kind": "skip",
+      "hidden": [
+        20,
+        12,
+        20
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.0,
+      "l1_latent": 0.0,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1270,
+        "123": 1270,
+        "456": 1270
+      }
+    },
+    {
+      "variant_id": "A5-s0.05",
+      "config_id": "A5",
+      "family": "denoising",
+      "label": "denoising A2, sigma=0.05 (clean target)",
+      "architecture": "18-24-8-24-18",
+      "kind": "plain",
+      "hidden": [
+        24,
+        8,
+        24
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.05,
+      "l1_latent": 0.0,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1322,
+        "123": 1322,
+        "456": 1322
+      }
+    },
+    {
+      "variant_id": "A5-s0.10",
+      "config_id": "A5",
+      "family": "denoising",
+      "label": "denoising A2, sigma=0.10 (clean target)",
+      "architecture": "18-24-8-24-18",
+      "kind": "plain",
+      "hidden": [
+        24,
+        8,
+        24
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.1,
+      "l1_latent": 0.0,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1322,
+        "123": 1322,
+        "456": 1322
+      }
+    },
+    {
+      "variant_id": "A5-s0.20",
+      "config_id": "A5",
+      "family": "denoising",
+      "label": "denoising A2, sigma=0.20 (clean target)",
+      "architecture": "18-24-8-24-18",
+      "kind": "plain",
+      "hidden": [
+        24,
+        8,
+        24
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.2,
+      "l1_latent": 0.0,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1322,
+        "123": 1322,
+        "456": 1322
+      }
+    },
+    {
+      "variant_id": "A6-l1e-5",
+      "config_id": "A6",
+      "family": "sparse",
+      "label": "sparse A2, L1 latent penalty 1e-5",
+      "architecture": "18-24-8-24-18",
+      "kind": "plain",
+      "hidden": [
+        24,
+        8,
+        24
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.0,
+      "l1_latent": 1e-05,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1322,
+        "123": 1322,
+        "456": 1322
+      }
+    },
+    {
+      "variant_id": "A6-l1e-4",
+      "config_id": "A6",
+      "family": "sparse",
+      "label": "sparse A2, L1 latent penalty 1e-4",
+      "architecture": "18-24-8-24-18",
+      "kind": "plain",
+      "hidden": [
+        24,
+        8,
+        24
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.0,
+      "l1_latent": 0.0001,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1322,
+        "123": 1322,
+        "456": 1322
+      }
+    },
+    {
+      "variant_id": "A6-l1e-3",
+      "config_id": "A6",
+      "family": "sparse",
+      "label": "sparse A2, L1 latent penalty 1e-3",
+      "architecture": "18-24-8-24-18",
+      "kind": "plain",
+      "hidden": [
+        24,
+        8,
+        24
+      ],
+      "latent": null,
+      "input_dim": 18,
+      "denoising_sigma": 0.0,
+      "l1_latent": 0.001,
+      "beta_kl": null,
+      "loss": "reconstruction MSE",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1322,
+        "123": 1322,
+        "456": 1322
+      }
+    },
+    {
+      "variant_id": "A7-L4",
+      "config_id": "A7",
+      "family": "vae",
+      "label": "VAE 18-24-latent4, reconstruction+KL, reconstruction primary",
+      "architecture": "18-24-latent4",
+      "kind": "vae",
+      "hidden": [
+        24
+      ],
+      "latent": 4,
+      "input_dim": 18,
+      "denoising_sigma": 0.0,
+      "l1_latent": 0.0,
+      "beta_kl": 1.0,
+      "loss": "reconstruction MSE + KL(beta=1)",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1226,
+        "123": 1226,
+        "456": 1226
+      }
+    },
+    {
+      "variant_id": "A7-L8",
+      "config_id": "A7",
+      "family": "vae",
+      "label": "VAE 18-24-latent8, reconstruction+KL, reconstruction primary",
+      "architecture": "18-24-latent8",
+      "kind": "vae",
+      "hidden": [
+        24
+      ],
+      "latent": 8,
+      "input_dim": 18,
+      "denoising_sigma": 0.0,
+      "l1_latent": 0.0,
+      "beta_kl": 1.0,
+      "loss": "reconstruction MSE + KL(beta=1)",
+      "training": {
+        "max_epochs": 200,
+        "patience": 20,
+        "batch_size": 64,
+        "lr": 0.001,
+        "optimizer": "Adam",
+        "weight_decay": 0.0,
+        "early_stopping": "normal calibration (121) reconstruction MSE, restore best epoch"
+      },
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "normal_only": true,
+      "labels_used": false,
+      "param_count": {
+        "42": 1522,
+        "123": 1522,
+        "456": 1522
+      }
+    }
+  ],
+  "scaler": {
+    "path": "json/round_j_architecture_benchmark/scalers/CFG00_standard_scaler.json",
+    "sha256_file": "39842e05bc0329b983e34c1a529c88cfe0bf64eb7073889a825b555956c49573",
+    "canonical_sha256": "a9f86c5a05cef3a39b9ddbf5b674349c5212ac98315c5ff94404ea7aeec32de8"
+  }
+}

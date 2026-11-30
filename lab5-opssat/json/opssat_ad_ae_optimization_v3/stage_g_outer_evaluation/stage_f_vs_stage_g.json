@@ -1,0 +1,139 @@
+{
+  "artifact": "stage_g_stage_f_vs_stage_g",
+  "stage": "Stage-G-Nested-Outer-Evaluation-v1.0",
+  "created_at_utc": "2026-11-16T14:57:18.787752Z",
+  "comparable_to_lab5": false,
+  "folds": [
+    {
+      "outer_fold": "outer_0",
+      "config_id": "CFG00",
+      "stage_f_inner": {
+        "n_runs": 9,
+        "pr_auc_mean": 0.7106044035717933,
+        "pr_auc_std": 0.13522735213329068,
+        "point_f2_mean": 0.7617674418751076,
+        "point_f2_std": 0.1722978031924843,
+        "segment_f2_mean": 0.74819998037233,
+        "threshold_rule": "best length-weighted Point F2 on inner validation (labels used)"
+      },
+      "stage_g_outer": {
+        "n_runs": 3,
+        "pr_auc_mean": 0.7463219347662416,
+        "pr_auc_std": 0.016555138360166356,
+        "point_f2_mean": 0.09680136386721828,
+        "point_f2_std": 0.048410216727935315,
+        "segment_f2_mean": 0.1457253171538886,
+        "threshold_rule": "q0.99 of normal-only inner OOF (frozen)"
+      },
+      "delta_outer_minus_inner": {
+        "pr_auc": 0.035717531194448315,
+        "point_f2": -0.6649660780078893,
+        "segment_f2": -0.6024746632184415
+      }
+    },
+    {
+      "outer_fold": "outer_1",
+      "config_id": "CFG00",
+      "stage_f_inner": {
+        "n_runs": 9,
+        "pr_auc_mean": 0.7825593586066355,
+        "pr_auc_std": 0.12647417145152018,
+        "point_f2_mean": 0.8451047252680607,
+        "point_f2_std": 0.07606664938151139,
+        "segment_f2_mean": 0.7733723374131787,
+        "threshold_rule": "best length-weighted Point F2 on inner validation (labels used)"
+      },
+      "stage_g_outer": {
+        "n_runs": 3,
+        "pr_auc_mean": 0.7943324705076842,
+        "pr_auc_std": 0.009402197649935268,
+        "point_f2_mean": 0.6493004376998875,
+        "point_f2_std": 0.006090888848097171,
+        "segment_f2_mean": 0.5484345201470584,
+        "threshold_rule": "q0.99 of normal-only inner OOF (frozen)"
+      },
+      "delta_outer_minus_inner": {
+        "pr_auc": 0.011773111901048683,
+        "point_f2": -0.19580428756817314,
+        "segment_f2": -0.22493781726612028
+      }
+    },
+    {
+      "outer_fold": "outer_2",
+      "config_id": "CFG00",
+      "stage_f_inner": {
+        "n_runs": 9,
+        "pr_auc_mean": 0.6856977258509533,
+        "pr_auc_std": 0.15898451165879013,
+        "point_f2_mean": 0.7716750545773172,
+        "point_f2_std": 0.0816803525379794,
+        "segment_f2_mean": 0.6902532284344581,
+        "threshold_rule": "best length-weighted Point F2 on inner validation (labels used)"
+      },
+      "stage_g_outer": {
+        "n_runs": 3,
+        "pr_auc_mean": 0.827377456179812,
+        "pr_auc_std": 0.015136339906861435,
+        "point_f2_mean": 0.6534564946571705,
+        "point_f2_std": 0.05380818309161387,
+        "segment_f2_mean": 0.5832921790262936,
+        "threshold_rule": "q0.99 of normal-only inner OOF (frozen)"
+      },
+      "delta_outer_minus_inner": {
+        "pr_auc": 0.1416797303288586,
+        "point_f2": -0.11821855992014674,
+        "segment_f2": -0.10696104940816453
+      }
+    },
+    {
+      "outer_fold": "outer_3",
+      "config_id": "CFG00",
+      "stage_f_inner": {
+        "n_runs": 9,
+        "pr_auc_mean": 0.7701602036033981,
+        "pr_auc_std": 0.08752275631420385,
+        "point_f2_mean": 0.8486200964504306,
+        "point_f2_std": 0.039230671967783716,
+        "segment_f2_mean": 0.787551014496133,
+        "threshold_rule": "best length-weighted Point F2 on inner validation (labels used)"
+      },
+      "stage_g_outer": {
+        "n_runs": 3,
+        "pr_auc_mean": 0.7454510280880277,
+        "pr_auc_std": 0.015253719255155196,
+        "point_f2_mean": 0.6274786072893268,
+        "point_f2_std": 0.004700735030351598,
+        "segment_f2_mean": 0.5728183410718234,
+        "threshold_rule": "q0.99 of normal-only inner OOF (frozen)"
+      },
+      "delta_outer_minus_inner": {
+        "pr_auc": -0.02470917551537044,
+        "point_f2": -0.22114148916110377,
+        "segment_f2": -0.21473267342430957
+      }
+    }
+  ],
+  "overall": {
+    "stage_f_inner": {
+      "pr_auc_mean": 0.7372554229081951,
+      "point_f2_mean": 0.8067918295427291,
+      "segment_f2_mean": 0.7498441401790249
+    },
+    "stage_g_outer": {
+      "pr_auc_mean": 0.7783707223854414,
+      "point_f2_mean": 0.5067592258784008,
+      "segment_f2_mean": 0.46256758934976605
+    },
+    "delta_outer_minus_inner": {
+      "pr_auc_mean": 0.04111529947724624,
+      "point_f2_mean": -0.30003260366432827,
+      "segment_f2_mean": -0.28727655082925885
+    }
+  },
+  "caveats": [
+    "Stage F inner numbers are SELECTION-time numbers: each inner fold's threshold was chosen to maximise Point F2 on that same inner validation, so they are optimistically biased.",
+    "Stage G outer numbers are EVALUATION-time numbers at a frozen q0.99 threshold that never saw the outer labels.",
+    "The comparison is therefore not a like-for-like estimate of the same quantity.",
+    "The inner and outer sets are not independent same-sample measurements: inner validation segments are a subset of the outer training set, and all folds are drawn from the same 1,389-segment population."
+  ]
+}

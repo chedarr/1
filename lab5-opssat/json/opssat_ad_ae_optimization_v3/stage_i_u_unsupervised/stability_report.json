@@ -1,0 +1,473 @@
+{
+  "artifact": "stage_i_u_stability_report",
+  "stage": "Stage-I-U-Strict-Unsupervised-Threshold-Discovery-v1.0",
+  "created_at_utc": "2026-11-16T19:30:23.439480Z",
+  "comparable_to_lab5": false,
+  "labels_loaded": false,
+  "candidate": {
+    "config": "global",
+    "scoring": "max_abs_standardized_residual",
+    "method_family": "quantile",
+    "method": "quantile_q0.98",
+    "alpha": 0.020000000000000018,
+    "param": {
+      "q": 0.98
+    },
+    "threshold_mean": 6.034810408918305,
+    "threshold_std": 0.5974304698476983,
+    "threshold_cv": 0.09899738837937816,
+    "threshold_min": 4.481112828157977,
+    "threshold_max": 6.967943134710914,
+    "rate_mean": 0.026129473138272758,
+    "rate_error_mean": 0.012742827295248903,
+    "rate_error_max": 0.029586776859504116,
+    "channel_rate_std_mean": 0.07570218467628893,
+    "temporal_rate_std_mean": 0.02934320993775758,
+    "tail_count_mean": 3.6,
+    "n_valid": 30,
+    "n_scenarios": 30,
+    "normal_only_composite": 0.3118712273641851
+  },
+  "per_scenario": [
+    {
+      "scenario_id": "primary_s42_A",
+      "kind": "primary_role_split",
+      "seed": 42,
+      "fold": "primary",
+      "threshold": 6.542064544518901,
+      "empirical_rate": 0.0,
+      "rate_error_vs_nominal": 0.020000000000000018,
+      "channel_rate_std": 0.0,
+      "temporal_rate_std": 0.0,
+      "valid": true
+    },
+    {
+      "scenario_id": "primary_s42_B",
+      "kind": "primary_role_split",
+      "seed": 42,
+      "fold": "primary",
+      "threshold": 5.692939975888732,
+      "empirical_rate": 0.049586776859504134,
+      "rate_error_vs_nominal": 0.029586776859504116,
+      "channel_rate_std": 0.20327890704543541,
+      "temporal_rate_std": 0.08660254037844388,
+      "valid": true
+    },
+    {
+      "scenario_id": "primary_s123_A",
+      "kind": "primary_role_split",
+      "seed": 123,
+      "fold": "primary",
+      "threshold": 4.563435763913804,
+      "empirical_rate": 0.049586776859504134,
+      "rate_error_vs_nominal": 0.029586776859504116,
+      "channel_rate_std": 0.20327890704543541,
+      "temporal_rate_std": 0.08660254037844388,
+      "valid": true
+    },
+    {
+      "scenario_id": "primary_s123_B",
+      "kind": "primary_role_split",
+      "seed": 123,
+      "fold": "primary",
+      "threshold": 6.749941559408599,
+      "empirical_rate": 0.0,
+      "rate_error_vs_nominal": 0.020000000000000018,
+      "channel_rate_std": 0.0,
+      "temporal_rate_std": 0.0,
+      "valid": true
+    },
+    {
+      "scenario_id": "primary_s456_A",
+      "kind": "primary_role_split",
+      "seed": 456,
+      "fold": "primary",
+      "threshold": 6.527531836383019,
+      "empirical_rate": 0.0,
+      "rate_error_vs_nominal": 0.020000000000000018,
+      "channel_rate_std": 0.0,
+      "temporal_rate_std": 0.0,
+      "valid": true
+    },
+    {
+      "scenario_id": "primary_s456_B",
+      "kind": "primary_role_split",
+      "seed": 456,
+      "fold": "primary",
+      "threshold": 4.481112828157977,
+      "empirical_rate": 0.04132231404958678,
+      "rate_error_vs_nominal": 0.02132231404958676,
+      "channel_rate_std": 0.16939908920452953,
+      "temporal_rate_std": 0.07216878364870322,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_0_s42_A",
+      "kind": "outer_stability",
+      "seed": 42,
+      "fold": "outer_0",
+      "threshold": 5.636776034480837,
+      "empirical_rate": 0.019230769230769232,
+      "rate_error_vs_nominal": 0.0007692307692307859,
+      "channel_rate_std": 0.034780550690336025,
+      "temporal_rate_std": 0.021260415322791024,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_0_s42_B",
+      "kind": "outer_stability",
+      "seed": 42,
+      "fold": "outer_0",
+      "threshold": 5.807423641640205,
+      "empirical_rate": 0.044585987261146494,
+      "rate_error_vs_nominal": 0.024585987261146476,
+      "channel_rate_std": 0.0703075636937653,
+      "temporal_rate_std": 0.01093038006729483,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_1_s42_A",
+      "kind": "outer_stability",
+      "seed": 42,
+      "fold": "outer_1",
+      "threshold": 6.8691004401799995,
+      "empirical_rate": 0.012269938650306749,
+      "rate_error_vs_nominal": 0.007730061349693269,
+      "channel_rate_std": 0.031828921611829535,
+      "temporal_rate_std": 0.01234944279547523,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_1_s42_B",
+      "kind": "outer_stability",
+      "seed": 42,
+      "fold": "outer_1",
+      "threshold": 6.274218909975842,
+      "empirical_rate": 0.03680981595092025,
+      "rate_error_vs_nominal": 0.01680981595092023,
+      "channel_rate_std": 0.13041013273932528,
+      "temporal_rate_std": 0.037602724659845335,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_2_s42_A",
+      "kind": "outer_stability",
+      "seed": 42,
+      "fold": "outer_2",
+      "threshold": 5.865577630716424,
+      "empirical_rate": 0.02,
+      "rate_error_vs_nominal": 1.734723475976807e-17,
+      "channel_rate_std": 0.07985957062499248,
+      "temporal_rate_std": 0.03510913799126103,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_2_s42_B",
+      "kind": "outer_stability",
+      "seed": 42,
+      "fold": "outer_2",
+      "threshold": 5.237130939102568,
+      "empirical_rate": 0.026845637583892617,
+      "rate_error_vs_nominal": 0.006845637583892599,
+      "channel_rate_std": 0.04354994574307544,
+      "temporal_rate_std": 0.019110994086122907,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_3_s42_A",
+      "kind": "outer_stability",
+      "seed": 42,
+      "fold": "outer_3",
+      "threshold": 6.522945222168939,
+      "empirical_rate": 0.04430379746835443,
+      "rate_error_vs_nominal": 0.024303797468354413,
+      "channel_rate_std": 0.07804932067306841,
+      "temporal_rate_std": 0.037954388761153056,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_3_s42_B",
+      "kind": "outer_stability",
+      "seed": 42,
+      "fold": "outer_3",
+      "threshold": 5.753032316646437,
+      "empirical_rate": 0.0189873417721519,
+      "rate_error_vs_nominal": 0.0010126582278481185,
+      "channel_rate_std": 0.05714131746459915,
+      "temporal_rate_std": 0.021213857185490584,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_0_s123_A",
+      "kind": "outer_stability",
+      "seed": 123,
+      "fold": "outer_0",
+      "threshold": 5.645757981290762,
+      "empirical_rate": 0.03205128205128205,
+      "rate_error_vs_nominal": 0.01205128205128203,
+      "channel_rate_std": 0.04165018022265025,
+      "temporal_rate_std": 0.021260415322791024,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_0_s123_B",
+      "kind": "outer_stability",
+      "seed": 123,
+      "fold": "outer_0",
+      "threshold": 6.628424865425434,
+      "empirical_rate": 0.01910828025477707,
+      "rate_error_vs_nominal": 0.0008917197452229485,
+      "channel_rate_std": 0.06674789581784221,
+      "temporal_rate_std": 0.021260415322791024,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_1_s123_A",
+      "kind": "outer_stability",
+      "seed": 123,
+      "fold": "outer_1",
+      "threshold": 6.382534892723338,
+      "empirical_rate": 0.006134969325153374,
+      "rate_error_vs_nominal": 0.013865030674846644,
+      "channel_rate_std": 0.028667538173074228,
+      "temporal_rate_std": 0.010825317547305485,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_1_s123_B",
+      "kind": "outer_stability",
+      "seed": 123,
+      "fold": "outer_1",
+      "threshold": 5.782887425940683,
+      "empirical_rate": 0.03067484662576687,
+      "rate_error_vs_nominal": 0.010674846625766853,
+      "channel_rate_std": 0.10535041678826106,
+      "temporal_rate_std": 0.03230376796976811,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_2_s123_A",
+      "kind": "outer_stability",
+      "seed": 123,
+      "fold": "outer_2",
+      "threshold": 5.223817992177046,
+      "empirical_rate": 0.03333333333333333,
+      "rate_error_vs_nominal": 0.013333333333333315,
+      "channel_rate_std": 0.10515911938290597,
+      "temporal_rate_std": 0.029494391901468808,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_2_s123_B",
+      "kind": "outer_stability",
+      "seed": 123,
+      "fold": "outer_2",
+      "threshold": 6.226409674301743,
+      "empirical_rate": 0.013422818791946308,
+      "rate_error_vs_nominal": 0.006577181208053709,
+      "channel_rate_std": 0.031828921611829535,
+      "temporal_rate_std": 0.013513513513513514,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_3_s123_A",
+      "kind": "outer_stability",
+      "seed": 123,
+      "fold": "outer_3",
+      "threshold": 6.247566734528708,
+      "empirical_rate": 0.0379746835443038,
+      "rate_error_vs_nominal": 0.01797468354430378,
+      "channel_rate_std": 0.08448492395144937,
+      "temporal_rate_std": 0.03856955984640688,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_3_s123_B",
+      "kind": "outer_stability",
+      "seed": 123,
+      "fold": "outer_3",
+      "threshold": 5.726645574629701,
+      "empirical_rate": 0.012658227848101266,
+      "rate_error_vs_nominal": 0.007341772151898752,
+      "channel_rate_std": 0.057335076346148456,
+      "temporal_rate_std": 0.022205779584216375,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_0_s456_A",
+      "kind": "outer_stability",
+      "seed": 456,
+      "fold": "outer_0",
+      "threshold": 6.166581618436824,
+      "empirical_rate": 0.03205128205128205,
+      "rate_error_vs_nominal": 0.01205128205128203,
+      "channel_rate_std": 0.06441316061711312,
+      "temporal_rate_std": 0.021260415322791024,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_0_s456_B",
+      "kind": "outer_stability",
+      "seed": 456,
+      "fold": "outer_0",
+      "threshold": 6.532615282865734,
+      "empirical_rate": 0.03184713375796178,
+      "rate_error_vs_nominal": 0.011847133757961766,
+      "channel_rate_std": 0.07379255327946158,
+      "temporal_rate_std": 0.020975843938405354,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_1_s456_A",
+      "kind": "outer_stability",
+      "seed": 456,
+      "fold": "outer_1",
+      "threshold": 6.010343944843314,
+      "empirical_rate": 0.03680981595092025,
+      "rate_error_vs_nominal": 0.01680981595092023,
+      "channel_rate_std": 0.10174221581162417,
+      "temporal_rate_std": 0.050245484154004476,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_1_s456_B",
+      "kind": "outer_stability",
+      "seed": 456,
+      "fold": "outer_1",
+      "threshold": 6.375538791407811,
+      "empirical_rate": 0.03680981595092025,
+      "rate_error_vs_nominal": 0.01680981595092023,
+      "channel_rate_std": 0.10296930888098925,
+      "temporal_rate_std": 0.027887176956586542,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_2_s456_A",
+      "kind": "outer_stability",
+      "seed": 456,
+      "fold": "outer_2",
+      "threshold": 6.2826837174886165,
+      "empirical_rate": 0.02,
+      "rate_error_vs_nominal": 1.734723475976807e-17,
+      "channel_rate_std": 0.07985957062499248,
+      "temporal_rate_std": 0.03510913799126103,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_2_s456_B",
+      "kind": "outer_stability",
+      "seed": 456,
+      "fold": "outer_2",
+      "threshold": 6.465472499173892,
+      "empirical_rate": 0.026845637583892617,
+      "rate_error_vs_nominal": 0.006845637583892599,
+      "channel_rate_std": 0.05489621704482535,
+      "temporal_rate_std": 0.019110994086122907,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_3_s456_A",
+      "kind": "outer_stability",
+      "seed": 456,
+      "fold": "outer_3",
+      "threshold": 6.967943134710914,
+      "empirical_rate": 0.03164556962025317,
+      "rate_error_vs_nominal": 0.011645569620253149,
+      "channel_rate_std": 0.08428160067988656,
+      "temporal_rate_std": 0.04206021002394523,
+      "valid": true
+    },
+    {
+      "scenario_id": "outer_3_s456_B",
+      "kind": "outer_stability",
+      "seed": 456,
+      "fold": "outer_3",
+      "threshold": 5.8558564944223175,
+      "empirical_rate": 0.0189873417721519,
+      "rate_error_vs_nominal": 0.0010126582278481185,
+      "channel_rate_std": 0.08600261451922268,
+      "temporal_rate_std": 0.03330866937632457,
+      "valid": true
+    }
+  ],
+  "by_kind": {
+    "outer_stability": {
+      "n": 24,
+      "threshold_mean": 6.103636906636588,
+      "threshold_std": 0.4512351691554762,
+      "rate_mean": 0.026807846932482823,
+      "rate_error_mean": 0.010074539628703005
+    },
+    "primary_role_split": {
+      "n": 6,
+      "threshold_mean": 5.7595044180451715,
+      "threshold_std": 0.93563955892097,
+      "rate_mean": 0.023415977961432508,
+      "rate_error_mean": 0.023415977961432508
+    }
+  },
+  "by_seed": {
+    "123": {
+      "n": 10,
+      "threshold_mean": 5.917742246433982,
+      "threshold_std": 0.6373439871672718,
+      "rate_mean": 0.02349452186341682,
+      "rate_error_mean": 0.013229662619421215
+    },
+    "42": {
+      "n": 10,
+      "threshold_mean": 6.0201209655318895,
+      "threshold_std": 0.4814689506476012,
+      "rate_mean": 0.027262006477704583,
+      "rate_error_mean": 0.013164396547059004
+    },
+    "456": {
+      "n": 10,
+      "threshold_mean": 6.166568014789042,
+      "threshold_std": 0.6336158058098771,
+      "rate_mean": 0.02763189107369688,
+      "rate_error_mean": 0.01183442271926649
+    }
+  },
+  "by_fold": {
+    "outer_0": {
+      "n": 6,
+      "threshold_mean": 6.069596570689966,
+      "threshold_std": 0.4024485270323636,
+      "rate_mean": 0.02981245576786978,
+      "rate_error_mean": 0.01036610593935434
+    },
+    "outer_1": {
+      "n": 6,
+      "threshold_mean": 6.282437400845165,
+      "threshold_std": 0.338258645700016,
+      "rate_mean": 0.026584867075664625,
+      "rate_error_mean": 0.013783231083844577
+    },
+    "outer_2": {
+      "n": 6,
+      "threshold_mean": 5.883515408826715,
+      "threshold_std": 0.49479308790971105,
+      "rate_mean": 0.023407904548844144,
+      "rate_error_mean": 0.005600298284862043
+    },
+    "outer_3": {
+      "n": 6,
+      "threshold_mean": 6.178998246184502,
+      "threshold_std": 0.4538585868851899,
+      "rate_mean": 0.02742616033755274,
+      "rate_error_mean": 0.010548523206751056
+    },
+    "primary": {
+      "n": 6,
+      "threshold_mean": 5.7595044180451715,
+      "threshold_std": 0.93563955892097,
+      "rate_mean": 0.023415977961432508,
+      "rate_error_mean": 0.023415977961432508
+    }
+  },
+  "threshold_range": {
+    "min": 4.481112828157977,
+    "max": 6.967943134710914
+  }
+}

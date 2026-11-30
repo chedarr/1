@@ -1,0 +1,818 @@
+{
+  "artifact": "stage_f_feature_registry_snapshot",
+  "stage": "Stage-F-Nested-Feature-Screening-v1.0",
+  "created_at_utc": "2026-11-16T13:44:26.633558Z",
+  "comparable_to_lab5": false,
+  "source_catalog": {
+    "path": "json/opssat_ad_ae_optimization_v3/feature_catalog.json",
+    "sha256": "24d800f117a0fc5f92bb888a1e1e6511e6fbf6a8bb2d2d9774d70bc99fa67401"
+  },
+  "f0_order": [
+    "mean",
+    "var",
+    "std",
+    "len",
+    "duration",
+    "len_weighted",
+    "gaps_squared",
+    "n_peaks",
+    "smooth10_n_peaks",
+    "smooth20_n_peaks",
+    "var_div_duration",
+    "var_div_len",
+    "diff_peaks",
+    "diff2_peaks",
+    "diff_var",
+    "diff2_var",
+    "kurtosis",
+    "skew"
+  ],
+  "f0_count": 18,
+  "groups": {
+    "F0": {
+      "name": "original_18",
+      "availability": "always",
+      "features": [
+        "mean",
+        "var",
+        "std",
+        "len",
+        "duration",
+        "len_weighted",
+        "gaps_squared",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "var_div_duration",
+        "var_div_len",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "kurtosis",
+        "skew"
+      ],
+      "count": 18
+    },
+    "F1": {
+      "name": "distribution",
+      "availability": "per_segment",
+      "features": [
+        "q05",
+        "q10",
+        "q25",
+        "q50",
+        "q75",
+        "q90",
+        "q95",
+        "iqr",
+        "robust_range",
+        "mad",
+        "trimmed_mean"
+      ],
+      "count": 11
+    },
+    "F2": {
+      "name": "temporal_dynamics",
+      "availability": "per_segment",
+      "features": [
+        "mean_diff",
+        "median_diff",
+        "std_diff",
+        "mean_abs_diff",
+        "max_abs_jump",
+        "second_diff_mean",
+        "second_diff_std",
+        "pos_neg_jump_ratio",
+        "slope",
+        "slope_change"
+      ],
+      "count": 10
+    },
+    "F3": {
+      "name": "local_variability",
+      "availability": "per_segment",
+      "features": [
+        "rolling_var_mean",
+        "rolling_var_max",
+        "rolling_mad_mean",
+        "local_mean_dev_max",
+        "local_volatility",
+        "change_point_count",
+        "change_point_magnitude"
+      ],
+      "count": 7
+    },
+    "F4": {
+      "name": "frequency",
+      "availability": "length_quality_dependent",
+      "features": [
+        "dominant_freq",
+        "spectral_entropy",
+        "spectral_energy",
+        "low_high_energy_ratio",
+        "spectral_centroid",
+        "availability_flag"
+      ],
+      "count": 6
+    },
+    "F5": {
+      "name": "distribution_tails",
+      "availability": "per_segment",
+      "features": [
+        "kurtosis",
+        "skew",
+        "tail_ratio",
+        "extreme_quantile_deviation",
+        "upper_lower_tail_asymmetry",
+        "outlier_fraction"
+      ],
+      "count": 6
+    },
+    "F6": {
+      "name": "shape_structure",
+      "availability": "per_segment",
+      "features": [
+        "local_extrema_count",
+        "peak_density",
+        "peak_amplitude_dispersion",
+        "peak_interval_mean",
+        "peak_interval_std",
+        "zero_crossing_rate",
+        "monotonic_run_max"
+      ],
+      "count": 7
+    }
+  },
+  "features": [
+    {
+      "column": "F0.mean",
+      "group": "F0",
+      "name": "mean",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.var",
+      "group": "F0",
+      "name": "var",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.std",
+      "group": "F0",
+      "name": "std",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.len",
+      "group": "F0",
+      "name": "len",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.duration",
+      "group": "F0",
+      "name": "duration",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.len_weighted",
+      "group": "F0",
+      "name": "len_weighted",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.gaps_squared",
+      "group": "F0",
+      "name": "gaps_squared",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.n_peaks",
+      "group": "F0",
+      "name": "n_peaks",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.smooth10_n_peaks",
+      "group": "F0",
+      "name": "smooth10_n_peaks",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.smooth20_n_peaks",
+      "group": "F0",
+      "name": "smooth20_n_peaks",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.var_div_duration",
+      "group": "F0",
+      "name": "var_div_duration",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.var_div_len",
+      "group": "F0",
+      "name": "var_div_len",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.diff_peaks",
+      "group": "F0",
+      "name": "diff_peaks",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.diff2_peaks",
+      "group": "F0",
+      "name": "diff2_peaks",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.diff_var",
+      "group": "F0",
+      "name": "diff_var",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.diff2_var",
+      "group": "F0",
+      "name": "diff2_var",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.kurtosis",
+      "group": "F0",
+      "name": "kurtosis",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F0.skew",
+      "group": "F0",
+      "name": "skew",
+      "definition": "original OPSSAT-AD dataset.csv feature (verbatim)",
+      "source": "dataset.csv",
+      "availability": "always",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.q05",
+      "group": "F1",
+      "name": "q05",
+      "definition": "5th percentile of segment values (numpy linear interpolation)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.q10",
+      "group": "F1",
+      "name": "q10",
+      "definition": "10th percentile (linear)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.q25",
+      "group": "F1",
+      "name": "q25",
+      "definition": "25th percentile (linear)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.q50",
+      "group": "F1",
+      "name": "q50",
+      "definition": "50th percentile / median (linear)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.q75",
+      "group": "F1",
+      "name": "q75",
+      "definition": "75th percentile (linear)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.q90",
+      "group": "F1",
+      "name": "q90",
+      "definition": "90th percentile (linear)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.q95",
+      "group": "F1",
+      "name": "q95",
+      "definition": "95th percentile (linear)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.iqr",
+      "group": "F1",
+      "name": "iqr",
+      "definition": "q75 - q25",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.robust_range",
+      "group": "F1",
+      "name": "robust_range",
+      "definition": "q95 - q05",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.mad",
+      "group": "F1",
+      "name": "mad",
+      "definition": "median(|x - median(x)|)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F1.trimmed_mean",
+      "group": "F1",
+      "name": "trimmed_mean",
+      "definition": "mean of values inside [q10, q90]",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F2.mean_diff",
+      "group": "F2",
+      "name": "mean_diff",
+      "definition": "mean(first difference)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F2.median_diff",
+      "group": "F2",
+      "name": "median_diff",
+      "definition": "median(first difference)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F2.std_diff",
+      "group": "F2",
+      "name": "std_diff",
+      "definition": "population std (ddof=0) of first difference",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F2.mean_abs_diff",
+      "group": "F2",
+      "name": "mean_abs_diff",
+      "definition": "mean(|first difference|)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F2.max_abs_jump",
+      "group": "F2",
+      "name": "max_abs_jump",
+      "definition": "max(|first difference|)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F2.second_diff_mean",
+      "group": "F2",
+      "name": "second_diff_mean",
+      "definition": "mean(second difference)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F2.second_diff_std",
+      "group": "F2",
+      "name": "second_diff_std",
+      "definition": "population std (ddof=0) of second difference",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F2.pos_neg_jump_ratio",
+      "group": "F2",
+      "name": "pos_neg_jump_ratio",
+      "definition": "(n_positive_steps + 1) / (n_negative_steps + 1)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F2.slope",
+      "group": "F2",
+      "name": "slope",
+      "definition": "least-squares slope of x vs normalized time index in [0,1]",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F2.slope_change",
+      "group": "F2",
+      "name": "slope_change",
+      "definition": "slope(second half) - slope(first half), normalized time index",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F3.rolling_var_mean",
+      "group": "F3",
+      "name": "rolling_var_mean",
+      "definition": "mean of trailing-window (w=min(10,n)) population variance",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F3.rolling_var_max",
+      "group": "F3",
+      "name": "rolling_var_max",
+      "definition": "max of trailing-window population variance",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F3.rolling_mad_mean",
+      "group": "F3",
+      "name": "rolling_mad_mean",
+      "definition": "mean of trailing-window median absolute deviation",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F3.local_mean_dev_max",
+      "group": "F3",
+      "name": "local_mean_dev_max",
+      "definition": "max over trailing windows of |window_mean - segment_mean|",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F3.local_volatility",
+      "group": "F3",
+      "name": "local_volatility",
+      "definition": "mean(|rolling_std - mean(rolling_std)|)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F3.change_point_count",
+      "group": "F3",
+      "name": "change_point_count",
+      "definition": "count of |diff| > 3 * std(diff)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F3.change_point_magnitude",
+      "group": "F3",
+      "name": "change_point_magnitude",
+      "definition": "mean(|diff|) over those change points (0 if none)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F4.dominant_freq",
+      "group": "F4",
+      "name": "dominant_freq",
+      "definition": "frequency of largest non-DC FFT bin (Hann window, Hz)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "length_quality_dependent",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F4.spectral_entropy",
+      "group": "F4",
+      "name": "spectral_entropy",
+      "definition": "Shannon entropy of normalized non-DC power spectrum / log(n_bins)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "length_quality_dependent",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F4.spectral_energy",
+      "group": "F4",
+      "name": "spectral_energy",
+      "definition": "sum(non-DC power) / n",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "length_quality_dependent",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F4.low_high_energy_ratio",
+      "group": "F4",
+      "name": "low_high_energy_ratio",
+      "definition": "energy(f < 0.1*Nyquist) / energy(f >= 0.1*Nyquist)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "length_quality_dependent",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F4.spectral_centroid",
+      "group": "F4",
+      "name": "spectral_centroid",
+      "definition": "power-weighted mean frequency of non-DC bins (Hz)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "length_quality_dependent",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F4.availability_flag",
+      "group": "F4",
+      "name": "availability_flag",
+      "definition": "1.0 if n >= 16 samples else 0.0 (spectral features NaN below 16)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "length_quality_dependent",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F5.kurtosis",
+      "group": "F5",
+      "name": "kurtosis",
+      "definition": "Fisher kurtosis, biased (scipy.stats.kurtosis fisher=True bias=True)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": "F0.kurtosis"
+    },
+    {
+      "column": "F5.skew",
+      "group": "F5",
+      "name": "skew",
+      "definition": "biased skewness (scipy.stats.skew bias=True)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": "F0.skew"
+    },
+    {
+      "column": "F5.tail_ratio",
+      "group": "F5",
+      "name": "tail_ratio",
+      "definition": "|q95| / (|q05| + 1e-12)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F5.extreme_quantile_deviation",
+      "group": "F5",
+      "name": "extreme_quantile_deviation",
+      "definition": "max(|q99-q50|, |q01-q50|) / (iqr + 1e-12)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F5.upper_lower_tail_asymmetry",
+      "group": "F5",
+      "name": "upper_lower_tail_asymmetry",
+      "definition": "((q95-q50) - (q50-q05)) / (iqr + 1e-12)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F5.outlier_fraction",
+      "group": "F5",
+      "name": "outlier_fraction",
+      "definition": "fraction of values outside [q25-1.5*iqr, q75+1.5*iqr]",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F6.local_extrema_count",
+      "group": "F6",
+      "name": "local_extrema_count",
+      "definition": "count of sign changes in consecutive non-zero first differences",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F6.peak_density",
+      "group": "F6",
+      "name": "peak_density",
+      "definition": "local_extrema_count / n",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F6.peak_amplitude_dispersion",
+      "group": "F6",
+      "name": "peak_amplitude_dispersion",
+      "definition": "population std of local-maximum amplitudes (0 if < 2 maxima)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F6.peak_interval_mean",
+      "group": "F6",
+      "name": "peak_interval_mean",
+      "definition": "mean index distance between local maxima (0 if < 2 maxima)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F6.peak_interval_std",
+      "group": "F6",
+      "name": "peak_interval_std",
+      "definition": "population std of local-maximum index distances (0 if < 2 maxima)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F6.zero_crossing_rate",
+      "group": "F6",
+      "name": "zero_crossing_rate",
+      "definition": "fraction of steps crossing median(x)",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    },
+    {
+      "column": "F6.monotonic_run_max",
+      "group": "F6",
+      "name": "monotonic_run_max",
+      "definition": "longest run of same-sign non-zero differences / n",
+      "source": "segments.csv (per-segment, no cross-segment statistics)",
+      "availability": "per_segment",
+      "dtype": "float64",
+      "duplicate_semantics": null
+    }
+  ],
+  "feature_count_raw": 65,
+  "group_order": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6"
+  ],
+  "notes": [
+    "F0 values are taken verbatim from dataset.csv (original 18 features, fixed order).",
+    "F1-F6 values are computed per segment from segments.csv; no dataset-level statistics are used.",
+    "F5.kurtosis and F5.skew duplicate F0.kurtosis and F0.skew semantically (same biased scipy formula). They are kept as separate columns because the spec forbids pre-exclusion; duplication is disclosed here.",
+    "No descriptive distribution statistics are stored in this registry (avoids any pre-split global statistics)."
+  ],
+  "duplicates": [
+    "F5.kurtosis",
+    "F5.skew"
+  ]
+}

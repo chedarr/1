@@ -1,0 +1,241 @@
+{
+  "artifact": "stage_g_temporal_adjacency_disclosure",
+  "stage": "Stage-G-Nested-Outer-Evaluation-v1.0",
+  "created_at_utc": "2026-11-16T14:57:18.794475Z",
+  "comparable_to_lab5": false,
+  "block_rule": {
+    "merge_condition": "gap <= 0 or interval overlap",
+    "gap_definition": "max(0, start_b - end_a, start_a - end_b)",
+    "gap_threshold": 0,
+    "sort_key": [
+      "start_time",
+      "segment_id"
+    ],
+    "source": "json/opssat_ad_ae_improvement/split/split_design.json:block_rule"
+  },
+  "block_rule_result": {
+    "n_blocks": 1389,
+    "max_block_segments": 1,
+    "singleton_blocks": 1389,
+    "note": "No overlapping or touching (gap<=0) segment intervals exist in the nested population, so the frozen rule yields singleton blocks. Coarser proximity thresholds (60 s / 300 s) were rejected as arbitrary: json/opssat_ad_temporal_independence/temporal_links_analysis.json marks them descriptive only, not independence boundaries."
+  },
+  "statement": [
+    "The frozen Stage A block rule merges segments only when their intervals overlap or touch; in the 1,389-segment population this yields 1,389 singleton blocks, so no segment interval overlaps another.",
+    "Nested folds are built from coarser equal-count contiguous chunks of each channel's time order (86 outer blocks, max 38 segments per linked group).",
+    "Temporal independence is therefore NOT proven: adjacent blocks in time can land in different folds, and validation segments can be temporally adjacent to training segments.",
+    "Adjacency counts below are disclosed for outer and inner folds separately and are never mixed."
+  ],
+  "outer": {
+    "scope": "outer",
+    "folds": {
+      "outer_0": {
+        "n_blocks": 23,
+        "n_validation_segments": 349,
+        "validation_blocks_with_at_least_one_train_neighbour": 22,
+        "train_validation_adjacency_links": 32,
+        "validation_validation_adjacency_links": 8,
+        "max_gap_seconds_at_block_boundary": 10656200.0
+      },
+      "outer_1": {
+        "n_blocks": 21,
+        "n_validation_segments": 350,
+        "validation_blocks_with_at_least_one_train_neighbour": 19,
+        "train_validation_adjacency_links": 30,
+        "validation_validation_adjacency_links": 6,
+        "max_gap_seconds_at_block_boundary": 28774.0
+      },
+      "outer_2": {
+        "n_blocks": 21,
+        "n_validation_segments": 344,
+        "validation_blocks_with_at_least_one_train_neighbour": 19,
+        "train_validation_adjacency_links": 24,
+        "validation_validation_adjacency_links": 16,
+        "max_gap_seconds_at_block_boundary": 1665.0
+      },
+      "outer_3": {
+        "n_blocks": 21,
+        "n_validation_segments": 346,
+        "validation_blocks_with_at_least_one_train_neighbour": 21,
+        "train_validation_adjacency_links": 40,
+        "validation_validation_adjacency_links": 0,
+        "max_gap_seconds_at_block_boundary": 10656200.0
+      }
+    },
+    "n_blocks_total": 86,
+    "channels": [
+      "CADC0872",
+      "CADC0873",
+      "CADC0874",
+      "CADC0886",
+      "CADC0888",
+      "CADC0890",
+      "CADC0892",
+      "CADC0894"
+    ]
+  },
+  "inner": {
+    "outer_0": {
+      "scope": "inner (outer_0)",
+      "folds": {
+        "outer_0_inner_0": {
+          "n_blocks": 21,
+          "n_validation_segments": 347,
+          "validation_blocks_with_at_least_one_train_neighbour": 18,
+          "train_validation_adjacency_links": 24,
+          "validation_validation_adjacency_links": 12,
+          "max_gap_seconds_at_block_boundary": 10877711.0
+        },
+        "outer_0_inner_1": {
+          "n_blocks": 21,
+          "n_validation_segments": 346,
+          "validation_blocks_with_at_least_one_train_neighbour": 21,
+          "train_validation_adjacency_links": 31,
+          "validation_validation_adjacency_links": 6,
+          "max_gap_seconds_at_block_boundary": 10877711.0
+        },
+        "outer_0_inner_2": {
+          "n_blocks": 21,
+          "n_validation_segments": 347,
+          "validation_blocks_with_at_least_one_train_neighbour": 21,
+          "train_validation_adjacency_links": 31,
+          "validation_validation_adjacency_links": 6,
+          "max_gap_seconds_at_block_boundary": 72055.0
+        }
+      },
+      "n_blocks_total": 63,
+      "channels": [
+        "CADC0872",
+        "CADC0873",
+        "CADC0874",
+        "CADC0886",
+        "CADC0888",
+        "CADC0890",
+        "CADC0892",
+        "CADC0894"
+      ]
+    },
+    "outer_1": {
+      "scope": "inner (outer_1)",
+      "folds": {
+        "outer_1_inner_0": {
+          "n_blocks": 23,
+          "n_validation_segments": 349,
+          "validation_blocks_with_at_least_one_train_neighbour": 23,
+          "train_validation_adjacency_links": 32,
+          "validation_validation_adjacency_links": 10,
+          "max_gap_seconds_at_block_boundary": 10656200.0
+        },
+        "outer_1_inner_1": {
+          "n_blocks": 21,
+          "n_validation_segments": 342,
+          "validation_blocks_with_at_least_one_train_neighbour": 20,
+          "train_validation_adjacency_links": 32,
+          "validation_validation_adjacency_links": 6,
+          "max_gap_seconds_at_block_boundary": 677639.0
+        },
+        "outer_1_inner_2": {
+          "n_blocks": 21,
+          "n_validation_segments": 348,
+          "validation_blocks_with_at_least_one_train_neighbour": 19,
+          "train_validation_adjacency_links": 30,
+          "validation_validation_adjacency_links": 4,
+          "max_gap_seconds_at_block_boundary": 10656200.0
+        }
+      },
+      "n_blocks_total": 65,
+      "channels": [
+        "CADC0872",
+        "CADC0873",
+        "CADC0874",
+        "CADC0886",
+        "CADC0888",
+        "CADC0890",
+        "CADC0892",
+        "CADC0894"
+      ]
+    },
+    "outer_2": {
+      "scope": "inner (outer_2)",
+      "folds": {
+        "outer_2_inner_0": {
+          "n_blocks": 23,
+          "n_validation_segments": 350,
+          "validation_blocks_with_at_least_one_train_neighbour": 20,
+          "train_validation_adjacency_links": 31,
+          "validation_validation_adjacency_links": 8,
+          "max_gap_seconds_at_block_boundary": 44534.0
+        },
+        "outer_2_inner_1": {
+          "n_blocks": 21,
+          "n_validation_segments": 347,
+          "validation_blocks_with_at_least_one_train_neighbour": 19,
+          "train_validation_adjacency_links": 27,
+          "validation_validation_adjacency_links": 12,
+          "max_gap_seconds_at_block_boundary": 38820.0
+        },
+        "outer_2_inner_2": {
+          "n_blocks": 21,
+          "n_validation_segments": 348,
+          "validation_blocks_with_at_least_one_train_neighbour": 20,
+          "train_validation_adjacency_links": 28,
+          "validation_validation_adjacency_links": 8,
+          "max_gap_seconds_at_block_boundary": 44534.0
+        }
+      },
+      "n_blocks_total": 65,
+      "channels": [
+        "CADC0872",
+        "CADC0873",
+        "CADC0874",
+        "CADC0886",
+        "CADC0888",
+        "CADC0890",
+        "CADC0892",
+        "CADC0894"
+      ]
+    },
+    "outer_3": {
+      "scope": "inner (outer_3)",
+      "folds": {
+        "outer_3_inner_0": {
+          "n_blocks": 23,
+          "n_validation_segments": 347,
+          "validation_blocks_with_at_least_one_train_neighbour": 20,
+          "train_validation_adjacency_links": 26,
+          "validation_validation_adjacency_links": 16,
+          "max_gap_seconds_at_block_boundary": 13090.0
+        },
+        "outer_3_inner_1": {
+          "n_blocks": 21,
+          "n_validation_segments": 348,
+          "validation_blocks_with_at_least_one_train_neighbour": 18,
+          "train_validation_adjacency_links": 27,
+          "validation_validation_adjacency_links": 12,
+          "max_gap_seconds_at_block_boundary": 10022984.0
+        },
+        "outer_3_inner_2": {
+          "n_blocks": 21,
+          "n_validation_segments": 348,
+          "validation_blocks_with_at_least_one_train_neighbour": 19,
+          "train_validation_adjacency_links": 27,
+          "validation_validation_adjacency_links": 6,
+          "max_gap_seconds_at_block_boundary": 10022984.0
+        }
+      },
+      "n_blocks_total": 65,
+      "channels": [
+        "CADC0872",
+        "CADC0873",
+        "CADC0874",
+        "CADC0886",
+        "CADC0888",
+        "CADC0890",
+        "CADC0892",
+        "CADC0894"
+      ]
+    }
+  },
+  "temporal_independence_proven": false,
+  "interleaved_blocks": true,
+  "chronological_folds": false
+}

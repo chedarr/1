@@ -1,0 +1,10 @@
+{
+  "artifact": "frozen_decision_rule",
+  "stage": "D",
+  "comparable_to_lab5": false,
+  "rule": "score > threshold",
+  "comparison": "strict_greater_than",
+  "level": "segment",
+  "threshold_value": 27.550405502319336,
+  "score_formula": "mean((x_scaled - x_hat_scaled)**2) over 18 features"
+}

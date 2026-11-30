@@ -1,0 +1,174 @@
+{
+  "artifact": "stage_i_u_audit_report",
+  "stage": "Stage-I-U-Strict-Unsupervised-Threshold-Discovery-v1.0",
+  "created_at_utc": "2026-11-16T19:31:35.925713Z",
+  "comparable_to_lab5": false,
+  "labels_loaded": false,
+  "checks": {
+    "input_audit_pass": true,
+    "baseline_labels_loaded_false": true,
+    "baseline_strict_config_all_true": true,
+    "artifact_count_22": true,
+    "all_artifacts_present": true,
+    "all_json_parse_ok": true,
+    "no_empty_artifacts": true,
+    "protected_unchanged": true,
+    "holdout_never_in_scenarios": true,
+    "no_anomalous_ids_in_scenarios": true,
+    "freeze_before_report": true,
+    "labels_loaded_false_everywhere": true,
+    "comparable_to_lab5_false_everywhere": true,
+    "no_stage_h_transfer": true,
+    "no_0_12_as_threshold": true,
+    "no_0_12_as_target": true,
+    "evaluate_not_run": true,
+    "holdout_not_scored": true,
+    "selection_labels_used_false": true,
+    "selection_anomaly_scores_false": true,
+    "frozen_rule_matches_selection": true,
+    "frozen_object_rule_sha_matches": true,
+    "frozen_rule_unchanged_by_variants": true,
+    "all_prohibitions_false": true
+  },
+  "all_pass": true,
+  "blockers": [],
+  "json_parse_errors": [],
+  "empty_artifacts": [],
+  "artifact_inventory": [
+    {
+      "artifact": "input_audit.json",
+      "size": 10510,
+      "sha256": "147b615fe483a8766ab1db5e9cacbce0e49e39fb9a942cf224547f7f4ac78786",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "baseline_reproduction.json",
+      "size": 309183,
+      "sha256": "da7d2ad8f4e4c6c0a2176d018039f28b103d21346d316cc57526c4edcd934da8",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "threshold_selection.json",
+      "size": 17813,
+      "sha256": "3f41e1f23e6a238644eb0c1d4a40dcb8610094e847aa6ac508a5c90ef845293e",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "threshold_grid_summary.json",
+      "size": 31726,
+      "sha256": "763f01cdaef6c8d977a6a5f3cf6e02d15f06b320c57206e0ad2f7a31d7b2ab32",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "candidate_ranking.json",
+      "size": 77409,
+      "sha256": "1f9941397356418dea5f0a5d36e0a131ff7f4a7424412b5beece77a4c1ade138",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "scoring_results.json",
+      "size": 8267,
+      "sha256": "3b07c4e289404aaf8f646c133319fc88e7de22a6698c1d31b48b58ffd48192b6",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "channel_results.json",
+      "size": 45246,
+      "sha256": "71548742932bb460f8b408a4b710cad46946f73e2189f958824a2f5e29f548df",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "temporal_results.json",
+      "size": 39989,
+      "sha256": "b67755a1c555a8e77c2a326e0f98ece8945f3ad35f32e8f5fbe1497f9271e4f8",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "latent_results.json",
+      "size": 21112,
+      "sha256": "d995e15ffdbbd166cb6100ae033d0e46162e307ad4a4b45034136aeaa9939892",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "hybrid_results.json",
+      "size": 15683,
+      "sha256": "81ebb2d012719ebd94f94c70d7a0d96c412e21dc420f6559b318cda208ba7baa",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "feature_results.json",
+      "size": 7544,
+      "sha256": "47eabbc3f8a9674f258cd9c8843a3f37d5c63ee50e61d1c5a6b64e73bae5483e",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "training_results.json",
+      "size": 4919,
+      "sha256": "63d768482af4ea4e6b64a8f2ef21f28cb8222891e5bd9e3ffe4231ee089958d2",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "variants_comparison.json",
+      "size": 5958,
+      "sha256": "c67df8b91e4a638f4f1cbdebdf2b6571c40c035b9de282f6df7635df935e0a91",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "stability_report.json",
+      "size": 15011,
+      "sha256": "5a24de3fef988f95779c974194ea0511702dcbe9da52cdf397f061f051fc6d54",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "calibration_diagnostics.json",
+      "size": 15680,
+      "sha256": "efd92527a58037b00f43d5d09db3e189ce49689057f09a6cde60dbfd8b9c3902",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "refusal_report.json",
+      "size": 5803,
+      "sha256": "f2da093eff0e14eb0df51f5e41d705b769fe737997c5fffaca5e5ee710547543",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "frozen_candidate_manifest.json",
+      "size": 2644,
+      "sha256": "0d4742aeac8b1791f3852c3a46f1d19e46b7f6eff27b8fb2e7144249cab54450",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "frozen_threshold_object.json",
+      "size": 10591,
+      "sha256": "0c1b6d53db6a7fd15895f0878db0e93d2123b72033070b1d645a9375ed285234",
+      "json_parse_ok": true
+    }
+  ],
+  "inventory_scope": "18 pre-existing result artefacts; the 4 report outputs are written by this stage",
+  "report_outputs_written_by_this_stage": [
+    "audit_report.json",
+    "stage_i_u_final_recommendation.json",
+    "limitations.json",
+    "run_manifest.json"
+  ],
+  "artifact_count": 22,
+  "protected_artifacts": {
+    "n_before": 3987,
+    "n_after": 3987,
+    "changed": [],
+    "added": [],
+    "unchanged": true
+  },
+  "holdout": {
+    "count": 0,
+    "loaded": false,
+    "scored": false,
+    "in_scenarios": 0
+  },
+  "anomalous_segments_in_scenarios": 0,
+  "evaluate": {
+    "run": false,
+    "reason": "labeled evaluation requires separate authorization",
+    "holdout_closed": true
+  }
+}

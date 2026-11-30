@@ -1,0 +1,171 @@
+{
+  "artifact": "stage_i_u_variants_comparison",
+  "stage": "Stage-I-U-Strict-Unsupervised-Threshold-Discovery-v1.0",
+  "created_at_utc": "2026-11-16T19:31:27.622742Z",
+  "comparable_to_lab5": false,
+  "labels_loaded": false,
+  "reference_rule": {
+    "scoring": "max_abs_standardized_residual",
+    "method": "quantile_q0.98",
+    "alpha": 0.020000000000000018
+  },
+  "axes": {
+    "scoring": {
+      "n_tested": 17,
+      "best": "max_abs_standardized_residual"
+    },
+    "channel": {
+      "n_eligible": 20,
+      "best": {
+        "config": "hierarchical",
+        "scoring": "max_abs_standardized_residual",
+        "method_family": "conformal",
+        "method": "conformal_a0.05",
+        "alpha": 0.05,
+        "param": {},
+        "threshold_mean": 4.519147343458288,
+        "threshold_std": 0.7671319007308418,
+        "threshold_cv": 0.1697514691219655,
+        "threshold_min": 2.2058269777563444,
+        "threshold_max": 5.419583447773125,
+        "rate_mean": 0.05517448261867463,
+        "rate_error_mean": 0.01571897814416059,
+        "rate_error_max": 0.05191082802547771,
+        "channel_rate_std_mean": 0.11363013977849735,
+        "temporal_rate_std_mean": 0.04482894749636287,
+        "tail_count_mean": 7.0,
+        "n_valid": 30,
+        "n_scenarios": 30,
+        "normal_only_composite": 0.38571428571428573
+      }
+    },
+    "temporal": {
+      "n_eligible": 34,
+      "best": {
+        "config": "adaptive",
+        "scoring": "max_abs_standardized_residual",
+        "method_family": "quantile",
+        "method": "quantile_q0.98",
+        "alpha": 0.020000000000000018,
+        "param": {
+          "q": 0.98
+        },
+        "threshold_mean": 6.034810408918305,
+        "threshold_std": 0.5974304698476983,
+        "threshold_cv": 0.09899738837937816,
+        "threshold_min": 4.481112828157977,
+        "threshold_max": 6.967943134710914,
+        "rate_mean": 0.02376920749697314,
+        "rate_error_mean": 0.014646682642214196,
+        "rate_error_max": 0.037324840764331194,
+        "channel_rate_std_mean": 0.06831368853001579,
+        "temporal_rate_std_mean": 0.027459483516770425,
+        "tail_count_mean": 3.6,
+        "n_valid": 30,
+        "n_scenarios": 30,
+        "normal_only_composite": 0.40714285714285714
+      }
+    },
+    "latent": {
+      "n_eligible": 8,
+      "best": {
+        "config": "latent",
+        "scoring": "latent_top3_abs_z",
+        "method_family": "quantile",
+        "method": "quantile_q0.975",
+        "alpha": 0.025000000000000022,
+        "param": {
+          "q": 0.975
+        },
+        "threshold_mean": 3.532371932361845,
+        "threshold_std": 0.47644376159103385,
+        "threshold_cv": 0.13487927395922178,
+        "threshold_min": 2.972525869602764,
+        "threshold_max": 5.448191854037023,
+        "rate_mean": 0.02977591626137035,
+        "rate_error_mean": 0.012437516781534886,
+        "rate_error_max": 0.028333333333333315,
+        "channel_rate_std_mean": 0.08324543690418235,
+        "temporal_rate_std_mean": 0.035668354972669195,
+        "tail_count_mean": 4.1,
+        "n_valid": 30,
+        "n_scenarios": 30,
+        "normal_only_composite": 0.5232142857142857
+      }
+    },
+    "hybrid": {
+      "n_eligible": 6,
+      "best": {
+        "config": "hybrid",
+        "scoring": "hybrid_res25_lat75",
+        "method_family": "quantile",
+        "method": "quantile_q0.975",
+        "alpha": 0.025000000000000022,
+        "param": {
+          "q": 0.975
+        },
+        "threshold_mean": 9.759103361848588,
+        "threshold_std": 5.623468553193618,
+        "threshold_cv": 0.576227993975036,
+        "threshold_min": 3.141714819051467,
+        "threshold_max": 28.489186522009835,
+        "rate_mean": 0.027519848665441906,
+        "rate_error_mean": 0.0129447794632952,
+        "rate_error_max": 0.028333333333333315,
+        "channel_rate_std_mean": 0.08265437293768856,
+        "temporal_rate_std_mean": 0.033760611182601916,
+        "tail_count_mean": 4.1,
+        "n_valid": 30,
+        "n_scenarios": 30,
+        "normal_only_composite": 0.4785714285714286
+      }
+    },
+    "feature": {
+      "best": "F0V-core11",
+      "best_eval": {
+        "n_scenarios": 6,
+        "n_valid": 6,
+        "threshold_mean": 3.984195032884475,
+        "threshold_cv": 0.15036141284840993,
+        "rate_mean": 0.02789545570294234,
+        "rate_error_mean": 0.014121351019746741,
+        "rate_error_max": 0.030420168067226874,
+        "channel_rate_std_mean": 0.06708746533748769,
+        "temporal_rate_std_mean": 0.035609066870131136,
+        "valid_fraction": 1.0
+      }
+    },
+    "training": {
+      "best": "TRN-small-12-6-12",
+      "best_eval": {
+        "n_scenarios": 6,
+        "n_valid": 6,
+        "threshold_mean": 6.276250602695838,
+        "threshold_cv": 0.05025652517890068,
+        "rate_mean": 0.02483968794129222,
+        "rate_error_mean": 0.019237447044933676,
+        "rate_error_max": 0.029586776859504116,
+        "channel_rate_std_mean": 0.10276878078408125,
+        "temporal_rate_std_mean": 0.04346717543898907,
+        "valid_fraction": 1.0
+      }
+    }
+  },
+  "baseline_reference": {
+    "val_mse_mean": 3.623118474650839,
+    "eval": {
+      "n_scenarios": 6,
+      "n_valid": 6,
+      "threshold_mean": 5.7595044180451715,
+      "threshold_cv": 0.1624514005040684,
+      "rate_mean": 0.023415977961432508,
+      "rate_error_mean": 0.023415977961432508,
+      "rate_error_max": 0.029586776859504116,
+      "channel_rate_std_mean": 0.09599281721590007,
+      "temporal_rate_std_mean": 0.0408956440675985,
+      "valid_fraction": 1.0
+    }
+  },
+  "frozen_rule_unchanged": true,
+  "decision": "The frozen candidate remains the discover-stage global candidate. Variant axes are reported as sensitivity evidence and do not re-select the frozen rule."
+}

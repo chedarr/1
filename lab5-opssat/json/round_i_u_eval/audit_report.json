@@ -1,0 +1,133 @@
+{
+  "artifact": "round_i_u_eval_audit_report",
+  "stage": "Stage-I-U-Eval-v1.0",
+  "created_at_utc": "2026-11-16T19:59:39.398298Z",
+  "result_status": "development_diagnostic",
+  "comparable_to_lab5": false,
+  "status": "pass_with_limitations",
+  "audit": {
+    "frozen_manifest_present": true,
+    "input_audit_pass": true,
+    "frozen_artifact_verification_pass": true,
+    "evaluation_manifest_pass": true,
+    "model_checkpoint_sha256": "7546f0e8bfd5a913fb4ef6d0d8942f1b567330a324dd40b74b53fbf04bc2d4d4",
+    "model_checkpoint_sha256_matches_stage_i_u_record": true,
+    "scaler_sha256_lf_canonical": "3a7c83cdb4ead6ea68e13f42b3f408b7af34f9f6c1546b75558ebdaed8167a22",
+    "scaler_sha256_matches_stage_i_u_record": true,
+    "rule_sha256": "1ffa9605dc1914f2889586b5c00c8a232566c40e712bf535990bc597479201a3",
+    "rule_sha256_matches_stage_i_u_manifest": true,
+    "threshold_frozen": 6.542064544518901,
+    "threshold_recomputed": 6.542064544518901,
+    "threshold_reproduction_match": true,
+    "all_30_frozen_scenarios_reproduced": true,
+    "split_counts_match": true,
+    "segment_ids_match_frozen_split": true,
+    "no_holdout_in_evaluation_selection": true,
+    "no_holdout_in_evaluation_selection_note": "Holdout IDs are withheld (`ids_included=[]`, count=392), so the ID-overlap test is vacuous. Evidence used instead: holdout.used/features_read/labels_read = false; the evaluation set is a subset of the Stage B contract validation lists; only the 254 evaluation IDs are written to outputs.",
+    "no_excluded_or_invalid_segments": true,
+    "no_branch_mixing": true,
+    "branch_mixing_evidence": {
+      "loaded_from_unsupervised_branch_only": true,
+      "stage_h_paths_loaded": [],
+      "stage_i_u_clean_used": false,
+      "stage_i_u_clean_note": "stage_i_u_clean is an earlier freeze of the same stage; the designated candidate directory for this evaluation is stage_i_u_unsupervised."
+    },
+    "scores_reproducible": true,
+    "prediction_sha256": "99f6fe348cc29108896d79afa7d27ee4173a8cd16fe54e4c5c14c3e1406abe88",
+    "scores_sha256": "7df726e6e84ef4f8c78de71f5433eca97113184ae96d749fddea6750601bdca1"
+  },
+  "label_and_holdout_usage": {
+    "labels_loaded": true,
+    "labels_loaded_at_utc": "2026-11-16T19:59:35.112455Z",
+    "labels_loaded_after_predictions_written": true,
+    "predictions_sha256_before_labels": "99f6fe348cc29108896d79afa7d27ee4173a8cd16fe54e4c5c14c3e1406abe88",
+    "labels_used_for_decisions": false,
+    "labels_used_for": "post-prediction metrics, error partitioning, channel metrics",
+    "holdout_loaded": false,
+    "holdout_scored": false,
+    "holdout_used_in_selection": false,
+    "holdout_ids_withheld_in_frozen_manifest": true,
+    "holdout_count": 392
+  },
+  "historical_artifact_inventory": {
+    "before": 4456,
+    "after": 4456,
+    "changed": [],
+    "added": [],
+    "unchanged": true,
+    "scope": "json/opssat_ad_ae_optimization_v3/**, json/opssat_ad_ae_improvement/**, reports/opssat_ad_ae_optimization_v3/**, split_assignment.json, confirmed_normal_v2.json, final_summary.json, dataset.csv, segments.csv"
+  },
+  "outputs": {
+    "json\\round_i_u_eval\\audit_report.json": {
+      "size": 6907,
+      "sha256": "31541c0573cf68d0f21d7a502b08afc16eb9846577c0f5187c709f1bddf78a15"
+    },
+    "json\\round_i_u_eval\\baseline_comparison.json": {
+      "size": 5522,
+      "sha256": "8286f651896aad828a436af9287eafc7ac87a3d46e4066c5d780dba1ed09b499"
+    },
+    "json\\round_i_u_eval\\bootstrap_comparison.json": {
+      "size": 6281,
+      "sha256": "fedfa61e762a1e03a760066605971c5d00aa691ba9127399c421bbfe131453a3"
+    },
+    "json\\round_i_u_eval\\channel_metrics.json": {
+      "size": 24875,
+      "sha256": "9b5c8948f8dc22dc7266c80160fd7bb96dfd2c7b55006f102fcafff3b97b7039"
+    },
+    "json\\round_i_u_eval\\error_analysis.json": {
+      "size": 78444,
+      "sha256": "2f0674e3e0e19b15d8060a3a89c122061d6213509ecbef7fdf1fee95fd3411f3"
+    },
+    "json\\round_i_u_eval\\evaluation_manifest.json": {
+      "size": 4919,
+      "sha256": "1820ef4fdcad77f76d6fdcab27aba5714407c22d4f60f741752af90e3cfa0d42"
+    },
+    "json\\round_i_u_eval\\evaluation_predictions.csv": {
+      "size": 18782,
+      "sha256": "99f6fe348cc29108896d79afa7d27ee4173a8cd16fe54e4c5c14c3e1406abe88"
+    },
+    "json\\round_i_u_eval\\evaluation_scores.csv": {
+      "size": 129485,
+      "sha256": "7df726e6e84ef4f8c78de71f5433eca97113184ae96d749fddea6750601bdca1"
+    },
+    "json\\round_i_u_eval\\frozen_artifact_verification.json": {
+      "size": 17461,
+      "sha256": "05123a8eef6271f9fdac683e490fb2849a8555e3e44fb118c96d92618580fe35"
+    },
+    "json\\round_i_u_eval\\input_audit.json": {
+      "size": 22654,
+      "sha256": "5dc49f062df26418af5adc3290a29a03cb9ef229c9e85a14cc1078039eb7bf92"
+    },
+    "json\\round_i_u_eval\\point_metrics.json": {
+      "size": 832,
+      "sha256": "b2154bedad04f06df13c23378d1e56372faf18d96a4792abcba81b5394434ccc"
+    },
+    "json\\round_i_u_eval\\segment_metrics.json": {
+      "size": 9217,
+      "sha256": "02f2659db54790b17e28de9830aa0b4f8c021c5f1488e32b5d2e25f3815dd2b0"
+    },
+    "json\\round_i_u_eval\\stage_i_u_eval_v1.py": {
+      "size": 117723,
+      "sha256": "ba7ef38120554c0b49e2f38f370d68721d3c8788f9944b49322740d2732ddd9b"
+    },
+    "reports\\round_i_u_eval\\stage_i_u_eval_final_report.html": {
+      "size": 18935,
+      "sha256": "0c89ba1d93833402558a81207057ac2f3bc60129ac0419b29e238ef98aee4a3c"
+    },
+    "reports\\round_i_u_eval\\stage_i_u_eval_final_report.md": {
+      "size": 14239,
+      "sha256": "679070f581a1a8fc3cadf55fc99f90e1983427a22bf045065fd5f59a87f77285"
+    }
+  },
+  "limitations": [
+    "development_diagnostic: the validation split participated in earlier development and in the frozen run's normal-only 30-scenario selection evidence, so this is not independent external validation.",
+    "The evaluation normals are the complementary half of the frozen calibration split, not an untouched partition; they were never used for this threshold/sigma fit, but they were part of the label-blind selection evidence.",
+    "Only one frozen configuration (seed 42, direction A) is the primary result; the six frozen primary scenarios are reported as a label-blind sensitivity block, not as a selection procedure.",
+    "No point-level metrics: the candidate produces no timestep-level scores.",
+    "Bootstrap intervals are conditional: temporal/statistical independence is not established in Stage A, and the bootstrap unit is the segment because the frozen block rule yields singleton blocks.",
+    "The historical baseline has an in-sample threshold and early-stopping advantage on the same 240 validation normals.",
+    "The 392-segment holdout remains closed; no unbiased final estimate exists."
+  ],
+  "status_reason": "All mandatory audits passed and historical artifacts are unchanged; the result is development_diagnostic because validation data participated in development.",
+  "runtime_sec": 6.905
+}

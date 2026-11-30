@@ -1,0 +1,204 @@
+{
+  "artifact": "round_j_final_manifest",
+  "stage": "Stage-J-Final-v1.0",
+  "created_at_utc": "2026-11-17T13:09:30Z",
+  "comparable_to_lab5": false,
+  "result_status": "development_diagnostic",
+  "deliverable_dir_json": "json/round_j_final/",
+  "deliverable_dir_reports": "reports/round_j_final/",
+  "n_deliverables": 21,
+  "manifest_self_hash_excluded": true,
+  "manifest_note": "this manifest file is the only deliverable not listed in `deliverables` (a file cannot contain its own hash)",
+  "deliverables": {
+    "json/round_j_final/best_ae_vs_best_baseline.json": {
+      "bytes": 8534,
+      "sha256": "8e9d84b207b4acc45eee7410c68a0ff543e6e95852b3444e3494c30fac7069fd"
+    },
+    "json/round_j_final/bootstrap_interpretation_audit.json": {
+      "bytes": 44253,
+      "sha256": "f88bcd08492ef311cd55559349e9897bb6c12e8b30c6d8a5e14ee073c4411623"
+    },
+    "json/round_j_final/confusion_matrix_audit.json": {
+      "bytes": 33722,
+      "sha256": "19d10ad66d57ce81dff5be226c96b6b5e7e506dfa7f9f39e6e7f2e14a1b4f5a2"
+    },
+    "json/round_j_final/metric_discrepancy_audit.json": {
+      "bytes": 12878,
+      "sha256": "b5c711e068a7e6239609b3ad42a30c328000465af1d807ec2f387973101f5498"
+    },
+    "json/round_j_final/pairwise_majority_audit.json": {
+      "bytes": 26351,
+      "sha256": "e97ec6265c7f8919acdc1cd275247fc669675c78bb1990af08641f2d9aa23037"
+    },
+    "json/round_j_final/ranking_metrics_audit.json": {
+      "bytes": 24393,
+      "sha256": "4296b6c65c1946405a7f4e22e88bd29a1608c12d26d6cc1df587d82020dc6abe"
+    },
+    "json/round_j_final/seed_stability.json": {
+      "bytes": 32750,
+      "sha256": "8f76e96aac7f14203cfba0535212d15b3554f56401d82afb123520825712929e"
+    },
+    "json/round_j_final/stage_j_final_summary.json": {
+      "bytes": 17276,
+      "sha256": "cad1e3a0091e43b4a6004de94dee9ccc39a7f071fb6f12736f83504efab9c90a"
+    },
+    "json/round_j_final/unified_model_comparison.csv": {
+      "bytes": 6144,
+      "sha256": "8f6bff2f66ccc2df6da2ea8e2a905bf06c246e2330f91fd6fff6900d4a4dbe4a"
+    },
+    "json/round_j_final/unified_model_comparison.json": {
+      "bytes": 38047,
+      "sha256": "d1d7f5293f5c0a06e0238ebe40daa6f010a346ddf33d2013a08191b7b26a5c0a"
+    },
+    "reports/round_j_final/stage_j_final_report.html": {
+      "bytes": 56796,
+      "sha256": "044568622b3fe713d971c70f30396a177964bd58933a62b7df6bb560803d04cf"
+    },
+    "reports/round_j_final/stage_j_final_report.md": {
+      "bytes": 38603,
+      "sha256": "49e226728eb18aef4eec249149ecf550b60e7faf686c628373a94361a4d96908"
+    },
+    "reports/round_j_final/figures/fig_bootstrap_forest.png": {
+      "bytes": 65151,
+      "sha256": "99c5732e8341e522224eef3a95ce3068918e701822eb46514a90f73aec0ca93e"
+    },
+    "reports/round_j_final/figures/fig_f1_q098.png": {
+      "bytes": 183382,
+      "sha256": "000b8ce7be53538cb8b758cbb4c39816d78549baef7de06a89d6cacf88d58d25"
+    },
+    "reports/round_j_final/figures/fig_fpr.png": {
+      "bytes": 164024,
+      "sha256": "2e31e5ba667d8b8ee7d4168d68d3f60a874659ec28e9bcfff46ea3720aef82fc"
+    },
+    "reports/round_j_final/figures/fig_pairwise_wins.png": {
+      "bytes": 54693,
+      "sha256": "f9733e8989db57d388bf6b4138f544ffc7fc7f035a2c53fd246bf24292bb6663"
+    },
+    "reports/round_j_final/figures/fig_pr_auc.png": {
+      "bytes": 186326,
+      "sha256": "2b044afefc2abb81e67c08020c5af73ec2568b18db388059b5c38ec4db058491"
+    },
+    "reports/round_j_final/figures/fig_precision_recall.png": {
+      "bytes": 52049,
+      "sha256": "48827183d484e4ef2da1276129ecadca1b01db2142fe792018ab90d397571360"
+    },
+    "reports/round_j_final/figures/fig_roc_auc.png": {
+      "bytes": 182320,
+      "sha256": "93f57132ed1e20f9a14accfd28037615dc5355f9c54c73a7acb339352407fb66"
+    },
+    "reports/round_j_final/figures/fig_seed_mean_std.png": {
+      "bytes": 105871,
+      "sha256": "8a88af7822f5e6559e68ec8329ade970a59c4042b7a927b75340f25a7d4fef04"
+    }
+  },
+  "sources_read": {
+    "json/round_j_architecture_benchmark/evaluation_scores.csv": {
+      "bytes": 1618281,
+      "sha256": "b6b659b4cc0500bbe620e6157bc325a1984c8772c7c5edce72c20b385d548b4a"
+    },
+    "json/round_j_architecture_benchmark/evaluation_predictions.csv": {
+      "bytes": 1790609,
+      "sha256": "c6941679bdc50717da83966b9899d63912fd9aedf7ce2ae8258f70c0849b59fa"
+    },
+    "json/round_j_architecture_benchmark/segment_metrics.json": {
+      "bytes": 150920,
+      "sha256": "410fc940f5eae5fc43db8cc43146d4a16b4191709b535f0cb654de4ea568cab8"
+    },
+    "json/round_j_architecture_benchmark/operating_point_comparison.json": {
+      "bytes": 130739,
+      "sha256": "835b0212aebb2f995b8ca210458b456509560d1368a4dc3eda8733af95c750c6"
+    },
+    "json/round_j_architecture_benchmark/ranking_comparison.json": {
+      "bytes": 54332,
+      "sha256": "6fecb84ce4565c70da5af5c338f7ab6f8c41ce6bea97b35c0b4306b2a4f9f182"
+    },
+    "json/round_j_architecture_benchmark/stability_comparison.json": {
+      "bytes": 13368,
+      "sha256": "debdff1d4da8ba513f192043cfc90d52a72e505b4e22d9381730fbb8b7f8d006"
+    },
+    "json/round_j_architecture_benchmark/bootstrap_comparison.json": {
+      "bytes": 31151,
+      "sha256": "4abcd59702e2778fd003c4815efb96099fc28c01f1f234f208a43685abf6389f"
+    },
+    "json/round_j_architecture_benchmark/channel_metrics.json": {
+      "bytes": 431741,
+      "sha256": "95a4781fb97e57264be11e33a0ce267077d5076e2253d417e104f1defd3b67bd"
+    },
+    "json/round_j_architecture_benchmark/stage_j_final_summary.json": {
+      "bytes": 8749,
+      "sha256": "05c090dbd79db0b472c254516f6e3bfafdf42b70d53d38e3646630c6868f36f8"
+    },
+    "json/round_j_architecture_benchmark/split_manifest.json": {
+      "bytes": 3288,
+      "sha256": "03affa93e7c51474623c606aab1647c8a8907eec26622baeb83e3fd76f32d5a3"
+    },
+    "json/round_j_architecture_benchmark/threshold_calibration.json": {
+      "bytes": 68259,
+      "sha256": "c5f223eef92573b54db70d7253043e209b808aeaf228c577a4d5811c04d2685a"
+    },
+    "json/round_j_architecture_benchmark/training_results.json": {
+      "bytes": 50862,
+      "sha256": "a590a582abd0171ebcb6597a930cb1c0e5e8a65520f3c09e8bf5bc5bd4210148"
+    },
+    "reports/round_j_architecture_benchmark/stage_j_final_report.md": {
+      "bytes": 10134,
+      "sha256": "498740a31e36d2356eef1e3dcebd6fc82ce7b5b920654cda520dc33374c76fac"
+    },
+    "reports/round_j_architecture_benchmark/stage_j_final_report.html": {
+      "bytes": 17207,
+      "sha256": "b0c672347fdc01857fc8a2f304738426ed244d89c899ffbfc4d10651856d6026"
+    },
+    "reports/round_j_architecture_benchmark/5 lab.html": {
+      "bytes": 615913,
+      "sha256": "81769d0c814fbf87c3c8d63bf77fb97cdc90711373731389a8ea891f35dcf86f"
+    },
+    "reports/round_j_architecture_benchmark/figures/forest_ci_q098.png": {
+      "bytes": 27267,
+      "sha256": "10cbace32ca4efd16f7dd7b38f40f46c3cf6caf0544bc4ef7e1f7d7417128be6"
+    },
+    "D:/KOSM LABS/New OPSSAT-AD/dataset.csv": {
+      "bytes": 507550,
+      "sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02"
+    }
+  },
+  "read_only_proof": {
+    "scope": "json/round_j_architecture_benchmark/ + reports/round_j_architecture_benchmark/",
+    "n_files_before": 190,
+    "n_files_after": 190,
+    "n_changed": 0,
+    "n_removed": 0,
+    "n_added": 0,
+    "changed": [],
+    "removed": [],
+    "added": [],
+    "stage_j_unchanged": true,
+    "before_digest": "0f7cc242489c817f173e245688d39b6f713fb83dc3be52c3fa6029ba0c5d8f28",
+    "after_digest": "0f7cc242489c817f173e245688d39b6f713fb83dc3be52c3fa6029ba0c5d8f28"
+  },
+  "constraints_respected": {
+    "no_retraining": true,
+    "no_new_architecture": true,
+    "no_cfg00_f0_split_threshold_scoring_change": true,
+    "no_holdout": true,
+    "no_stage_h_transfer": true,
+    "no_protocol_mixing": true,
+    "no_new_bootstrap": true,
+    "stage_j_read_only": true,
+    "new_files_only_in_allowed_dirs": true
+  },
+  "holdout": {
+    "used": false,
+    "loaded": false,
+    "scored": false,
+    "note": "the 392-segment holdout was opened in Stage E and is not used here"
+  },
+  "counts": {
+    "candidates": 55,
+    "ae_runs": 39,
+    "ae_variants": 13,
+    "baselines": 16,
+    "evaluation_segments": 254,
+    "positives": 135,
+    "negatives": 119
+  }
+}

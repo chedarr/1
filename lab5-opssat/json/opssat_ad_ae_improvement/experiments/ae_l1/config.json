@@ -1,0 +1,50 @@
+{
+  "architecture": "18-16-8-16-18",
+  "batch_size": 64,
+  "candidate_id": "AE-L1",
+  "denoising": null,
+  "device": "cpu",
+  "dropout": 0.0,
+  "early_stopping_metric": "validation_mse",
+  "early_stopping_patience": 20,
+  "feature_allowlist": [
+    "mean",
+    "var",
+    "std",
+    "len",
+    "duration",
+    "len_weighted",
+    "gaps_squared",
+    "n_peaks",
+    "smooth10_n_peaks",
+    "smooth20_n_peaks",
+    "var_div_duration",
+    "var_div_len",
+    "diff_peaks",
+    "diff2_peaks",
+    "diff_var",
+    "diff2_var",
+    "kurtosis",
+    "skew"
+  ],
+  "latent_dim": 8,
+  "layers": [
+    18,
+    16,
+    8,
+    16,
+    18
+  ],
+  "learning_rate": 0.001,
+  "loss": "huber",
+  "loss_config": {
+    "beta": 1.0,
+    "type": "torch.nn.SmoothL1Loss"
+  },
+  "max_epochs": 200,
+  "optimizer": "adam",
+  "seed": 42,
+  "train_rows": 1014,
+  "validation_rows": 240,
+  "weight_decay": 0.0
+}

@@ -1,0 +1,291 @@
+{
+  "stage": "B",
+  "root": "<external-source>",
+  "stage_b_dir": "<external-source>\\json\\opssat_ad_ae_improvement\\contracts\\stage_b",
+  "report_dir": "<external-source>\\reports\\opssat_ad_ae_improvement",
+  "contract_path": "json/opssat_ad_ae_improvement/contracts/stage_b/stage_b_contract.json",
+  "contract_manifest_path": "json/opssat_ad_ae_improvement/contracts/stage_b/stage_b_contract_manifest.json",
+  "feature_allowlist": [
+    "mean",
+    "var",
+    "std",
+    "len",
+    "duration",
+    "len_weighted",
+    "gaps_squared",
+    "n_peaks",
+    "smooth10_n_peaks",
+    "smooth20_n_peaks",
+    "var_div_duration",
+    "var_div_len",
+    "diff_peaks",
+    "diff2_peaks",
+    "diff_var",
+    "diff2_var",
+    "kurtosis",
+    "skew"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "AE-B1",
+      "architecture": "18-16-4-16-18",
+      "layers": [
+        18,
+        16,
+        4,
+        16,
+        18
+      ],
+      "latent_dim": 4,
+      "hidden_activation": "relu",
+      "output_activation": "linear",
+      "loss": "mse",
+      "loss_config": {
+        "type": "torch.nn.MSELoss"
+      },
+      "regularization": null,
+      "denoising": null,
+      "trainable_parameters": 758,
+      "reconstruction_only": true,
+      "prediction_head": false,
+      "device": "cpu",
+      "seed": 42
+    },
+    {
+      "candidate_id": "AE-B2",
+      "architecture": "18-16-8-16-18",
+      "layers": [
+        18,
+        16,
+        8,
+        16,
+        18
+      ],
+      "latent_dim": 8,
+      "hidden_activation": "relu",
+      "output_activation": "linear",
+      "loss": "mse",
+      "loss_config": {
+        "type": "torch.nn.MSELoss"
+      },
+      "regularization": null,
+      "denoising": null,
+      "trainable_parameters": 890,
+      "reconstruction_only": true,
+      "prediction_head": false,
+      "device": "cpu",
+      "seed": 42
+    },
+    {
+      "candidate_id": "AE-B3",
+      "architecture": "18-20-12-20-18",
+      "layers": [
+        18,
+        20,
+        12,
+        20,
+        18
+      ],
+      "latent_dim": 12,
+      "hidden_activation": "relu",
+      "output_activation": "linear",
+      "loss": "mse",
+      "loss_config": {
+        "type": "torch.nn.MSELoss"
+      },
+      "regularization": null,
+      "denoising": null,
+      "trainable_parameters": 1270,
+      "reconstruction_only": true,
+      "prediction_head": false,
+      "device": "cpu",
+      "seed": 42
+    },
+    {
+      "candidate_id": "AE-R1",
+      "architecture": "18-16-8-16-18",
+      "layers": [
+        18,
+        16,
+        8,
+        16,
+        18
+      ],
+      "latent_dim": 8,
+      "hidden_activation": "relu",
+      "output_activation": "linear",
+      "loss": "mse",
+      "loss_config": {
+        "type": "torch.nn.MSELoss"
+      },
+      "regularization": {
+        "weight_decay": 1e-05,
+        "weight_decay_scope": "linear_weights_only_no_biases",
+        "dropout": 0.1,
+        "dropout_positions": [
+          "encoder_after_hidden_relu",
+          "decoder_after_hidden_relu"
+        ],
+        "dropout_not_on": [
+          "latent",
+          "output_layer"
+        ]
+      },
+      "denoising": null,
+      "trainable_parameters": 890,
+      "reconstruction_only": true,
+      "prediction_head": false,
+      "device": "cpu",
+      "seed": 42
+    },
+    {
+      "candidate_id": "AE-D1",
+      "architecture": "18-16-8-16-18",
+      "layers": [
+        18,
+        16,
+        8,
+        16,
+        18
+      ],
+      "latent_dim": 8,
+      "hidden_activation": "relu",
+      "output_activation": "linear",
+      "loss": "mse",
+      "loss_config": {
+        "type": "torch.nn.MSELoss"
+      },
+      "regularization": null,
+      "denoising": {
+        "noise": "gaussian",
+        "sigma": 0.1,
+        "applied_to": "input_only",
+        "target": "clean_normalized_vector",
+        "order": "after_standard_scaler_before_encoder",
+        "validation_noise": false,
+        "seed": 42
+      },
+      "trainable_parameters": 890,
+      "reconstruction_only": true,
+      "prediction_head": false,
+      "device": "cpu",
+      "seed": 42
+    },
+    {
+      "candidate_id": "AE-L1",
+      "architecture": "18-16-8-16-18",
+      "layers": [
+        18,
+        16,
+        8,
+        16,
+        18
+      ],
+      "latent_dim": 8,
+      "hidden_activation": "relu",
+      "output_activation": "linear",
+      "loss": "huber",
+      "loss_config": {
+        "type": "torch.nn.SmoothL1Loss",
+        "beta": 1.0
+      },
+      "regularization": null,
+      "denoising": null,
+      "trainable_parameters": 890,
+      "reconstruction_only": true,
+      "prediction_head": false,
+      "device": "cpu",
+      "seed": 42
+    }
+  ],
+  "common_hyperparameters": {
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "max_epochs": 200,
+    "early_stopping_patience": 20,
+    "early_stopping_metric": "validation_mse",
+    "checkpoint_rule": "minimum_validation_mse_first_minimum_on_tie",
+    "restore_best_weights": true,
+    "seeds": [
+      42
+    ],
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "torch_num_threads": 1,
+    "torch_num_interop_threads": 1,
+    "seed_order": [
+      "python",
+      "numpy",
+      "torch",
+      "dataloader"
+    ],
+    "seed_robustness": "not_evaluated"
+  },
+  "selection_rule": {
+    "metric": "normal_validation_mse",
+    "direction": "minimize",
+    "tie_tolerance": 1e-06,
+    "tie_break_order": [
+      "fewer_trainable_parameters",
+      "AE-B2",
+      "AE-B1",
+      "AE-B3",
+      "AE-R1",
+      "AE-D1",
+      "AE-L1"
+    ],
+    "uses_anomaly_labels": false,
+    "uses_holdout": false,
+    "forbidden_metrics": [
+      "precision",
+      "recall",
+      "f1",
+      "roc_auc",
+      "point_f1"
+    ],
+    "fixed_before_stage_c": true
+  },
+  "threshold": {
+    "rule": "quantile",
+    "quantile": 0.99,
+    "quantile_method": "linear",
+    "source": "normal_validation",
+    "uses_labels": false,
+    "score": "mean_squared_reconstruction_error_over_18_features",
+    "selected_after_model_selection": true
+  },
+  "protected_artifacts": [
+    "json/opssat_ad_ae_improvement/split/split_design.json",
+    "json/opssat_ad_ae_improvement/split/split_manifest.json",
+    "json/opssat_ad_ae_improvement/data_audit/data_audit.json",
+    "reports/opssat_ad_ae_improvement/methodology.md",
+    "json/opssat_ad_stage2c/split_assignment.json",
+    "json/opssat_ad_stage2c/exclusions.json",
+    "json/opssat_ad_stage2c/limitations_2c.json",
+    "json/opssat_ad_stage2c/stage2c_manifest.json",
+    "json/opssat_ad_prep/stage1_manifest.json",
+    "json/opssat_ad_stage2a/stage2a_manifest.json",
+    "json/opssat_ad_stage2a/grouping_300.json",
+    "json/opssat_ad_stage2b/stage2b_manifest.json",
+    "json/opssat_ad_stage2b/decision_record.json",
+    "json/opssat_ad_stage2b/grouping_300_mapping.json",
+    "json/opssat_ad_provenance/anomaly_provenance.json",
+    "json/opssat_ad_provenance/local_mapping_check.json",
+    "json/opssat_ad_provenance/provenance_decision.json",
+    "json/opssat_ad_temporal_independence/confirmed_normal_v2.json",
+    "json/opssat_ad_temporal_independence/temporal_independence_decision.json",
+    "json/opssat_ad_benchmark_reproduction/test_metrics.json",
+    "json/opssat_ad_benchmark_reproduction/bootstrap_ci.json",
+    "json/opssat_ad_benchmark_reproduction/stage3_contract_stage1.json",
+    "json/opssat_ad_baseline_expansion/comparison_table.json",
+    "json/opssat_ad_baseline_expansion/expansion_contract.json",
+    "json/opssat_ad_stage3b/normal_exclusions.json"
+  ],
+  "forbidden_paths": [
+    "grouping_150.json",
+    "grouping_450.json",
+    "sensitivity_comparison.json"
+  ],
+  "allow_pass_with_limitations": false
+}

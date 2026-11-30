@@ -1,0 +1,12 @@
+{
+  "train": {
+    "n": 1014,
+    "serialization": "sorted_segment_id_newline",
+    "sha256": "2bd3e0c0eb20907c92b39aaa401a29aac8a84848922007166f537218c07bf64b"
+  },
+  "validation": {
+    "n": 240,
+    "serialization": "sorted_segment_id_newline",
+    "sha256": "e4a6cd51ea17a97412f0576e3927c2c96bb641a7396044dba62d6c9c9b351b79"
+  }
+}

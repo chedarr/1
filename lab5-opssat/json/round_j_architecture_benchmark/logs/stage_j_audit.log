@@ -1,0 +1,2 @@
+{"stage": "audit", "start_utc": "2026-11-16T20:17:32.049551Z", "end_utc": "2026-11-16T20:42:54.813147Z", "duration_sec": 1522.764, "exit_status": "ok", "error": null, "json_count": 5, "bad_json_count": 0}
+{"stage": "audit", "start_utc": "2026-11-16T20:43:48.677655Z", "end_utc": "2026-11-16T20:58:26.345099Z", "duration_sec": 877.667, "exit_status": "ok", "error": null, "json_count": 5, "bad_json_count": 0}

@@ -1,0 +1,3 @@
+{"stage": "baselines", "start_utc": "2026-11-16T21:01:11.025430Z", "end_utc": "2026-11-16T21:01:19.079859Z", "duration_sec": 8.054, "exit_status": "ok", "error": null, "json_count": 10, "bad_json_count": 0}
+{"stage": "baselines", "start_utc": "2026-11-16T21:01:43.592497Z", "end_utc": "2026-11-16T21:01:44.570097Z", "duration_sec": 0.978, "exit_status": "ok", "error": null, "json_count": 10, "bad_json_count": 0}
+{"stage": "baselines", "start_utc": "2026-11-16T21:02:02.487201Z", "end_utc": "2026-11-16T21:02:03.475387Z", "duration_sec": 0.988, "exit_status": "ok", "error": null, "json_count": 10, "bad_json_count": 0}

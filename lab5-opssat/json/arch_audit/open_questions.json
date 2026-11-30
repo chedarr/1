@@ -1,0 +1,16 @@
+{
+  "stage": "arch_audit_open_questions",
+  "timestamp": "2026-11-13T19:01:55.961887+00:00",
+  "questions": [
+    "Why was G1 selected for II-1C when only the clipped variant exists and it did not beat A4?",
+    "Would no-clipping G1 change the result? No no-clipping run exists.",
+    "Is A4 an architectural ceiling? Not proven; no clean comparison across all architectures under one protocol.",
+    "Can post-processing (event aggregation, calibration) improve the CI+0 outcome? Not proven.",
+    "Can another AE family (attention, Transformer, GNN, VAE) improve? Not tested.",
+    "Are early Round A/B/C/D results comparable to F-final? No; protocols and scoring differ.",
+    "Does per-channel calibration explain FP dominance? Partially, but not isolated.",
+    "What is the role of short-history and degenerate-score channels? Not fully quantified.",
+    "Would a shared cross-channel model help? ESA-2C/2C-CPU not completed.",
+    "How much of the failure is event matching (IoU, gap) versus detection? Not isolated."
+  ]
+}

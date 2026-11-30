@@ -1,0 +1,40 @@
+# Archives and compressed data
+*.7z
+*.zip
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.zst
+*.lz
+*.lzma
+*.cab
+*.iso
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.code-workspace
+
+# secrets
+.env
+.env.*
+secrets.json
+kaggle.json

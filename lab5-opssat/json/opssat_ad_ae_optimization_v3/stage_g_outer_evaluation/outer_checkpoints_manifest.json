@@ -1,0 +1,742 @@
+{
+  "artifact": "stage_g_outer_checkpoints_manifest",
+  "stage": "Stage-G-Nested-Outer-Evaluation-v1.0",
+  "created_at_utc": "2026-11-16T14:56:43.665275Z",
+  "comparable_to_lab5": false,
+  "canonical_tensor_sha_definition": "sha256 over sorted state_dict keys and raw float32 tensor bytes",
+  "n_checkpoints": 12,
+  "checkpoints": [
+    {
+      "run_id": "CFG00__outer_0__s42",
+      "outer_fold": "outer_0",
+      "seed": 42,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_0__s42.pt",
+      "file_sha256": "6e577e01cf6300549b6644dab0bca51ae1e2ca37f17b5f9f4d774caf22071677",
+      "canonical_tensor_sha256": "5029ab24738599965f100cbeefa3f0081017db673a7a250cf7ddc547e9416d00",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 200,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_0__s123",
+      "outer_fold": "outer_0",
+      "seed": 123,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_0__s123.pt",
+      "file_sha256": "1e23ee2d8d221fefcb781b5a5a78632e41d8a515af786e3f691ba632ce7b8ec0",
+      "canonical_tensor_sha256": "f8be843b01493a0c250416d1f066dd1b391ed1f73aa25d5bca5f6e5ea1e03fdd",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 199,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_0__s456",
+      "outer_fold": "outer_0",
+      "seed": 456,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_0__s456.pt",
+      "file_sha256": "565b14a4f5f9d2fccef6dd746c613260be7f9353c92c4099e72d1cf1e112ba1b",
+      "canonical_tensor_sha256": "f0e847953e8dba5d5b808a6f1db1b1919d3e0066cdb51f2780ff8b1e1d6510c1",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 198,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_1__s42",
+      "outer_fold": "outer_1",
+      "seed": 42,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_1__s42.pt",
+      "file_sha256": "9f143714b4086cf2039c5e96ea9861003d24f7915ebafb52d787604ea0b9abf8",
+      "canonical_tensor_sha256": "a30fd9cc76f3a2429a3e330d1b84682949281934e546fced2cdbbba6d1c02a27",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 199,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_1__s123",
+      "outer_fold": "outer_1",
+      "seed": 123,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_1__s123.pt",
+      "file_sha256": "65341b4f4ce68ef8e7921d157317ab50c23c14616e097b51cf62428a570265f4",
+      "canonical_tensor_sha256": "8c4feb4014aeea04297e90547d09314c02bb3e17a3884c4da19314578c492e17",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 200,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_1__s456",
+      "outer_fold": "outer_1",
+      "seed": 456,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_1__s456.pt",
+      "file_sha256": "9e896366a40209f3f12d766c42dc9205a38c417c2049169f6433ca83d544c8ae",
+      "canonical_tensor_sha256": "d13c5310df25fe0b12f95c6449b8700acf818f8407d3b257b2ec2470dc70674a",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 199,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_2__s42",
+      "outer_fold": "outer_2",
+      "seed": 42,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_2__s42.pt",
+      "file_sha256": "54c6921c21bc539d20c9f7006c58013d6b9fa95f60a73d474aaf1ea3cc45d84e",
+      "canonical_tensor_sha256": "30aa131e8060c1c71834321c75575584b61183d7ea750d18bb507d25fe783fb2",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 199,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_2__s123",
+      "outer_fold": "outer_2",
+      "seed": 123,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_2__s123.pt",
+      "file_sha256": "ac7acaa8e89bf2343d45a02e68fe902132723cb80986e055541c032710aab93b",
+      "canonical_tensor_sha256": "d0fdfb143dd569d090e890120166eedeaa5188aa5e1f384fb52b8a1b39a8da19",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 194,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_2__s456",
+      "outer_fold": "outer_2",
+      "seed": 456,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_2__s456.pt",
+      "file_sha256": "b2b86209f6e78040b1c9c0f9fdfc67dae80612dc6ed83069a37adcd65742332e",
+      "canonical_tensor_sha256": "3942515e8d82e2f63fa831ad9d4ac0efe974f2aafb6693d32dc7a07cee92a561",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 199,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_3__s42",
+      "outer_fold": "outer_3",
+      "seed": 42,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_3__s42.pt",
+      "file_sha256": "dd43f58e66a1f1e0b04ef9094efe542887ead51b21522bb8b907cb6716ab9a9a",
+      "canonical_tensor_sha256": "ba99f9e37082d93867c0f4b4e3448628cfca46bae20c72b980f1b8a35a7ff19d",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 199,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_3__s123",
+      "outer_fold": "outer_3",
+      "seed": 123,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_3__s123.pt",
+      "file_sha256": "79da10819cdd032e2240acd48a7fd2dd34c4027eda26cab6b736dad5dbba5d2f",
+      "canonical_tensor_sha256": "747951acd8f1333674a89117f31e85309af045120f0d9a6a74ca08d590c18472",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 199,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "run_id": "CFG00__outer_3__s456",
+      "outer_fold": "outer_3",
+      "seed": 456,
+      "config_id": "CFG00",
+      "path": "checkpoints/CFG00__outer_3__s456.pt",
+      "file_sha256": "f1ea9059cd9612eb5268779f7d4b5fab015cc2f2eeeeed0a0fce16663b7d0615",
+      "canonical_tensor_sha256": "b4356433c626557f2e1a4b665afb6dea4a1fc9f0f49cba55c50ca0c21c7584a2",
+      "input_dim": 18,
+      "retained_columns": [
+        "F0.mean",
+        "F0.var",
+        "F0.std",
+        "F0.len",
+        "F0.duration",
+        "F0.len_weighted",
+        "F0.gaps_squared",
+        "F0.n_peaks",
+        "F0.smooth10_n_peaks",
+        "F0.smooth20_n_peaks",
+        "F0.var_div_duration",
+        "F0.var_div_len",
+        "F0.diff_peaks",
+        "F0.diff2_peaks",
+        "F0.diff_var",
+        "F0.diff2_var",
+        "F0.kurtosis",
+        "F0.skew"
+      ],
+      "epoch_budget": 199,
+      "tensor_shapes": {
+        "0.bias": [
+          20
+        ],
+        "0.weight": [
+          20,
+          18
+        ],
+        "2.bias": [
+          12
+        ],
+        "2.weight": [
+          12,
+          20
+        ],
+        "4.bias": [
+          20
+        ],
+        "4.weight": [
+          20,
+          12
+        ],
+        "6.bias": [
+          18
+        ],
+        "6.weight": [
+          18,
+          20
+        ]
+      }
+    }
+  ]
+}

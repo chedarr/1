@@ -1,0 +1,86 @@
+{
+  "artifact": "ae_optimization_v3_experiment_manifest",
+  "stage": "AE-Optimization-v3",
+  "created_at_utc": "2026-11-16T11:17:34.950921Z",
+  "new_experiment": true,
+  "comparable_to_lab5": false,
+  "training_mode": "normal_only",
+  "validation_label_usage": "model_selection_only",
+  "validation_labels_used_for_gradient_training": false,
+  "holdout_used_for_model_selection": false,
+  "historical_artifacts_modified": false,
+  "holdout_status": "closed_not_used",
+  "frozen_references": {
+    "ae_b3": {
+      "checkpoint_file_sha256": "fe7f050bf606af811b6f83806774752414f0556e00257789552726b59ebaefc9",
+      "canonical_tensor_sha256": "516729a0de24bf3d86b05a8ff000420f1a663e674886f4cadea3b42c6a139c91",
+      "threshold": 68.72912254333485
+    },
+    "r0": {
+      "checkpoint_file_sha256": "93ce6f34c60a18b90e8ca633567db593bca30163ad8e44fdefc3793489fbffb2",
+      "canonical_tensor_sha256": "3d0c35c9ae4bb1e93725c13e1bb598da8bcace0d430fc5107dfe3c77b1539b4f",
+      "threshold": 58.18868423461896
+    }
+  },
+  "source_artifacts": {
+    "split_design": "json/opssat_ad_ae_improvement/split/split_design.json",
+    "split_manifest": "json/opssat_ad_ae_improvement/split/split_manifest.json",
+    "data_audit": "json/opssat_ad_ae_improvement/data_audit/data_audit.json",
+    "stage_b_contract": "json/opssat_ad_ae_improvement/contracts/stage_b/stage_b_contract.json",
+    "stage_b1_population_reconciliation": "json/opssat_ad_ae_improvement/contracts/stage_b/stage_b1_population_reconciliation.json",
+    "confirmed_normal_v2": "json/opssat_ad_temporal_independence/confirmed_normal_v2.json"
+  },
+  "source_sha256": {
+    "split_design": "bba3b2a6a722e46abb4cf5499d5eb9916bf17a4b1eb049856606f4ac92ddfb70",
+    "split_manifest": "b336a884bc4fedb19b4720944317b02ae171691c1b4152c0583c4dc9678e09f8",
+    "data_audit": "8495a337cbb8aaa03403490e81c3edf34f4ff238fa39d8338ee7257ae032a50a",
+    "stage_b_contract": "08aeb10063ba22277f6cf563bc8a1b5b1e7ea4da115ff69ed138f1a18535776c",
+    "stage_b1_population_reconciliation": "ecf68e0d526b8e5dd74fd4976d25ec1c17ab204cecd960c70b9652f45bcbee16",
+    "confirmed_normal_v2": "a535d4c3eaedacfc7774c0728e685301e092820217d29d148926cc507dd3fc20"
+  },
+  "population": {
+    "all_segments": 2123,
+    "confirmed_normal": 1531,
+    "anomalous": 434,
+    "cadc0884_excluded": 158,
+    "mode_b_excluded": 53,
+    "train_normal": 1014,
+    "validation_normal": 240,
+    "anomalous_train": 153,
+    "anomalous_validation": 135,
+    "holdout_total": 392,
+    "holdout_nominal": 246,
+    "holdout_anomalous": 146
+  },
+  "preflight_checks": {
+    "total_2123": true,
+    "nominal_1689": true,
+    "anomalous_434": true,
+    "channels_9": true,
+    "confirmed_normal_1531": true,
+    "cadc0884_158": true,
+    "mode_b_53": true,
+    "train_1179": true,
+    "validation_394": true,
+    "holdout_392": true,
+    "train_normal_1014": true,
+    "validation_normal_240": true,
+    "anomalous_train_153": true,
+    "anomalous_validation_135": true,
+    "train_normal_subset_train": true,
+    "validation_normal_subset_validation": true,
+    "anomalous_train_subset_train": true,
+    "anomalous_validation_subset_validation": true,
+    "train_validation_disjoint": true,
+    "train_holdout_disjoint": true,
+    "validation_holdout_disjoint": true,
+    "mode_b_disjoint_train_normal": true,
+    "mode_b_disjoint_validation_normal": true,
+    "cadc_disjoint_train_normal": true,
+    "cadc_disjoint_validation_normal": true,
+    "no_holdout_in_nested_population": true
+  },
+  "preflight_pass": true,
+  "next_step": "nested_split_and_feature_catalog",
+  "notes": "Read-only preflight. No training, no holdout access, no historical artifact modification."
+}

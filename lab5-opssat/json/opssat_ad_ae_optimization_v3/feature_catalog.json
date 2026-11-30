@@ -1,0 +1,138 @@
+{
+  "artifact": "ae_optimization_v3_feature_catalog",
+  "stage": "AE-Optimization-v3",
+  "comparable_to_lab5": false,
+  "original_features": [
+    "mean",
+    "var",
+    "std",
+    "len",
+    "duration",
+    "len_weighted",
+    "gaps_squared",
+    "n_peaks",
+    "smooth10_n_peaks",
+    "smooth20_n_peaks",
+    "var_div_duration",
+    "var_div_len",
+    "diff_peaks",
+    "diff2_peaks",
+    "diff_var",
+    "diff2_var",
+    "kurtosis",
+    "skew"
+  ],
+  "groups": {
+    "F0": {
+      "name": "original_18",
+      "features": "original_features",
+      "availability": "always"
+    },
+    "F1": {
+      "name": "distribution",
+      "features": [
+        "q05",
+        "q10",
+        "q25",
+        "q50",
+        "q75",
+        "q90",
+        "q95",
+        "iqr",
+        "robust_range",
+        "mad",
+        "trimmed_mean"
+      ],
+      "availability": "per_segment"
+    },
+    "F2": {
+      "name": "temporal_dynamics",
+      "features": [
+        "mean_diff",
+        "median_diff",
+        "std_diff",
+        "mean_abs_diff",
+        "max_abs_jump",
+        "second_diff_mean",
+        "second_diff_std",
+        "pos_neg_jump_ratio",
+        "slope",
+        "slope_change"
+      ],
+      "availability": "per_segment"
+    },
+    "F3": {
+      "name": "local_variability",
+      "features": [
+        "rolling_var_mean",
+        "rolling_var_max",
+        "rolling_mad_mean",
+        "local_mean_dev_max",
+        "local_volatility",
+        "change_point_count",
+        "change_point_magnitude"
+      ],
+      "availability": "per_segment"
+    },
+    "F4": {
+      "name": "frequency",
+      "features": [
+        "dominant_freq",
+        "spectral_entropy",
+        "spectral_energy",
+        "low_high_energy_ratio",
+        "spectral_centroid",
+        "availability_flag"
+      ],
+      "availability": "length_quality_dependent"
+    },
+    "F5": {
+      "name": "distribution_tails",
+      "features": [
+        "kurtosis",
+        "skew",
+        "tail_ratio",
+        "extreme_quantile_deviation",
+        "upper_lower_tail_asymmetry",
+        "outlier_fraction"
+      ],
+      "availability": "per_segment"
+    },
+    "F6": {
+      "name": "shape_structure",
+      "features": [
+        "local_extrema_count",
+        "peak_density",
+        "peak_amplitude_dispersion",
+        "peak_interval_mean",
+        "peak_interval_std",
+        "zero_crossing_rate",
+        "monotonic_run_max"
+      ],
+      "availability": "per_segment"
+    }
+  },
+  "combinations": [
+    "F0",
+    "F0+F1",
+    "F0+F2",
+    "F0+F3",
+    "F0+F4",
+    "F0+F5",
+    "F0+F6",
+    "F0+F1+F2",
+    "F0+F1+F3",
+    "F0+F2+F3",
+    "F0+F1+F2+F3",
+    "all_available"
+  ],
+  "rules": {
+    "no_ids_or_channel_as_numeric_features": true,
+    "no_anomaly_label": true,
+    "no_date_predictor": true,
+    "no_future_segments": true,
+    "no_global_stats_before_split": true,
+    "no_holdout_feature_selection": true,
+    "channel_only_for_grouping": true
+  }
+}

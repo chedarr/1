@@ -1,0 +1,597 @@
+{
+  "artifact": "stage_g_bootstrap_confidence_intervals",
+  "stage": "Stage-G-Nested-Outer-Evaluation-v1.0",
+  "created_at_utc": "2026-11-16T14:57:18.769700Z",
+  "comparable_to_lab5": false,
+  "method": "stratified percentile bootstrap, unit = segment_id, strata = channel x class, 1,000 resamples, seed 42",
+  "n_resamples": 1000,
+  "seed": 42,
+  "ci_level": 0.95,
+  "frozen_during_bootstrap": [
+    "config",
+    "scoring",
+    "threshold",
+    "checkpoints"
+  ],
+  "no_re_tuning": true,
+  "reproducible": true,
+  "reproducibility_check": {
+    "method": "independent recomputation of the first fold/seed CI set",
+    "identical": true
+  },
+  "per_fold_seed": [
+    {
+      "n_boot": 1000,
+      "seed": 42,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 14,
+      "point_estimate": {
+        "pr_auc": 0.7690415959895414,
+        "point_f2": 0.1622199903934326,
+        "segment_f2": 0.2
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.6847086697815146,
+        "ci_high": 0.8467351058859608,
+        "boot_mean": 0.769877427621454,
+        "boot_std": 0.04144169344022264,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.04548453045941013,
+        "ci_high": 0.28740393662681263,
+        "boot_mean": 0.1594017347998682,
+        "boot_std": 0.06393294122597029,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.10204081632653061,
+        "ci_high": 0.29411764705882354,
+        "boot_mean": 0.19781511716288572,
+        "boot_std": 0.05433105262980635,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_0",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 123,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 14,
+      "point_estimate": {
+        "pr_auc": 0.7300660185129546,
+        "point_f2": 0.08157421588865951,
+        "segment_f2": 0.13513513513513514
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.6416769845036282,
+        "ci_high": 0.8105963932584604,
+        "boot_mean": 0.7312306574148649,
+        "boot_std": 0.042318159042408814,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.006094912230950941,
+        "ci_high": 0.18460461587029606,
+        "boot_mean": 0.08012044171087501,
+        "boot_std": 0.048075558866456876,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.0684931506849315,
+        "ci_high": 0.23178807947019867,
+        "boot_mean": 0.1344655803307626,
+        "boot_std": 0.04255810677698665,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_0",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 456,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 14,
+      "point_estimate": {
+        "pr_auc": 0.739858189796229,
+        "point_f2": 0.04660988531956274,
+        "segment_f2": 0.10204081632653061
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.6547457825931299,
+        "ci_high": 0.8183227375854947,
+        "boot_mean": 0.7408269143225387,
+        "boot_std": 0.04191017622369223,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.005830335128685123,
+        "ci_high": 0.12806324943866426,
+        "boot_mean": 0.04502740150811752,
+        "boot_std": 0.03543746478229776,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.0684931506849315,
+        "ci_high": 0.16778523489932887,
+        "boot_mean": 0.1005018882098434,
+        "boot_std": 0.029007954390533764,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_0",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 42,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 12,
+      "point_estimate": {
+        "pr_auc": 0.7900810392481055,
+        "point_f2": 0.6412625096227867,
+        "segment_f2": 0.5092592592592593
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.6596121112444758,
+        "ci_high": 0.9177392039436171,
+        "boot_mean": 0.7975243026773071,
+        "boot_std": 0.06801888117334584,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.45871949751789637,
+        "ci_high": 0.8133601306155653,
+        "boot_mean": 0.6372940951575777,
+        "boot_std": 0.0947971803483134,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.3333333333333333,
+        "ci_high": 0.7019096413600371,
+        "boot_mean": 0.5119026309565021,
+        "boot_std": 0.09630427694856984,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_1",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 123,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 12,
+      "point_estimate": {
+        "pr_auc": 0.7855473667293595,
+        "point_f2": 0.6506375787371332,
+        "segment_f2": 0.5504587155963303
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.6575594547412557,
+        "ci_high": 0.9028492487068466,
+        "boot_mean": 0.7906530064416211,
+        "boot_std": 0.06344925673468023,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.47260371386343836,
+        "ci_high": 0.8213197500310132,
+        "boot_mean": 0.646812479811835,
+        "boot_std": 0.09376215167509576,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.37735849056603776,
+        "ci_high": 0.7456140350877193,
+        "boot_mean": 0.5529647185640133,
+        "boot_std": 0.09374553365163202,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_1",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 456,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 12,
+      "point_estimate": {
+        "pr_auc": 0.8073690055455878,
+        "point_f2": 0.6560012247397428,
+        "segment_f2": 0.5855855855855856
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.6765702561366544,
+        "ci_high": 0.9186539251643419,
+        "boot_mean": 0.8108044301197056,
+        "boot_std": 0.06237339285563126,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.4813413235848403,
+        "ci_high": 0.8255202424717828,
+        "boot_mean": 0.6522249312848277,
+        "boot_std": 0.09300430671706314,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.4166666666666667,
+        "ci_high": 0.7522123893805309,
+        "boot_mean": 0.5880288215005408,
+        "boot_std": 0.08882222127695306,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_1",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 42,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 12,
+      "point_estimate": {
+        "pr_auc": 0.8282951862996961,
+        "point_f2": 0.6896039787699959,
+        "segment_f2": 0.6038647342995169
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.7430726663999615,
+        "ci_high": 0.9138426046771778,
+        "boot_mean": 0.8331145863224758,
+        "boot_std": 0.044094545478573825,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.5533923432755975,
+        "ci_high": 0.7966024955625273,
+        "boot_mean": 0.686624184186126,
+        "boot_std": 0.06126722811469729,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.472636815920398,
+        "ci_high": 0.7210144533796999,
+        "boot_mean": 0.6003774770181483,
+        "boot_std": 0.06348630413327791,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_2",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 123,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 12,
+      "point_estimate": {
+        "pr_auc": 0.8454397008931626,
+        "point_f2": 0.5773913705197473,
+        "segment_f2": 0.5392156862745098
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.7780169407222589,
+        "ci_high": 0.9125192385789269,
+        "boot_mean": 0.8470638174891948,
+        "boot_std": 0.03518802315036928,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.412958665307877,
+        "ci_high": 0.7243291151960926,
+        "boot_mean": 0.5754759506187646,
+        "boot_std": 0.07997579853286825,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.39767508610792196,
+        "ci_high": 0.6698564593301436,
+        "boot_mean": 0.5364401227320202,
+        "boot_std": 0.07179003121766243,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_2",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 456,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 12,
+      "point_estimate": {
+        "pr_auc": 0.808397481346577,
+        "point_f2": 0.6933741346817681,
+        "segment_f2": 0.6067961165048543
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.7146665269466946,
+        "ci_high": 0.9122857124646632,
+        "boot_mean": 0.8182546690717242,
+        "boot_std": 0.052803760828197606,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.5566221834635795,
+        "ci_high": 0.8002063996030631,
+        "boot_mean": 0.6904008025730457,
+        "boot_std": 0.061589470834487126,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.47494092039800995,
+        "ci_high": 0.7276995305164319,
+        "boot_mean": 0.6033107700062271,
+        "boot_std": 0.06379284078510214,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_2",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 42,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 13,
+      "point_estimate": {
+        "pr_auc": 0.7245091359364034,
+        "point_f2": 0.6308025289058495,
+        "segment_f2": 0.5755395683453237
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.6024475925189308,
+        "ci_high": 0.8469344081907014,
+        "boot_mean": 0.7293118356660729,
+        "boot_std": 0.06336078478424824,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.4456100591018102,
+        "ci_high": 0.7871556014502977,
+        "boot_mean": 0.6247511064934503,
+        "boot_std": 0.08929733916571074,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.41976781170483457,
+        "ci_high": 0.704225352112676,
+        "boot_mean": 0.5711124672201144,
+        "boot_std": 0.06995062497358406,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_3",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 123,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 13,
+      "point_estimate": {
+        "pr_auc": 0.7514395873549021,
+        "point_f2": 0.6208307640562812,
+        "segment_f2": 0.5673758865248227
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.6364896296783893,
+        "ci_high": 0.8587298570191092,
+        "boot_mean": 0.7552766255410304,
+        "boot_std": 0.05624968325186521,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.4322486348812855,
+        "ci_high": 0.7786186188061807,
+        "boot_mean": 0.6152061190978106,
+        "boot_std": 0.08888360327859054,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.41345668275165526,
+        "ci_high": 0.6944444444444444,
+        "boot_mean": 0.5633088338634027,
+        "boot_std": 0.06983133249071909,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_3",
+      "config_id": "CFG00"
+    },
+    {
+      "n_boot": 1000,
+      "seed": 456,
+      "unit": "segment_id",
+      "stratification": "channel x class (within-stratum resampling, counts preserved)",
+      "ci_level": 0.95,
+      "threshold_frozen": true,
+      "n_strata": 13,
+      "point_estimate": {
+        "pr_auc": 0.7604043609727777,
+        "point_f2": 0.6308025289058495,
+        "segment_f2": 0.5755395683453237
+      },
+      "undefined_resamples": {
+        "pr_auc": 0,
+        "point_f2": 0,
+        "segment_f2": 0
+      },
+      "pr_auc": {
+        "ci_low": 0.6371331294659542,
+        "ci_high": 0.8802726151398006,
+        "boot_mean": 0.7661299911289431,
+        "boot_std": 0.06273161183665243,
+        "n_defined_resamples": 1000
+      },
+      "point_f2": {
+        "ci_low": 0.4456100591018102,
+        "ci_high": 0.7871556014502977,
+        "boot_mean": 0.6247511064934503,
+        "boot_std": 0.08929733916571074,
+        "n_defined_resamples": 1000
+      },
+      "segment_f2": {
+        "ci_low": 0.41976781170483457,
+        "ci_high": 0.704225352112676,
+        "boot_mean": 0.5711124672201144,
+        "boot_std": 0.06995062497358406,
+        "n_defined_resamples": 1000
+      },
+      "outer_fold": "outer_3",
+      "config_id": "CFG00"
+    }
+  ],
+  "pooled_secondary": [
+    {
+      "seed": 42,
+      "scope": "pooled over all four folds (mixes models and per-fold thresholds; descriptive only)",
+      "pr_auc": {
+        "ci_low": 0.7050746714007284,
+        "ci_high": 0.8264968272040039,
+        "boot_mean": 0.7692726972297707,
+        "boot_std": 0.029789834390563107
+      },
+      "point_f2": {
+        "ci_low": 0.41487531261035,
+        "ci_high": 0.5986748748260851,
+        "boot_mean": 0.5108256700262949,
+        "boot_std": 0.04746216971182294
+      },
+      "segment_f2": {
+        "ci_low": 0.3949579831932773,
+        "ci_high": 0.5573989336304312,
+        "boot_mean": 0.4781053778996309,
+        "boot_std": 0.04014644030348261
+      }
+    },
+    {
+      "seed": 123,
+      "scope": "pooled over all four folds (mixes models and per-fold thresholds; descriptive only)",
+      "pr_auc": {
+        "ci_low": 0.7001270441879609,
+        "ci_high": 0.8111015436092347,
+        "boot_mean": 0.7575864162507631,
+        "boot_std": 0.027931714526197696
+      },
+      "point_f2": {
+        "ci_low": 0.3522962933186664,
+        "ci_high": 0.5388049151800433,
+        "boot_mean": 0.4488134854080443,
+        "boot_std": 0.04877368629599192
+      },
+      "segment_f2": {
+        "ci_low": 0.3644067796610169,
+        "ci_high": 0.5267533155861251,
+        "boot_mean": 0.4469455498263841,
+        "boot_std": 0.04075269831506247
+      }
+    },
+    {
+      "seed": 456,
+      "scope": "pooled over all four folds (mixes models and per-fold thresholds; descriptive only)",
+      "pr_auc": {
+        "ci_low": 0.697083490788379,
+        "ci_high": 0.8217050997575435,
+        "boot_mean": 0.761703173103098,
+        "boot_std": 0.031080021721188494
+      },
+      "point_f2": {
+        "ci_low": 0.38557543873146616,
+        "ci_high": 0.5724688432820799,
+        "boot_mean": 0.48202654520494764,
+        "boot_std": 0.04808673002082096
+      },
+      "segment_f2": {
+        "ci_low": 0.39361838456496534,
+        "ci_high": 0.5509885081677045,
+        "boot_mean": 0.4703999941288053,
+        "boot_std": 0.03986888226884618
+      }
+    }
+  ],
+  "caveat": "Folds are not independent datasets: the four outer folds share the same 1,389-segment population and each fold's model is trained on the other folds' segments. Per-fold CIs describe within-fold sampling variability only and must not be combined as if they were independent replications."
+}

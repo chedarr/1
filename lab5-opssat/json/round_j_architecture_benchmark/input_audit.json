@@ -1,0 +1,147 @@
+{
+  "artifact": "round_j_input_audit",
+  "stage": "Stage-J-Architecture-Benchmark-v1.1",
+  "created_at_utc": "2026-11-16T20:43:49.482780Z",
+  "result_status": "development_diagnostic",
+  "comparable_to_lab5": false,
+  "environment": {
+    "python": "3.13.15",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "torch": "2.15.0+cpu",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1",
+    "platform": "win32"
+  },
+  "files": {
+    "dataset_csv": {
+      "path": "<external-source>\\dataset.csv",
+      "exists": true,
+      "size": 507550,
+      "sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02"
+    },
+    "segments_csv": {
+      "path": "<external-source>\\segments.csv",
+      "exists": true,
+      "size": 18987091,
+      "sha256": "d5201e9e751eb2a53a0ff7c11567dc4239f594ea4b479b2aa66fe67ddcbcb9ba"
+    },
+    "feature_matrix_cache": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\_cache\\feature_matrix_raw.npz",
+      "exists": true,
+      "size": 492977,
+      "sha256": "6a2cdfbd9ec41c2e112c304f7550662e3f657f2bdb8dff6dc256d566ceadeed4"
+    },
+    "feature_registry_snapshot": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\feature_registry_snapshot.json",
+      "exists": true,
+      "size": 25901,
+      "sha256": "3b101eee8958c2e242ed33ad222c3ae78a2d0394676829ad9b9c53ea1b7f051b"
+    },
+    "feature_configurations": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\feature_configurations.json",
+      "exists": true,
+      "size": 100309,
+      "sha256": "84d3dc8929512fca25ca5a0b30a580b77afc923072b34d465f8cf1dec996049f"
+    },
+    "stage_g_selected_feature_configs": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_g_outer_evaluation\\selected_feature_configs.json",
+      "exists": true,
+      "size": 4090,
+      "sha256": "b4888f1e666fc62f9ac0aebb4f32245de7e43d4b36d756cdd375eea43846040f"
+    },
+    "stage_iu_frozen_manifest": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\frozen_candidate_manifest.json",
+      "exists": true,
+      "size": 2644,
+      "sha256": "0d4742aeac8b1791f3852c3a46f1d19e46b7f6eff27b8fb2e7144249cab54450"
+    },
+    "stage_iu_threshold_object": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\frozen_threshold_object.json",
+      "exists": true,
+      "size": 10591,
+      "sha256": "0c1b6d53db6a7fd15895f0878db0e93d2123b72033070b1d645a9375ed285234"
+    },
+    "stage_iu_input_audit": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\input_audit.json",
+      "exists": true,
+      "size": 10510,
+      "sha256": "147b615fe483a8766ab1db5e9cacbce0e49e39fb9a942cf224547f7f4ac78786"
+    },
+    "stage_iu_eval_manifest": {
+      "path": "<external-source>\\json\\round_i_u_eval\\evaluation_manifest.json",
+      "exists": true,
+      "size": 4919,
+      "sha256": "1820ef4fdcad77f76d6fdcab27aba5714407c22d4f60f741752af90e3cfa0d42"
+    },
+    "stage_iu_eval_input_audit": {
+      "path": "<external-source>\\json\\round_i_u_eval\\input_audit.json",
+      "exists": true,
+      "size": 22654,
+      "sha256": "5dc49f062df26418af5adc3290a29a03cb9ef229c9e85a14cc1078039eb7bf92"
+    },
+    "contract": {
+      "path": "<external-source>\\json\\opssat_ad_ae_improvement\\contracts\\stage_b\\stage_b_contract.json",
+      "exists": true,
+      "size": 34749,
+      "sha256": "08aeb10063ba22277f6cf563bc8a1b5b1e7ea4da115ff69ed138f1a18535776c"
+    },
+    "split_manifest": {
+      "path": "<external-source>\\json\\opssat_ad_ae_improvement\\split\\split_manifest.json",
+      "exists": true,
+      "size": 4193,
+      "sha256": "b336a884bc4fedb19b4720944317b02ae171691c1b4152c0583c4dc9678e09f8"
+    },
+    "nested_split_manifest": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\nested_split_manifest.json",
+      "exists": true,
+      "size": 1022692,
+      "sha256": "a75f9f3c677eac3c629660d8fdb7d80919e39e9aa508d3e6613844c5f7b89d71"
+    },
+    "nested_split_summary": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\nested_split_summary.json",
+      "exists": true,
+      "size": 14496,
+      "sha256": "87d539dca0297e90cd3c50ee45813218bd9d8274edec8560e1e6ee22d0c561fb"
+    }
+  },
+  "all_inputs_present": true,
+  "split_cross_checks": {
+    "stage_iu_eval_manifest_pass": true,
+    "stage_iu_eval_written_before_labels": true,
+    "stage_iu_eval_cal_n_121": true,
+    "stage_iu_eval_cal_sha_matches": true,
+    "stage_iu_eval_normal_n_119": true,
+    "stage_iu_eval_normal_sha_matches": true,
+    "stage_iu_eval_anom_n_135": true,
+    "stage_iu_eval_anom_sha_matches": true,
+    "stage_iu_eval_total_254": true,
+    "stage_iu_eval_total_sha_matches": true,
+    "stage_iu_labels_not_loaded_at_freeze": true,
+    "stage_iu_holdout_not_loaded": true,
+    "nested_train_normal_1014": true,
+    "dataset_sha_matches_iu_audit": true
+  },
+  "split_cross_checks_pass": true,
+  "population": {
+    "train_normal": 1014,
+    "normal_calibration": 121,
+    "evaluation_normal": 119,
+    "evaluation_anomalous": 135,
+    "evaluation_total": 254,
+    "holdout_used": false,
+    "mode_b_used": false,
+    "cadc0884_used": false
+  },
+  "prohibitions": {
+    "anomaly_labels_loaded": false,
+    "anomaly_labels_in_training": false,
+    "anomaly_labels_in_architecture_selection": false,
+    "anomaly_labels_in_hyperparameter_selection": false,
+    "anomaly_labels_in_scoring_selection": false,
+    "anomaly_labels_in_threshold_selection": false,
+    "holdout_used": false,
+    "historical_artifacts_modified": false
+  },
+  "pass": true
+}

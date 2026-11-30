@@ -1,0 +1,202 @@
+{
+  "artifact": "round_j_final_metric_discrepancy_audit",
+  "stage": "Stage-J-Final-v1.0",
+  "created_at_utc": "2026-11-17T13:09:30Z",
+  "comparable_to_lab5": false,
+  "result_status": "development_diagnostic",
+  "scope": "JSON vs CSV vs MD vs HTML vs figures vs confusion matrix vs per-seed vs pairwise vs bootstrap text, for the frozen Stage J artifacts",
+  "canonical_source_hierarchy": [
+    "1. evaluation_scores.csv + evaluation_predictions.csv + original anomaly labels of the 254 evaluation segments",
+    "2. segment_metrics.json / operating_point_comparison.json per-candidate metrics",
+    "3. ranking_comparison.json, stability_comparison.json, bootstrap_comparison.json, channel_metrics.json",
+    "4. stage_j_final_report.md/.html and 5 lab.html (representation only)"
+  ],
+  "n_discrepancies": 14,
+  "by_severity": {
+    "critical": 2,
+    "high": 1,
+    "moderate": 3,
+    "minor": 3,
+    "low": 1,
+    "info": 4
+  },
+  "discrepancies": [
+    {
+      "id": "D01",
+      "severity": "high",
+      "category": "logical_pairing",
+      "location": "reports/round_j_architecture_benchmark/stage_j_final_report.md section 3; same text in stage_j_final_report.html section 3",
+      "claim_or_value": "'best AE: A2__s42' and 'best baseline: B4-lof10' presented as the single global AE-vs-baseline pair",
+      "canonical_value": "best AE / best baseline are metric-specific: PR-AUC A2__s42 vs B4-lof10; ROC-AUC A2__s42 vs B1-pca12; F1/F2/F0.5/recall A7-L4__s123 vs B4-lof35; precision and FPR are ties",
+      "cause": "'best' was defined once (by PR-AUC) and reused for every metric",
+      "fix": "per-metric leaders are computed independently in best_ae_vs_best_baseline.json; the global pair is only used for the one existing paired CI",
+      "status": "corrected_in_new_artifacts_historical_text_unchanged"
+    },
+    {
+      "id": "D02",
+      "severity": "critical",
+      "category": "numerical_misattribution",
+      "location": "reports/round_j_architecture_benchmark/5 lab.html, summary block (line 182 of the text rendering)",
+      "claim_or_value": "'лучший F1 0.670 у AE и 0.319 у baseline, разница по F1 между лучшим AE и лучшим baseline −0.019 с 95% CI [−0.129, 0.096]'",
+      "canonical_value": "best-AE F1 0.669951 (A7-L4__s123) minus best-baseline F1 0.319018 (B4-lof35) = +0.350932. The −0.019 [-0.129, 0.096] interval belongs to A2__s42 vs B4-lof10, whose F1 values are 0.235294 and 0.254777",
+      "cause": "the only paired bootstrap interval in Stage J was reused as a generic 'best AE vs best baseline' F1 gap",
+      "fix": "report section 4/9 states the pair explicitly; no paired CI exists for A7-L4__s123 vs B4-lof35 and the +0.351 point gap is never presented as statistically established",
+      "status": "corrected_in_new_artifacts_historical_text_unchanged",
+      "verified_by": "bootstrap_comparison.json primary_pair + recomputed F1 from evaluation_predictions.csv"
+    },
+    {
+      "id": "D03",
+      "severity": "critical",
+      "category": "numerical_misattribution",
+      "location": "reports/round_j_architecture_benchmark/5 lab.html section 10.7 (line 421 of the text rendering)",
+      "claim_or_value": "'A7-L4__s123 даёт F1 0.670 ... разница с B4-lof10 по F1 −0.019 с 95% CI [−0.129, 0.096]'",
+      "canonical_value": "A7-L4__s123 vs B4-lof10: F1 0.669951 vs 0.254777 -> +0.415174 (point estimate, no paired CI). −0.019 is A2__s42 vs B4-lof10",
+      "cause": "A7-L4 operating-point numbers were juxtaposed with the A2__s42-vs-B4-lof10 interval",
+      "fix": "every interval in the new report carries its pair label; a dedicated table lists which pairs have a CI",
+      "status": "corrected_in_new_artifacts_historical_text_unchanged"
+    },
+    {
+      "id": "D04",
+      "severity": "moderate",
+      "category": "counting_error",
+      "location": "reports/round_j_architecture_benchmark/5 lab.html section 9.6 and 10.6 (lines 340 and 406)",
+      "claim_or_value": "'все девять поражений у B4-lof10' (all nine F1 losses are against B4-lof10)",
+      "canonical_value": "9 F1 losses = 8 against B4-lof10 + 1 against B0-robustz (A6-l1e-4__s456 F1 0.137931 vs B0-robustz 0.147651). Same split for F2",
+      "cause": "loss list read as LOF-only without checking the ninth entry",
+      "fix": "pairwise_majority_audit.json enumerates all 9 loss cases with candidate ids and values",
+      "status": "corrected_in_new_artifacts_historical_text_unchanged"
+    },
+    {
+      "id": "D05",
+      "severity": "minor",
+      "category": "descriptive_error",
+      "location": "reports/round_j_architecture_benchmark/5 lab.html section 10.6 (line 423)",
+      "claim_or_value": "'A7-L4 — лучший по F1 (0.531 ± 0.194) с самым широким разбросом'",
+      "canonical_value": "the widest F1 SD is A6-l1e-4 (0.222030); A7-L4 is second (0.194176). The widest PR-AUC SD is A5-s0.20 (0.026572)",
+      "cause": "'widest spread' asserted for the F1 mean leader without comparing all 13 variants",
+      "fix": "seed_stability.json ranks every variant by mean, SD, range and CV",
+      "status": "corrected_in_new_artifacts_historical_text_unchanged"
+    },
+    {
+      "id": "D06",
+      "severity": "moderate",
+      "category": "naming_vs_definition",
+      "location": "json/round_j_architecture_benchmark/stability_comparison.json fields best_ae_by_stability_f1; stage_j_final_summary.json best.ae_by_stability_f1",
+      "claim_or_value": "best_ae_by_stability_f1 = A7-L4",
+      "canonical_value": "under the file's own definition (across-seed dispersion) the most stable F1 variant is A2 (SD 0.019896); A7-L4 has the highest MEAN F1 (0.531009) but SD 0.194176. best_ae_by_stability_pr_auc (A4) and best_ae_by_stability_threshold (A5-s0.05) do follow the dispersion definition",
+      "cause": "one field name mixes 'best mean' with 'most stable'",
+      "fix": "seed_stability.json separates mean_f1 (A7-L4) from min_std_f1 (A2)",
+      "status": "documented_not_renamed_historical_json_unchanged"
+    },
+    {
+      "id": "D07",
+      "severity": "minor",
+      "category": "tie_not_documented",
+      "location": "json/round_j_architecture_benchmark/ranking_comparison.json per_metric_winners.lowest_fpr",
+      "claim_or_value": "lowest_fpr = A0__s123 (single winner)",
+      "canonical_value": "FPR 0.0 is achieved by 35 of 55 candidates (31 AE runs, 4 baselines: B1-pca12, B5-if100, B5-if300, B6-ocsvm-nu0.05); the 'winner' is a tie and the tie-break is undocumented",
+      "cause": "sort + first element on a heavily tied metric",
+      "fix": "unified_model_comparison.json reports best_ae_ties / best_baseline_ties for every metric",
+      "status": "corrected_in_new_artifacts_historical_json_unchanged"
+    },
+    {
+      "id": "D08",
+      "severity": "info",
+      "category": "pair_count",
+      "location": "json/round_j_architecture_benchmark/ranking_comparison.json head_to_head.summary; stage_j_final_report.md section 5b",
+      "claim_or_value": "n_pairs = 91 for PR-AUC/ROC-AUC but 78 for F1/F2 without an in-line explanation",
+      "canonical_value": "91 = 13 AE variants x 7 baseline families. 78 = 91 - 13: the B6 representative B6-ocsvm-nu0.05 raises 0 alerts at q0.98, so precision/F1/F2/F0.5 are undefined and its 13 pairs are excluded",
+      "cause": "undefined-metric pairs are dropped silently",
+      "fix": "pairwise_majority_audit.json records excluded_pairs and the exclusion rule",
+      "status": "documented"
+    },
+    {
+      "id": "D09",
+      "severity": "info",
+      "category": "null_semantics",
+      "location": "json/round_j_architecture_benchmark/ranking_comparison.json by_f1_at_q0.98 (54 entries); segment_metrics.json precision/f1/f2/f0_5 = null",
+      "claim_or_value": "B6-ocsvm-nu0.05 has precision/f1/f2/f0_5 = null",
+      "canonical_value": "null is correct: TP + FP = 0 makes precision and all F-scores undefined; they must not be replaced by 0",
+      "cause": "0/0 division",
+      "fix": "new artifacts keep null and list the candidate in undefined_candidates",
+      "status": "verified_no_change"
+    },
+    {
+      "id": "D10",
+      "severity": "moderate",
+      "category": "representation",
+      "location": "reports/round_j_architecture_benchmark/stage_j_final_report.html",
+      "claim_or_value": "every table is emitted as a header-only table element followed by a literal markdown separator paragraph, then a second table without a header row",
+      "canonical_value": "the markdown pipe separators are rendered as literal paragraphs; the first row of each table is lost as a header",
+      "cause": "markdown->html conversion kept separator rows",
+      "fix": "the new HTML report is generated from structured data and validated (no literal '|---' in the body)",
+      "status": "corrected_in_new_artifacts_historical_text_unchanged"
+    },
+    {
+      "id": "D11",
+      "severity": "info",
+      "category": "numeric_coincidence_hazard",
+      "location": "bootstrap_comparison.json + figures/forest_ci_q098.png",
+      "claim_or_value": "A7-L4__s123 delta PR-AUC vs A0__s42 = -0.019226; A2__s42 vs B4-lof10 delta F1 = -0.019373",
+      "canonical_value": "two different pairs share a near-identical -0.019 value; the forest plot is labelled 'candidate - A0__s42' but a reader can attach it to the A2-vs-B4 F1 interval",
+      "cause": "numerical coincidence",
+      "fix": "both numbers are printed with their pair label side by side in the new report",
+      "status": "documented"
+    },
+    {
+      "id": "D12",
+      "severity": "low",
+      "category": "logical_pairing",
+      "location": "json/round_j_architecture_benchmark/stage_j_final_summary.json profiles.best_baseline",
+      "claim_or_value": "profiles.best_baseline = B4-lof10",
+      "canonical_value": "B4-lof10 is the PR-AUC baseline leader only; the F1 baseline leader is B4-lof35 and the ROC-AUC leader is B1-pca12",
+      "cause": "same single-pair shortcut as D01",
+      "fix": "best_ae_vs_best_baseline.json holds the per-metric baseline leaders",
+      "status": "corrected_in_new_artifacts_historical_json_unchanged"
+    },
+    {
+      "id": "D13",
+      "severity": "info",
+      "category": "wording",
+      "location": "json/round_j_architecture_benchmark/ranking_comparison.json no_single_metric_winner; stage_j_final_report.md section 5b",
+      "claim_or_value": "no_single_metric_winner = true while per_metric_winners lists an AE leader for all six metrics",
+      "canonical_value": "the flag means no single candidate wins every metric (A2__s42 ranking vs A7-L4__s123 operating point); it does not mean AE loses metrics",
+      "cause": "ambiguous field name",
+      "fix": "stage_j_final_summary.json states both facts separately",
+      "status": "documented"
+    },
+    {
+      "id": "D14",
+      "severity": "minor",
+      "category": "wording",
+      "location": "reports/round_j_architecture_benchmark/5 lab.html summary block (line 182)",
+      "claim_or_value": "'лучший PR-AUC 0.909, ROC-AUC 0.886, 91 победа из 91 пары против baseline'",
+      "canonical_value": "91/91 applies to PR-AUC only; ROC-AUC is 90/91 (single loss A7-L4__s123 vs B1-pca12, 0.799502 vs 0.820915)",
+      "cause": "one tally quoted for two metrics in the same sentence",
+      "fix": "the new report prints each metric with its own tally",
+      "status": "corrected_in_new_artifacts_historical_text_unchanged"
+    }
+  ],
+  "verified_without_discrepancy": {
+    "metrics_reproduced_from_csv": [
+      "PR-AUC (average precision) 55/55 within 5e-7",
+      "ROC-AUC 55/55 within 5e-7",
+      "F1@q0.98 54/54 within 5e-7",
+      "precision/recall/F0.5/F2/FPR within 5e-7",
+      "TP/FP/TN/FN exactly equal for 55/55",
+      "threshold_q0.98 exactly equal for 55/55"
+    ],
+    "confusion_matrix": {
+      "all_totals_254": true,
+      "all_tp_plus_fn_135": true,
+      "all_tn_plus_fp_119": true,
+      "channel_sums_match": true
+    },
+    "operating_point_rows": "55/55 q0.98 rows in operating_point_comparison.json match segment_metrics.json",
+    "stability": "13/13 variants: mean/std/min/max reproduced with population SD (ddof=0)",
+    "pairwise": "PR-AUC 91/91/0, ROC-AUC 90/1/0, F1 69/9/0, F2 69/9/0 reproduced exactly",
+    "bootstrap_point_estimates": "primary_pair reconciles with the reference-based deltas to <1e-6",
+    "figures": "forest_ci_q098.png labels match bootstrap_comparison.json (candidate - A0__s42)"
+  },
+  "statement": "no Stage J artifact was modified; every correction lives in json/round_j_final/ and reports/round_j_final/ and is listed here with the old value, the restored value and the cause"
+}

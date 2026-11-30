@@ -1,0 +1,2738 @@
+{
+  "stage": "arch_audit",
+  "timestamp": "2026-11-13T19:01:55.961887+00:00",
+  "architectures": [
+    {
+      "name": "A1_lstm",
+      "display": "A1 LSTM-AE",
+      "rounds": [
+        "A"
+      ],
+      "config_path": "reports/lab5_report.html",
+      "config_hash": "f965dc5e770721bcd21c1b2e1f49b1f4f9046e55deebb9ce556b1286ac4132fd",
+      "code_path": "src/model_lstm_ae.py",
+      "code_hash": "806d9c3f65ebd61728b9059c3398ada4259ce7e696438ad8a04d54eed552a5ef",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MSE",
+      "scoring": "point",
+      "params": "183k-class (latent 16)",
+      "results": {
+        "event_f0_5": 0.1900027,
+        "point_f1": 0.1684658,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "LSTM bottleneck compresses the whole window into one vector; sharp transient anomalies are smoothed and reconstruction error is dominated by normal high-variance segments.",
+      "limitations": [
+        "No bootstrap CI in all_configurations for this row",
+        "Single protocol family; test previously seen"
+      ],
+      "png": "reports/arch_audit/schemes/A1_lstm.png",
+      "md": "reports/arch_audit/architectures/A1_lstm.md",
+      "layers_text": [
+        "Input (window=64, F)",
+        "LSTM(latent=16)",
+        "RepeatVector(64)",
+        "LSTM(16, return_sequences=True)",
+        "TimeDistributed Dense(F, tanh)"
+      ],
+      "parameters_full": {
+        "architecture": "A1 LSTM-AE",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 8,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "point",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "183k-class (latent 16)"
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "A1 LSTM-AE vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.1900027,
+              "point_f1": 0.1684658
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": -0.08505453734418725,
+                "delta_point": -0.2219296316834432,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": -0.060955844741697435,
+                "delta_point": 0.11498971774595437,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": -0.002536151206319226,
+                "delta_point": -0.00922292434345695,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.04160047662852398,
+                "delta_point": -0.17440406701065758,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.006170189128841541,
+                "delta_point": -0.06544664179305443,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "A2_conv1d",
+      "display": "A2 Conv1D-AE",
+      "rounds": [
+        "B"
+      ],
+      "config_path": "reports/lab5_report.html",
+      "config_hash": "f965dc5e770721bcd21c1b2e1f49b1f4f9046e55deebb9ce556b1286ac4132fd",
+      "code_path": "src/model_conv1d_ae.py",
+      "code_hash": "1829d30984af984937f53373728738fa9c4d8da4d7b8e055d55b8fb9f7c938e1",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MSE",
+      "scoring": "window mean",
+      "params": "373k/622k by F",
+      "results": {
+        "event_f0_5": 0.2619471,
+        "point_f1": 0.259413,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "Convolutional encoder can fit local noise and channel-specific artifacts; reconstruction error is not event-aligned and FP dominate.",
+      "limitations": [
+        "No CI for this row",
+        "Different scoring variants exist; only mean/q99 is representative"
+      ],
+      "png": "reports/arch_audit/schemes/A2_conv1d.png",
+      "md": "reports/arch_audit/architectures/A2_conv1d.md",
+      "layers_text": [
+        "Input (64,F)",
+        "Conv1D 32, k=3, same, ReLU",
+        "Conv1D 64, k=5, same, ReLU",
+        "Conv1D 128, k=3, dilation=2, ReLU",
+        "Flatten",
+        "Dense(latent)",
+        "Dense(64*F, ReLU)",
+        "Reshape(64,F)"
+      ],
+      "parameters_full": {
+        "architecture": "A2 Conv1D-AE",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 8,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "window mean",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "373k/622k by F"
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "A2 Conv1D-AE vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.2619471,
+              "point_f1": 0.259413
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": -0.013110137344187256,
+                "delta_point": -0.1309824316834432,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": 0.010988555258302557,
+                "delta_point": 0.20593691774595438,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.06940824879368077,
+                "delta_point": 0.08172427565654306,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.11354487662852397,
+                "delta_point": -0.08345686701065758,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.07811458912884153,
+                "delta_point": 0.02550055820694558,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "A3_tcn",
+      "display": "A3 TCN-AE",
+      "rounds": [
+        "B"
+      ],
+      "config_path": "reports/lab5_report.html",
+      "config_hash": "f965dc5e770721bcd21c1b2e1f49b1f4f9046e55deebb9ce556b1286ac4132fd",
+      "code_path": "src/model_tcn_ae.py",
+      "code_hash": "ebeb339304d01b7aeb272a80993bb960fedbfd1dd0089afe133390808607b037",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MSE",
+      "scoring": "window mean",
+      "params": "TCN 64/64/128 + latent",
+      "results": {
+        "event_f0_5": 0.2900857,
+        "point_f1": 0.2317577,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "Dilated TCN increases receptive field but global pooling collapses temporal location; point-level anomalies are diluted.",
+      "limitations": [
+        "No CI for this row",
+        "TCN block details are code-verified but not independently ablated"
+      ],
+      "png": "reports/arch_audit/schemes/A3_tcn.png",
+      "md": "reports/arch_audit/architectures/A3_tcn.md",
+      "layers_text": [
+        "Input (64,F)",
+        "TCN block 64, d=1 (2x causal Conv1D k=3 + residual)",
+        "TCN block 64, d=2",
+        "TCN block 128, d=4",
+        "GlobalAveragePooling1D",
+        "Dense(latent, ReLU)",
+        "Dense(64*F, ReLU)",
+        "Reshape(64,F)"
+      ],
+      "parameters_full": {
+        "architecture": "A3 TCN-AE",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 8,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "window mean",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "TCN 64/64/128 + latent"
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "A3 TCN-AE vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.2900857,
+              "point_f1": 0.2317577
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": 0.015028462655812758,
+                "delta_point": -0.1586377316834432,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": 0.03912715525830257,
+                "delta_point": 0.17828161774595438,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.09754684879368078,
+                "delta_point": 0.05406897565654306,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.14168347662852399,
+                "delta_point": -0.11111216701065757,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.10625318912884155,
+                "delta_point": -0.0021547417930544155,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "A4_hybrid",
+      "display": "A4 Hybrid TCN-LSTM",
+      "rounds": [
+        "F",
+        "F-final",
+        "II-1A",
+        "II-1B"
+      ],
+      "config_path": "json/round_f_final/protocol_lock.json",
+      "config_hash": "650fbbc30422fca27e8280d44134150ad7f5a8a2ad76ae07691542211935b51b",
+      "code_path": "src/model_round_f.py",
+      "code_hash": "1d2fe68ece82132a90d607409747c92923f1b54cd5e2d289e9009bf5a565c9c7",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler, no clipping",
+      "loss": "MSE",
+      "scoring": "point overlap mean",
+      "params": "183,167 (F=175); ~370k (F=385)",
+      "results": {
+        "event_f0_5": 0.03360727407741922,
+        "point_f1": 0.2722079480892234,
+        "ci": null
+      },
+      "role": "primary",
+      "specification_status": "full",
+      "failure_hypothesis": "A4 is a strong reconstruction baseline, but reconstruction-only scoring still yields many FPs; event and point metrics are sensitive to calibration and event matching. It is not proven to be an architectural ceiling.",
+      "limitations": [
+        "F-final and Round F protocols differ; do not mix 0.0336 with 0.2531",
+        "H2 blocked; no temporal score data"
+      ],
+      "png": "reports/arch_audit/schemes/A4_hybrid.png",
+      "md": "reports/arch_audit/architectures/A4_hybrid.md",
+      "layers_text": [
+        "Input (64,F)",
+        "Conv1D 64, k=3, causal, ReLU (stem)",
+        "TCN block 64, d=1",
+        "TCN block 64, d=2",
+        "LSTM(32)",
+        "Dense(latent=16, ReLU)",
+        "Dense(64*32, ReLU)",
+        "Reshape(64,32)",
+        "Conv1D 64, k=3, same, ReLU",
+        "Conv1D 64, k=3, same, ReLU",
+        "Conv1D F, k=3, same"
+      ],
+      "parameters_full": {
+        "architecture": "A4 Hybrid TCN-LSTM",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": 50,
+        "patience": 8,
+        "min_delta": 1e-06,
+        "checkpoint": "val_mse",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "point overlap mean",
+        "preprocessing": "7F causal, standard scaler, no clipping",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "183,167 (F=175); ~370k (F=385)"
+      },
+      "baseline_comparison": {
+        "status": "computed",
+        "blocks": [
+          {
+            "title": "A4/MSE (F-final) vs baselines",
+            "protocol": "A4-v2 baseline comparison; Event F0.5 not protocol-comparable, Point F1 comparable",
+            "model_metrics": {
+              "event_f0_5": 0.03360727407741922,
+              "point_f1": 0.2722079480892234
+            },
+            "event_comparable": false,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.20771277802137988,
+                "point_f1": 0.18948667643022285,
+                "delta_event": -0.17410550394396065,
+                "delta_point": 0.08272127165900053,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.266712088569312,
+                "point_f1": 0.20050066423865598,
+                "delta_event": -0.23310481449189277,
+                "delta_point": 0.0717072838505674,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.18742266765652063,
+                "point_f1": 0.12633193896753006,
+                "delta_event": -0.1538153935791014,
+                "delta_point": 0.14587600912169332,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Event F0.5 for robust_z/PCA/persistence uses any-overlap and is not comparable; Point F1 is comparable."
+          },
+          {
+            "title": "A4 + Huber (II-1A) vs baselines",
+            "protocol": "CLASS-BASELINE; Event F0.5 blocking (any IoU > 0), Point F1 comparable",
+            "model_metrics": {
+              "event_f0_5": 0.03640776699029127,
+              "point_f1": 0.28005559770073973
+            },
+            "event_comparable": false,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.21653543307086612,
+                "point_f1": 0.30269826820853424,
+                "delta_event": -0.18012766608057484,
+                "delta_point": -0.022642670507794505,
+                "ci_event": [
+                  0.1400869669868094,
+                  0.22674787733033747
+                ],
+                "ci_point": [
+                  -0.045835507909370646,
+                  0.09355145251782856
+                ]
+              },
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.04457050243111832,
+                "point_f1": 0.38214556827498253,
+                "delta_event": -0.008162735440827053,
+                "delta_point": -0.1020899705742428,
+                "ci_event": [
+                  -0.010941776015800691,
+                  0.05148947913485597
+                ],
+                "ci_point": [
+                  -0.029866419522282955,
+                  0.247640412638802
+                ]
+              },
+              {
+                "baseline": "isolation_forest",
+                "event_f0_5": 0.10046728971962615,
+                "point_f1": 0.18979880600177057,
+                "delta_event": -0.06405952272933488,
+                "delta_point": 0.09025679169896916,
+                "ci_event": [
+                  0.03952055573756686,
+                  0.09883093955359305
+                ],
+                "ci_point": [
+                  -0.23843766483499784,
+                  0.05879613742416571
+                ]
+              },
+              {
+                "baseline": "linear_ae",
+                "event_f0_5": 0.03476482617586912,
+                "point_f1": 0.2432790199523454,
+                "delta_event": 0.0016429408144221502,
+                "delta_point": 0.036776577748394323,
+                "ci_event": [
+                  -0.009678131260163765,
+                  0.007068885248541833
+                ],
+                "ci_point": [
+                  -0.09374617918421041,
+                  0.006466224244600553
+                ]
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.012898686679174482,
+                "point_f1": 0.11355482380694942,
+                "delta_event": 0.023509080311116787,
+                "delta_point": 0.1665007738937903,
+                "ci_event": [
+                  -0.035733833702137376,
+                  -0.00921440741253532
+                ],
+                "ci_point": [
+                  -0.2857961636247863,
+                  -0.04482241534648781
+                ]
+              }
+            ],
+            "caveat": "A4+Huber is a loss variant; II-1A verdict mixed_result/not_winner. Event F0.5 absolute values use any IoU > 0."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hybrid_tcn_lstm",
+      "display": "Hybrid TCN-LSTM (Round B)",
+      "rounds": [
+        "B"
+      ],
+      "config_path": "reports/lab5_report.html",
+      "config_hash": "f965dc5e770721bcd21c1b2e1f49b1f4f9046e55deebb9ce556b1286ac4132fd",
+      "code_path": "src/model_hybrid.py",
+      "code_hash": "493e790528d639d10933324c6cda03223352ae38b8dbcd4a1f3a47a1ab5e9b94",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MSE",
+      "scoring": "hybrid recon+pred",
+      "params": "Round B hybrid",
+      "results": {
+        "event_f0_5": 0.2880681,
+        "point_f1": 0.2544903,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "Auxiliary next-point prediction adds a second objective but does not align reconstruction error with event intervals; prediction head can dominate or dilute.",
+      "limitations": [
+        "Architecture and loss are confounded in some B rows",
+        "No CI for this row"
+      ],
+      "png": "reports/arch_audit/schemes/hybrid_tcn_lstm.png",
+      "md": "reports/arch_audit/architectures/hybrid_tcn_lstm.md",
+      "layers_text": [
+        "Input (64,F)",
+        "TCN block 64, d=1",
+        "TCN block 64, d=2",
+        "LSTM(32)",
+        "Dense(latent, ReLU)",
+        "Reconstruction head: Dense(64*F, ReLU) + Reshape",
+        "Prediction head: Dense(F)"
+      ],
+      "parameters_full": {
+        "architecture": "Hybrid TCN-LSTM (Round B)",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 8,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "hybrid recon+pred",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "Round B hybrid"
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "Hybrid TCN-LSTM (Round B) vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.2880681,
+              "point_f1": 0.2544903
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": 0.01301086265581275,
+                "delta_point": -0.1359051316834432,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": 0.03710955525830256,
+                "delta_point": 0.20101421774595438,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.09552924879368077,
+                "delta_point": 0.07680157565654305,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.13966587662852398,
+                "delta_point": -0.08837956701065758,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.10423558912884154,
+                "delta_point": 0.020577858206945576,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "F-D",
+      "display": "F-D Multi-scale Gated TCN",
+      "rounds": [
+        "F-final"
+      ],
+      "config_path": "json/round_f_final/protocol_lock.json",
+      "config_hash": "650fbbc30422fca27e8280d44134150ad7f5a8a2ad76ae07691542211935b51b",
+      "code_path": "src/round_f_final_models.py",
+      "code_hash": "c718132234471b8c2dd2c6a900d2ecd7103e06e584c5db3a34318ed63d6e4c79",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MSE",
+      "scoring": "point overlap mean",
+      "params": "215,295 (F=175); ~370k (F=385)",
+      "results": {
+        "event_f0_5": 0.03324990753492875,
+        "point_f1": 0.2709592131509305,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "Multi-scale gating adds capacity but not event-level discrimination; F-D did not beat F-A, so architectural complexity alone did not solve FP dominance.",
+      "limitations": [
+        "Only one seed family / same protocol",
+        "No independent test"
+      ],
+      "png": "reports/arch_audit/schemes/F-D.png",
+      "md": "reports/arch_audit/architectures/F-D.md",
+      "layers_text": [
+        "Input (64,F)",
+        "3 parallel causal TCN branches: k=3/5/9, d=1/2/4",
+        "Softmax gated fusion",
+        "Dense(64)",
+        "LSTM(32)",
+        "Dense(latent=16, ReLU)",
+        "Dense(64*32, ReLU)",
+        "Reshape(64,32)",
+        "Conv1D 64",
+        "Conv1D 64",
+        "Conv1D F"
+      ],
+      "parameters_full": {
+        "architecture": "F-D Multi-scale Gated TCN",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": 50,
+        "patience": 8,
+        "min_delta": 1e-06,
+        "checkpoint": "val_mse",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "point overlap mean",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "215,295 (F=175)"
+      },
+      "baseline_comparison": {
+        "status": "computed",
+        "blocks": [
+          {
+            "title": "F-D Multi-scale Gated TCN vs baselines",
+            "protocol": "A4-v2 baseline comparison; Event F0.5 not protocol-comparable, Point F1 comparable",
+            "model_metrics": {
+              "event_f0_5": 0.03324990753492875,
+              "point_f1": 0.2709592131509305
+            },
+            "event_comparable": false,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.20771277802137988,
+                "point_f1": 0.18948667643022285,
+                "delta_event": -0.17446287048645115,
+                "delta_point": 0.08147253672070767,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.266712088569312,
+                "point_f1": 0.20050066423865598,
+                "delta_event": -0.23346218103438326,
+                "delta_point": 0.07045854891227454,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.18742266765652063,
+                "point_f1": 0.12633193896753006,
+                "delta_event": -0.15417276012159187,
+                "delta_point": 0.14462727418340046,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Event F0.5 for robust_z/PCA/persistence uses any-overlap and is not comparable; Point F1 is comparable."
+          }
+        ]
+      }
+    },
+    {
+      "name": "G1_comparable",
+      "display": "G1 Multi-Scale Residual TCN-BiGRU (comparable)",
+      "rounds": [
+        "G(1)"
+      ],
+      "config_path": "json/round_g1/final_test_evaluation_plan_g1.json",
+      "config_hash": "9ba5e409a9f392e0b5a5e1236ee9956a5f11e61aa5e017106cb2cbd80860f78b",
+      "code_path": "src/multiscale_tcn_bigru_ae.py",
+      "code_hash": "7bcc1d36b674f2d3e1a141b78855966e8a57b9e4743c9b8b86c7d524ca7f5726",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F + clip [-20,20]",
+      "loss": "MSE",
+      "scoring": "point mean",
+      "params": "210,783 (F=175); 365,553 (F=385)",
+      "results": {
+        "event_f0_5": 0.2364493646545432,
+        "point_f1": 0.29894942087189336,
+        "ci": {
+          "event_delta": -0.02069349248831398,
+          "event_ci": [
+            -0.11020756195881559,
+            0.07460136917394737
+          ],
+          "point_delta": -0.01645280434408075,
+          "point_ci": [
+            -0.10943604417497002,
+            0.07472439572842247
+          ]
+        }
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "BiGRU sequence latent improves temporal context but still reconstructs normal noise; clipped result is worse than A4 and CI includes zero. No no-clipping result exists.",
+      "limitations": [
+        "Only clipped G1",
+        "Test comparative_only, seen all",
+        "No no-clipping run"
+      ],
+      "png": "reports/arch_audit/schemes/G1_comparable.png",
+      "md": "reports/arch_audit/architectures/G1_comparable.md",
+      "layers_text": [
+        "Input (64,F)",
+        "3 parallel causal TCN branches: k=3/5/9, d=1/2/4, residual",
+        "Concatenate + Conv1D(3*hidden, 1, ReLU)",
+        "BiGRU(16, return_sequences=True)",
+        "Conv1D(latent=16, 1)",
+        "Decoder Conv1D(32, 1, ReLU)",
+        "BiGRU(16, return_sequences=True)",
+        "Conv1D(3*hidden, 1, ReLU)",
+        "3 decoder branches: k=3/5/9, d=1/2/4",
+        "Concatenate + Conv1D(F, 1)"
+      ],
+      "parameters_full": {
+        "architecture": "G1 Multi-Scale Residual TCN-BiGRU (comparable)",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "[-20,20]",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "point mean",
+        "preprocessing": "7F + clip [-20,20]",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "210,783 (F=175); 365,553 (F=385)",
+        "fusion": "concat",
+        "hidden": 32
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "G1 Multi-Scale Residual TCN-BiGRU (comparable) vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.2364493646545432,
+              "point_f1": 0.29894942087189336
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": -0.03860787268964405,
+                "delta_point": -0.09144601081154985,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": -0.014509180087154239,
+                "delta_point": 0.24547333861784773,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.04391051344822397,
+                "delta_point": 0.1212606965284364,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.08804714128306718,
+                "delta_point": -0.043920446138764224,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.05261685378338474,
+                "delta_point": 0.06503697907883893,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "G1_full",
+      "display": "G1 Multi-Scale Residual TCN-BiGRU (full)",
+      "rounds": [
+        "G(1)"
+      ],
+      "config_path": "json/round_g1/final_test_evaluation_plan_g1.json",
+      "config_hash": "9ba5e409a9f392e0b5a5e1236ee9956a5f11e61aa5e017106cb2cbd80860f78b",
+      "code_path": "src/multiscale_tcn_bigru_ae.py",
+      "code_hash": "7bcc1d36b674f2d3e1a141b78855966e8a57b9e4743c9b8b86c7d524ca7f5726",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F + clip [-20,20]",
+      "loss": "MSE",
+      "scoring": "point mean",
+      "params": "536,671 (F=175); 846,001 (F=385)",
+      "results": {
+        "event_f0_5": 0.2222027519161321,
+        "point_f1": 0.3017245099026277,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "Larger hidden width adds capacity but not robustness; event F0.5 is worse than comparable, suggesting overfitting or over-smoothing.",
+      "limitations": [
+        "Sensitivity config, not primary",
+        "Only clipped G1"
+      ],
+      "png": "reports/arch_audit/schemes/G1_full.png",
+      "md": "reports/arch_audit/architectures/G1_full.md",
+      "layers_text": [
+        "Input (64,F)",
+        "3 parallel causal TCN branches, hidden=64, k=3/5/9, d=1/2/4, residual",
+        "Concatenate + Conv1D(3*hidden, 1, ReLU)",
+        "BiGRU(16, return_sequences=True)",
+        "Conv1D(latent=16, 1)",
+        "Symmetric decoder with hidden=64"
+      ],
+      "parameters_full": {
+        "architecture": "G1 Multi-Scale Residual TCN-BiGRU (full)",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "[-20,20]",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "point mean",
+        "preprocessing": "7F + clip [-20,20]",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "536,671 (F=175); 846,001 (F=385)",
+        "fusion": "concat",
+        "hidden": 64
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "G1 Multi-Scale Residual TCN-BiGRU (full) vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.2222027519161321,
+              "point_f1": 0.3017245099026277
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": -0.052854485428055153,
+                "delta_point": -0.08867092178081548,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": -0.02875579282556534,
+                "delta_point": 0.2482484276485821,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.029663900709812868,
+                "delta_point": 0.12403578555917077,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.07380052854465607,
+                "delta_point": -0.041145357108029856,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.038370241044973635,
+                "delta_point": 0.0678120681095733,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "G1_gated_fusion",
+      "display": "G1 Multi-Scale Residual TCN-BiGRU (gated)",
+      "rounds": [
+        "G(1)"
+      ],
+      "config_path": "json/round_g1/final_test_evaluation_plan_g1.json",
+      "config_hash": "9ba5e409a9f392e0b5a5e1236ee9956a5f11e61aa5e017106cb2cbd80860f78b",
+      "code_path": "src/multiscale_tcn_bigru_ae.py",
+      "code_hash": "7bcc1d36b674f2d3e1a141b78855966e8a57b9e4743c9b8b86c7d524ca7f5726",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F + clip [-20,20]",
+      "loss": "MSE",
+      "scoring": "point mean",
+      "params": "201,314 (F=175); 362,804 (F=385)",
+      "results": {
+        "event_f0_5": 0.2178587596197374,
+        "point_f1": 0.3410212423491539,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "Gated fusion improves point F1 but not event F0.5; gating may shift score distribution rather than improve event detection.",
+      "limitations": [
+        "Sensitivity config",
+        "Only clipped G1"
+      ],
+      "png": "reports/arch_audit/schemes/G1_gated_fusion.png",
+      "md": "reports/arch_audit/architectures/G1_gated_fusion.md",
+      "layers_text": [
+        "Input (64,F)",
+        "3 parallel causal TCN branches, k=3/5/9, d=1/2/4",
+        "BranchSoftmax gated fusion + input projection",
+        "BiGRU(16, return_sequences=True)",
+        "Conv1D(latent=16, 1)",
+        "Symmetric decoder"
+      ],
+      "parameters_full": {
+        "architecture": "G1 Multi-Scale Residual TCN-BiGRU (gated)",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "[-20,20]",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "point mean",
+        "preprocessing": "7F + clip [-20,20]",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "201,314 (F=175); 362,804 (F=385)",
+        "fusion": "gated_softmax",
+        "hidden": 32
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "G1 Multi-Scale Residual TCN-BiGRU (gated) vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.2178587596197374,
+              "point_f1": 0.3410212423491539
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": -0.05719847772444983,
+                "delta_point": -0.04937418933428933,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": -0.03309978512196002,
+                "delta_point": 0.2875451600951082,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.02531990841341819,
+                "delta_point": 0.16333251800569693,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.0694565362482614,
+                "delta_point": -0.001848624661503706,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.03402624874857896,
+                "delta_point": 0.10710880055609945,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "multi_scale",
+      "display": "Multi-scale residual TCN-BiGRU (alias)",
+      "rounds": [
+        "G(1)"
+      ],
+      "config_path": "json/round_g1/final_test_evaluation_plan_g1.json",
+      "config_hash": "9ba5e409a9f392e0b5a5e1236ee9956a5f11e61aa5e017106cb2cbd80860f78b",
+      "code_path": "src/multiscale_tcn_bigru_ae.py",
+      "code_hash": "7bcc1d36b674f2d3e1a141b78855966e8a57b9e4743c9b8b86c7d524ca7f5726",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F + clip [-20,20]",
+      "loss": "MSE",
+      "scoring": "point mean",
+      "params": "same as G1 comparable",
+      "results": {
+        "event_f0_5": 0.2364493646545432,
+        "point_f1": 0.29894942087189336,
+        "ci": {
+          "event_delta": -0.02069349248831398,
+          "event_ci": [
+            -0.11020756195881559,
+            0.07460136917394737
+          ]
+        }
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "This is the same multi-scale family as G1; the alias does not add independent evidence.",
+      "limitations": [
+        "Alias, not an independent run"
+      ],
+      "png": "reports/arch_audit/schemes/multi_scale.png",
+      "md": "reports/arch_audit/architectures/multi_scale.md",
+      "layers_text": [
+        "Input (64,F)",
+        "3 parallel causal TCN branches",
+        "Residual multi-scale fusion",
+        "BiGRU(16)",
+        "Latent T x 16",
+        "Symmetric decoder"
+      ],
+      "parameters_full": {
+        "architecture": "Multi-scale residual TCN-BiGRU (alias)",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "[-20,20]",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "point mean",
+        "preprocessing": "7F + clip [-20,20]",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "same as G1 comparable",
+        "fusion": "concat",
+        "hidden": 32
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "Multi-scale residual TCN-BiGRU (alias) vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.2364493646545432,
+              "point_f1": 0.29894942087189336
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": -0.03860787268964405,
+                "delta_point": -0.09144601081154985,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": -0.014509180087154239,
+                "delta_point": 0.24547333861784773,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.04391051344822397,
+                "delta_point": 0.1212606965284364,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.08804714128306718,
+                "delta_point": -0.043920446138764224,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.05261685378338474,
+                "delta_point": 0.06503697907883893,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "C-1",
+      "display": "A4-v2 C-1 (extra TCN + consistency)",
+      "rounds": [
+        "A4-v2"
+      ],
+      "config_path": "json/a4_v2/protocol.json",
+      "config_hash": "a3e1fa6c9849028d96382aace95751f1eb40f963843c17f74568ee4fa2647505",
+      "code_path": "src/a4_v2_models.py",
+      "code_hash": "037f47452afa4043c21b6998216e80ff9655392e3c11a1061043dd26d43ee86f",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F independent scaler",
+      "loss": "MSE + consistency 0.1",
+      "scoring": "point mean",
+      "params": "207,871",
+      "results": {
+        "event_f0_5": 0.032780563054377175,
+        "point_f1": 0.2740211291890028,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "C-1 was selected on validation reconstruction MSE, not detection; test is not pristine and detection was not compared. Its apparent signal is not proof.",
+      "limitations": [
+        "Admission used reconstruction only (INC-06)",
+        "Test not independent"
+      ],
+      "png": "reports/arch_audit/schemes/C-1.png",
+      "md": "reports/arch_audit/architectures/C-1.md",
+      "layers_text": [
+        "A4 encoder",
+        "Extra TCN block d=4",
+        "Consistency loss weight 0.1",
+        "A4 decoder"
+      ],
+      "parameters_full": {
+        "architecture": "A4-v2 C-1 (extra TCN + consistency)",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE + consistency 0.1",
+        "scoring": "point mean",
+        "preprocessing": "7F independent scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "207,871",
+        "consistency_weight": 0.1,
+        "extra_tcn_dilation": 4
+      },
+      "baseline_comparison": {
+        "status": "computed",
+        "blocks": [
+          {
+            "title": "A4-v2 C-1 (extra TCN + consistency) vs baselines",
+            "protocol": "A4-v2 baseline comparison; Event F0.5 not protocol-comparable, Point F1 comparable",
+            "model_metrics": {
+              "event_f0_5": 0.032780563054377175,
+              "point_f1": 0.2740211291890028
+            },
+            "event_comparable": false,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.20771277802137988,
+                "point_f1": 0.18948667643022285,
+                "delta_event": -0.1749322149670027,
+                "delta_point": 0.08453445275877994,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.266712088569312,
+                "point_f1": 0.20050066423865598,
+                "delta_event": -0.23393152551493482,
+                "delta_point": 0.07352046495034681,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.18742266765652063,
+                "point_f1": 0.12633193896753006,
+                "delta_event": -0.15464210460214345,
+                "delta_point": 0.14768919022147273,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Event F0.5 for robust_z/PCA/persistence uses any-overlap and is not comparable; Point F1 is comparable."
+          }
+        ]
+      }
+    },
+    {
+      "name": "C-2",
+      "display": "A4-v2 C-2 (Gaussian latent + KL)",
+      "rounds": [
+        "A4-v2"
+      ],
+      "config_path": "json/a4_v2/protocol.json",
+      "config_hash": "a3e1fa6c9849028d96382aace95751f1eb40f963843c17f74568ee4fa2647505",
+      "code_path": "src/a4_v2_models.py",
+      "code_hash": "037f47452afa4043c21b6998216e80ff9655392e3c11a1061043dd26d43ee86f",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F independent scaler",
+      "loss": "MSE + KL beta 0.001",
+      "scoring": "point mean",
+      "params": "183,695",
+      "results": {
+        "event_f0_5": null,
+        "point_f1": null,
+        "ci": null
+      },
+      "role": "null",
+      "specification_status": "full",
+      "failure_hypothesis": "C-2 failed admission on validation reconstruction mean ratio 1.064102 > 1.05; no detection result exists.",
+      "limitations": [
+        "No test metrics",
+        "Not admitted"
+      ],
+      "png": "reports/arch_audit/schemes/C-2.png",
+      "md": "reports/arch_audit/architectures/C-2.md",
+      "layers_text": [
+        "A4 encoder",
+        "Gaussian latent: mu/logvar",
+        "KL beta=0.001",
+        "A4 decoder"
+      ],
+      "parameters_full": {
+        "architecture": "A4-v2 C-2 (Gaussian latent + KL)",
+        "window": 64,
+        "latent": "16 (Gaussian mu/logvar)",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE + KL beta 0.001",
+        "scoring": "point mean",
+        "preprocessing": "7F independent scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "183,695",
+        "kl_beta": 0.001
+      },
+      "baseline_comparison": {
+        "status": "not_computed",
+        "blocks": [],
+        "note": "No representative test result for this architecture; baseline comparison is not computed."
+      }
+    },
+    {
+      "name": "conv1d_mad",
+      "display": "Conv1D + MAD-L1 (Round C)",
+      "rounds": [
+        "C"
+      ],
+      "config_path": "reports/lab5_rewrite_c_report.html",
+      "config_hash": "820fe1406da1a0dea9e3c4aad9a14abc32c02d86a1d1b8764b9370daa0f068c3",
+      "code_path": "src/model_conv1d_ae.py",
+      "code_hash": "1829d30984af984937f53373728738fa9c4d8da4d7b8e055d55b8fb9f7c938e1",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MAD-L1",
+      "scoring": "top5 last point",
+      "params": "Conv1D 32/64/128",
+      "results": {
+        "event_f0_5": 0.2972618,
+        "point_f1": 0.2480354,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "MAD-L1 changes the loss but not the event alignment; top5 last-point scoring is sensitive to single-point noise and FP.",
+      "limitations": [
+        "Loss and scoring confounded",
+        "No CI for this row"
+      ],
+      "png": "reports/arch_audit/schemes/conv1d_mad.png",
+      "md": "reports/arch_audit/architectures/conv1d_mad.md",
+      "layers_text": [
+        "Input (64,F)",
+        "Conv1D 32 k=3",
+        "Conv1D 64 k=5",
+        "Conv1D 128 k=3 d=2",
+        "Flatten",
+        "Dense(latent)",
+        "Dense(64*F)",
+        "Reshape",
+        "MAD-L1 loss",
+        "top5 last-point scoring"
+      ],
+      "parameters_full": {
+        "architecture": "Conv1D + MAD-L1 (Round C)",
+        "window": 64,
+        "latent": "4",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 8,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MAD-L1",
+        "scoring": "top5 last point",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "Conv1D 32/64/128",
+        "dropout": 0.3
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "Conv1D + MAD-L1 (Round C) vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.2972618,
+              "point_f1": 0.2480354
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": 0.022204562655812776,
+                "delta_point": -0.14236003168344322,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": 0.04630325525830259,
+                "delta_point": 0.19455931774595436,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.1047229487936808,
+                "delta_point": 0.07034667565654304,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.148859576628524,
+                "delta_point": -0.09483446701065759,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.11342928912884157,
+                "delta_point": 0.014122958206945563,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hybrid_mad",
+      "display": "Hybrid TCN-LSTM + MAD-L1 (Round D)",
+      "rounds": [
+        "D"
+      ],
+      "config_path": "reports/lab5_round_d_report.html",
+      "config_hash": "0e04c7c8f221d06fd287d02acf58df85d53a25b58fe3a878d438c9a3a6ab3fbc",
+      "code_path": "src/model_hybrid.py",
+      "code_hash": "493e790528d639d10933324c6cda03223352ae38b8dbcd4a1f3a47a1ab5e9b94",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MAD-L1",
+      "scoring": "top5 last point",
+      "params": "Round D hybrid",
+      "results": {
+        "event_f0_5": 0.2719429,
+        "point_f1": 0.2774384,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "MAD-L1 + top5 stabilizes point scores but event F0.5 remains near baseline; prediction head and event aggregation do not fix FP.",
+      "limitations": [
+        "No CI for this row",
+        "Top5 last-point scoring"
+      ],
+      "png": "reports/arch_audit/schemes/hybrid_mad.png",
+      "md": "reports/arch_audit/architectures/hybrid_mad.md",
+      "layers_text": [
+        "Input (64,F)",
+        "TCN 64 d=1",
+        "TCN 64 d=2",
+        "LSTM(32)",
+        "Dense(latent)",
+        "Reconstruction head",
+        "Prediction head",
+        "MAD-L1 loss",
+        "top5 last-point scoring"
+      ],
+      "parameters_full": {
+        "architecture": "Hybrid TCN-LSTM + MAD-L1 (Round D)",
+        "window": 64,
+        "latent": "not_recorded",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 8,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MAD-L1",
+        "scoring": "top5 last point",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "Round D hybrid"
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "Hybrid TCN-LSTM + MAD-L1 (Round D) vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.2719429,
+              "point_f1": 0.2774384
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": -0.003114337344187257,
+                "delta_point": -0.11295703168344323,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": 0.020984355258302556,
+                "delta_point": 0.22396231774595435,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.07940404879368076,
+                "delta_point": 0.09974967565654302,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.12354067662852397,
+                "delta_point": -0.0654314670106576,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.08811038912884153,
+                "delta_point": 0.04352595820694555,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hybrid_mad_per_timestep",
+      "display": "Hybrid TCN-LSTM + MAD-L1 per timestep (Round E)",
+      "rounds": [
+        "E"
+      ],
+      "config_path": "reports/lab5_round_e_report.html",
+      "config_hash": "7f1e78eb2faf70904dd262a5542b39769634795585ad0d6296b3ba5bf8092801",
+      "code_path": "src/model_hybrid.py",
+      "code_hash": "493e790528d639d10933324c6cda03223352ae38b8dbcd4a1f3a47a1ab5e9b94",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MAD-L1",
+      "scoring": "per-timestep top5",
+      "params": "Round E hybrid",
+      "results": {
+        "event_f0_5": null,
+        "point_f1": null,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "partial",
+      "failure_hypothesis": "Per-timestep scoring changes aggregation but the architecture remains reconstruction-only; no established CI+0 result.",
+      "limitations": [
+        "Specification partial: scoring details not fully extracted",
+        "No representative metrics in inventory"
+      ],
+      "png": "reports/arch_audit/schemes/hybrid_mad_per_timestep.png",
+      "md": "reports/arch_audit/architectures/hybrid_mad_per_timestep.md",
+      "layers_text": [
+        "Input (64,F)",
+        "TCN 64 d=1",
+        "TCN 64 d=2",
+        "LSTM(32)",
+        "Per-timestep top5 scoring",
+        "MAD-L1 loss"
+      ],
+      "parameters_full": {
+        "architecture": "Hybrid TCN-LSTM + MAD-L1 per timestep (Round E)",
+        "window": 64,
+        "latent": "not_recorded",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 8,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MAD-L1",
+        "scoring": "per-timestep top5",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "Round E hybrid"
+      },
+      "baseline_comparison": {
+        "status": "not_computed",
+        "blocks": [],
+        "note": "No representative test result for this architecture; baseline comparison is not computed."
+      }
+    },
+    {
+      "name": "vanilla_ae",
+      "display": "Vanilla AE",
+      "rounds": [
+        "A"
+      ],
+      "config_path": "reports/lab5_report.html",
+      "config_hash": "f965dc5e770721bcd21c1b2e1f49b1f4f9046e55deebb9ce556b1286ac4132fd",
+      "code_path": "src/model_ae.py",
+      "code_hash": "08d2140287ce9057b9d69236909f6f1124be437821675a66c60b24776c3bbf96",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MSE",
+      "scoring": "window mean",
+      "params": "MLP 64/16/64",
+      "results": {
+        "event_f0_5": 0.1860526,
+        "point_f1": 0.1949306,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "Fully connected AE ignores temporal order; window-mean scoring dilutes point anomalies and yields low event/point performance.",
+      "limitations": [
+        "No CI for this row",
+        "Early protocol"
+      ],
+      "png": "reports/arch_audit/schemes/vanilla_ae.png",
+      "md": "reports/arch_audit/architectures/vanilla_ae.md",
+      "layers_text": [
+        "Input (64,F)",
+        "Flatten",
+        "Dense(64, ReLU)",
+        "Dense(latent=16, ReLU)",
+        "Dense(64, ReLU)",
+        "Dense(64*F, tanh)",
+        "Reshape(64,F)"
+      ],
+      "parameters_full": {
+        "architecture": "Vanilla AE",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 8,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "window mean",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "MLP 64/16/64"
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "Vanilla AE vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.1860526,
+              "point_f1": 0.1949306
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": -0.08900463734418723,
+                "delta_point": -0.1954648316834432,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": -0.06490594474169742,
+                "delta_point": 0.14145451774595438,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": -0.00648625120631921,
+                "delta_point": 0.01724187565654306,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.037650376628523996,
+                "delta_point": -0.14793926701065757,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.002220089128841557,
+                "delta_point": -0.03898184179305442,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "recursive_lstm",
+      "display": "Recursive LSTM",
+      "rounds": [
+        "A"
+      ],
+      "config_path": "reports/lab5_report.html",
+      "config_hash": "f965dc5e770721bcd21c1b2e1f49b1f4f9046e55deebb9ce556b1286ac4132fd",
+      "code_path": "src/model_lstm_ae.py",
+      "code_hash": "806d9c3f65ebd61728b9059c3398ada4259ce7e696438ad8a04d54eed552a5ef",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MSE",
+      "scoring": "point",
+      "params": "LSTM recursive",
+      "results": {
+        "event_f0_5": 0.1950162,
+        "point_f1": 0.0928048,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "Recursive decoding accumulates error and point scoring is dominated by FP; point F1 is very low.",
+      "limitations": [
+        "No CI for this row",
+        "Early protocol"
+      ],
+      "png": "reports/arch_audit/schemes/recursive_lstm.png",
+      "md": "reports/arch_audit/architectures/recursive_lstm.md",
+      "layers_text": [
+        "Input (64,F)",
+        "LSTM encoder",
+        "Recursive decoder",
+        "Point reconstruction"
+      ],
+      "parameters_full": {
+        "architecture": "Recursive LSTM",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 8,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "point",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "LSTM recursive"
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "Recursive LSTM vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.1950162,
+              "point_f1": 0.0928048
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": -0.08004103734418724,
+                "delta_point": -0.2975906316834432,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": -0.05594234474169743,
+                "delta_point": 0.03932871774595438,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.002477348793680778,
+                "delta_point": -0.08488392434345694,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.046613976628523984,
+                "delta_point": -0.25006506701065756,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.011183689128841545,
+                "delta_point": -0.1411076417930544,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "A4_t64_mean",
+      "display": "A4 T64 mean (Round F)",
+      "rounds": [
+        "F"
+      ],
+      "config_path": "reports/round_f/lab5_round_f_report.html",
+      "config_hash": "f80ea3350e7aa421d17a7788975f028fb53baa09041a84628ce7235e43a55600",
+      "code_path": "src/model_round_f.py",
+      "code_hash": "1d2fe68ece82132a90d607409747c92923f1b54cd5e2d289e9009bf5a565c9c7",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MSE",
+      "scoring": "window mean + OR",
+      "params": "183,167",
+      "results": {
+        "event_f0_5": 0.2531407,
+        "point_f1": 0.3212,
+        "ci": null
+      },
+      "role": "retrospective",
+      "specification_status": "full",
+      "failure_hypothesis": "Round F protocol uses window-level OR and gap 12; it is not comparable to F-final point overlap mean. The high event score does not establish superiority.",
+      "limitations": [
+        "Protocol not comparable to F-final",
+        "No CI for this row"
+      ],
+      "png": "reports/arch_audit/schemes/A4_t64_mean.png",
+      "md": "reports/arch_audit/architectures/A4_t64_mean.md",
+      "layers_text": [
+        "A4 hybrid TCN-LSTM",
+        "Window mean score",
+        "OR event aggregation",
+        "gap=12"
+      ],
+      "parameters_full": {
+        "architecture": "A4 T64 mean (Round F)",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 8,
+        "epochs": "not_recorded",
+        "patience": "not_recorded",
+        "min_delta": "not_recorded",
+        "checkpoint": "not_recorded",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "window mean + OR",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "183,167"
+      },
+      "baseline_comparison": {
+        "status": "historical_reference",
+        "blocks": [
+          {
+            "title": "A4 T64 mean (Round F) vs historical baselines",
+            "protocol": "old all_configurations protocol; not directly comparable to F-final/II-1A",
+            "model_metrics": {
+              "event_f0_5": 0.2531407,
+              "point_f1": 0.3212
+            },
+            "event_comparable": true,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.27505723734418724,
+                "point_f1": 0.3903954316834432,
+                "delta_event": -0.021916537344187248,
+                "delta_point": -0.06919543168344322,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.25095854474169743,
+                "point_f1": 0.053476082254045626,
+                "delta_event": 0.002182155258302565,
+                "delta_point": 0.2677239177459544,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "constant",
+                "event_f0_5": 0.19253885120631922,
+                "point_f1": 0.17768872434345695,
+                "delta_event": 0.060601848793680774,
+                "delta_point": 0.14351127565654304,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "linear",
+                "event_f0_5": 0.14840222337147602,
+                "point_f1": 0.3428698670106576,
+                "delta_event": 0.10473847662852398,
+                "delta_point": -0.021669867010657595,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.18383251087115846,
+                "point_f1": 0.23391244179305443,
+                "delta_event": 0.06930818912884154,
+                "delta_point": 0.08728755820694556,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Historical old protocol (eval_stride=8/window mean/OR). Deltas are descriptive, not a cross-protocol proof."
+          }
+        ]
+      }
+    },
+    {
+      "name": "A4_final",
+      "display": "A4 F-final (point overlap mean)",
+      "rounds": [
+        "F-final"
+      ],
+      "config_path": "json/round_f_final/protocol_lock.json",
+      "config_hash": "650fbbc30422fca27e8280d44134150ad7f5a8a2ad76ae07691542211935b51b",
+      "code_path": "src/model_round_f.py",
+      "code_hash": "1d2fe68ece82132a90d607409747c92923f1b54cd5e2d289e9009bf5a565c9c7",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "train/validation/test",
+      "preprocessing": "7F causal, standard scaler",
+      "loss": "MSE",
+      "scoring": "point overlap mean",
+      "params": "183,167",
+      "results": {
+        "event_f0_5": 0.03360727407741922,
+        "point_f1": 0.2722079480892234,
+        "ci": null
+      },
+      "role": "primary",
+      "specification_status": "full",
+      "failure_hypothesis": "A4 is the current control; reconstruction-only scoring still produces FP dominance and weak event F0.5. It is not an established ceiling.",
+      "limitations": [
+        "H2 blocked",
+        "Test previously seen"
+      ],
+      "png": "reports/arch_audit/schemes/A4_final.png",
+      "md": "reports/arch_audit/architectures/A4_final.md",
+      "layers_text": [
+        "A4 hybrid TCN-LSTM",
+        "Point overlap mean",
+        "q99 validation threshold",
+        "One-to-one event matching, gap=0"
+      ],
+      "parameters_full": {
+        "architecture": "A4 F-final (point overlap mean)",
+        "window": 64,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": 50,
+        "patience": 8,
+        "min_delta": 1e-06,
+        "checkpoint": "val_mse",
+        "clipping": "none",
+        "masking": "none",
+        "regularization": "not_recorded",
+        "loss": "MSE",
+        "scoring": "point overlap mean",
+        "preprocessing": "7F causal, standard scaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "train/validation/test",
+        "n_parameters": "183,167"
+      },
+      "baseline_comparison": {
+        "status": "computed",
+        "blocks": [
+          {
+            "title": "A4/MSE (F-final) vs baselines",
+            "protocol": "A4-v2 baseline comparison; Event F0.5 not protocol-comparable, Point F1 comparable",
+            "model_metrics": {
+              "event_f0_5": 0.03360727407741922,
+              "point_f1": 0.2722079480892234
+            },
+            "event_comparable": false,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.20771277802137988,
+                "point_f1": 0.18948667643022285,
+                "delta_event": -0.17410550394396065,
+                "delta_point": 0.08272127165900053,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.266712088569312,
+                "point_f1": 0.20050066423865598,
+                "delta_event": -0.23310481449189277,
+                "delta_point": 0.0717072838505674,
+                "ci_event": null,
+                "ci_point": null
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.18742266765652063,
+                "point_f1": 0.12633193896753006,
+                "delta_event": -0.1538153935791014,
+                "delta_point": 0.14587600912169332,
+                "ci_event": null,
+                "ci_point": null
+              }
+            ],
+            "caveat": "Event F0.5 for robust_z/PCA/persistence uses any-overlap and is not comparable; Point F1 is comparable."
+          },
+          {
+            "title": "A4 + Huber (II-1A) vs baselines",
+            "protocol": "CLASS-BASELINE; Event F0.5 blocking (any IoU > 0), Point F1 comparable",
+            "model_metrics": {
+              "event_f0_5": 0.03640776699029127,
+              "point_f1": 0.28005559770073973
+            },
+            "event_comparable": false,
+            "point_comparable": true,
+            "rows": [
+              {
+                "baseline": "pca",
+                "event_f0_5": 0.21653543307086612,
+                "point_f1": 0.30269826820853424,
+                "delta_event": -0.18012766608057484,
+                "delta_point": -0.022642670507794505,
+                "ci_event": [
+                  0.1400869669868094,
+                  0.22674787733033747
+                ],
+                "ci_point": [
+                  -0.045835507909370646,
+                  0.09355145251782856
+                ]
+              },
+              {
+                "baseline": "robust_z",
+                "event_f0_5": 0.04457050243111832,
+                "point_f1": 0.38214556827498253,
+                "delta_event": -0.008162735440827053,
+                "delta_point": -0.1020899705742428,
+                "ci_event": [
+                  -0.010941776015800691,
+                  0.05148947913485597
+                ],
+                "ci_point": [
+                  -0.029866419522282955,
+                  0.247640412638802
+                ]
+              },
+              {
+                "baseline": "isolation_forest",
+                "event_f0_5": 0.10046728971962615,
+                "point_f1": 0.18979880600177057,
+                "delta_event": -0.06405952272933488,
+                "delta_point": 0.09025679169896916,
+                "ci_event": [
+                  0.03952055573756686,
+                  0.09883093955359305
+                ],
+                "ci_point": [
+                  -0.23843766483499784,
+                  0.05879613742416571
+                ]
+              },
+              {
+                "baseline": "linear_ae",
+                "event_f0_5": 0.03476482617586912,
+                "point_f1": 0.2432790199523454,
+                "delta_event": 0.0016429408144221502,
+                "delta_point": 0.036776577748394323,
+                "ci_event": [
+                  -0.009678131260163765,
+                  0.007068885248541833
+                ],
+                "ci_point": [
+                  -0.09374617918421041,
+                  0.006466224244600553
+                ]
+              },
+              {
+                "baseline": "persistence",
+                "event_f0_5": 0.012898686679174482,
+                "point_f1": 0.11355482380694942,
+                "delta_event": 0.023509080311116787,
+                "delta_point": 0.1665007738937903,
+                "ci_event": [
+                  -0.035733833702137376,
+                  -0.00921440741253532
+                ],
+                "ci_point": [
+                  -0.2857961636247863,
+                  -0.04482241534648781
+                ]
+              }
+            ],
+            "caveat": "A4+Huber is a loss variant; II-1A verdict mixed_result/not_winner. Event F0.5 absolute values use any IoU > 0."
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESA_A4_per_channel",
+      "display": "ESA A4 per-channel (candidate)",
+      "rounds": [
+        "ESA-2"
+      ],
+      "config_path": "json/esa/esa_2/protocol_fixed.json",
+      "config_hash": "not_available",
+      "code_path": "src/model_round_f.py",
+      "code_hash": "1d2fe68ece82132a90d607409747c92923f1b54cd5e2d289e9009bf5a565c9c7",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "time split + 30-day embargo",
+      "preprocessing": "ESA adapted_7f, per-channel StandardScaler",
+      "loss": "Huber 0.1",
+      "scoring": "point overlap mean",
+      "params": "A4 7F",
+      "results": {
+        "event_f0_5": null,
+        "point_f1": null,
+        "ci": null
+      },
+      "role": "null",
+      "specification_status": "full",
+      "failure_hypothesis": "Not trained: ESA-2 stopped at 122 GPU-hours; no result exists. The architecture is A4 but the experiment is incomplete.",
+      "limitations": [
+        "No result",
+        "Per-channel A4 deferred"
+      ],
+      "png": "reports/arch_audit/schemes/ESA_A4_per_channel.png",
+      "md": "reports/arch_audit/architectures/ESA_A4_per_channel.md",
+      "layers_text": [
+        "Input (256,7)",
+        "A4 hybrid TCN-LSTM",
+        "Masked Huber loss",
+        "q99 validation threshold",
+        "per-channel model"
+      ],
+      "parameters_full": {
+        "architecture": "ESA A4 per-channel (candidate)",
+        "window": 256,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": 50,
+        "patience": 8,
+        "min_delta": 1e-06,
+        "checkpoint": "val_huber",
+        "clipping": "none",
+        "masking": "NaN mask in loss",
+        "regularization": "not_recorded",
+        "loss": "Huber 0.1",
+        "scoring": "point overlap mean",
+        "preprocessing": "ESA adapted_7f, per-channel StandardScaler",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "time split + 30-day embargo",
+        "n_parameters": "A4 7F"
+      },
+      "baseline_comparison": {
+        "status": "not_computed",
+        "blocks": [],
+        "note": "No representative test result for this architecture; baseline comparison is not computed."
+      }
+    },
+    {
+      "name": "ESA_A4_shared",
+      "display": "ESA A4 shared (candidate)",
+      "rounds": [
+        "ESA-2C",
+        "ESA-2C-CPU"
+      ],
+      "config_path": "json/esa/esa_2c/protocol_fixed.json",
+      "config_hash": "not_available",
+      "code_path": "src/model_round_f.py",
+      "code_hash": "1d2fe68ece82132a90d607409747c92923f1b54cd5e2d289e9009bf5a565c9c7",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "split": "time split + 30-day embargo",
+      "preprocessing": "ESA adapted_7f, per-channel StandardScaler",
+      "loss": "Huber 0.1",
+      "scoring": "point overlap mean",
+      "params": "A4 7F shared",
+      "results": {
+        "event_f0_5": null,
+        "point_f1": null,
+        "ci": null
+      },
+      "role": "null",
+      "specification_status": "full",
+      "failure_hypothesis": "Not trained: ESA-2C stopped at 122 GPU-hours; ESA-2C-CPU stopped by user. No shared-A4 result exists.",
+      "limitations": [
+        "No result",
+        "Per-channel A4 deferred"
+      ],
+      "png": "reports/arch_audit/schemes/ESA_A4_shared.png",
+      "md": "reports/arch_audit/architectures/ESA_A4_shared.md",
+      "layers_text": [
+        "Input (256,7)",
+        "A4 hybrid TCN-LSTM shared across 58 channels",
+        "Masked Huber loss",
+        "q99 validation threshold"
+      ],
+      "parameters_full": {
+        "architecture": "ESA A4 shared (candidate)",
+        "window": 256,
+        "latent": "16",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "threshold": "q99 validation",
+        "train_stride": 4,
+        "eval_stride": 1,
+        "epochs": 50,
+        "patience": 8,
+        "min_delta": 1e-06,
+        "checkpoint": "val_huber",
+        "clipping": "none",
+        "masking": "NaN mask in loss",
+        "regularization": "not_recorded",
+        "loss": "Huber 0.1",
+        "scoring": "point overlap mean",
+        "preprocessing": "ESA adapted_7f, per-channel StandardScaler, shared model",
+        "seeds": [
+          42,
+          123,
+          456
+        ],
+        "split": "time split + 30-day embargo",
+        "n_parameters": "A4 7F shared"
+      },
+      "baseline_comparison": {
+        "status": "not_computed",
+        "blocks": [],
+        "note": "No representative test result for this architecture; baseline comparison is not computed."
+      }
+    }
+  ]
+}

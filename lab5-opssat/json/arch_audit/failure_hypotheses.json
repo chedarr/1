@@ -1,0 +1,239 @@
+{
+  "stage": "arch_audit_failure_hypotheses",
+  "timestamp": "2026-11-13T19:01:55.961887+00:00",
+  "hypotheses": [
+    {
+      "architecture": "A1_lstm",
+      "level": "detection",
+      "mechanism": "LSTM bottleneck compresses the whole window into one vector; sharp transient anomalies are smoothed and reconstruction error is dominated by normal high-variance segments.",
+      "evidence": [
+        "A:lstm:point event 0.1900 / point 0.1685",
+        "A:lstm:window point 0.0980",
+        "q95/q99.5 threshold sensitivity"
+      ],
+      "what_would_change": "A per-timestep latent sequence or a local residual path could preserve transients; this is a hypothesis, not an experiment.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "A2_conv1d",
+      "level": "detection",
+      "mechanism": "Convolutional encoder can fit local noise and channel-specific artifacts; reconstruction error is not event-aligned and FP dominate.",
+      "evidence": [
+        "B:conv1d_mse mean/q99 event 0.2619 / point 0.2594",
+        "B:conv1d_huber event 0.3036 / point 0.2414"
+      ],
+      "what_would_change": "Causal multi-scale context and event-aware aggregation could reduce FPs; not tested here.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "A3_tcn",
+      "level": "detection",
+      "mechanism": "Dilated TCN increases receptive field but global pooling collapses temporal location; point-level anomalies are diluted.",
+      "evidence": [
+        "B:tcn_mse mean/q99 event 0.2901 / point 0.2318",
+        "B:tcn_mse top3/top5 variants"
+      ],
+      "what_would_change": "Preserve a temporal latent sequence instead of global pooling; G1 is a later attempt in that direction.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "A4_hybrid",
+      "level": "detection",
+      "mechanism": "A4 is a strong reconstruction baseline, but reconstruction-only scoring still yields many FPs; event and point metrics are sensitive to calibration and event matching. It is not proven to be an architectural ceiling.",
+      "evidence": [
+        "F-final Event 0.033607 / Point 0.272208",
+        "F-D vs A4 delta event -0.000357 / point -0.001249",
+        "A4+Huber II-1A Event 0.036432 / Point 0.280038"
+      ],
+      "what_would_change": "A different scoring/aggregation or a non-reconstruction objective could change the FP/FN balance; not proven.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "hybrid_tcn_lstm",
+      "level": "detection",
+      "mechanism": "Auxiliary next-point prediction adds a second objective but does not align reconstruction error with event intervals; prediction head can dominate or dilute.",
+      "evidence": [
+        "B:hybrid_mse_l0.5 event 0.2881 / point 0.2545",
+        "B:hybrid_huber_l0.5 event 0.3019 / point 0.2504"
+      ],
+      "what_would_change": "Loss weighting and event-aware scoring could change the balance; not tested as a clean ablation.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "F-D",
+      "level": "detection",
+      "mechanism": "Multi-scale gating adds capacity but not event-level discrimination; F-D did not beat F-A, so architectural complexity alone did not solve FP dominance.",
+      "evidence": [
+        "F-D vs F-A event delta -0.000357, point -0.001249",
+        "test verdict no_advantage_established"
+      ],
+      "what_would_change": "A different objective or event-level post-processing could help; not tested.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "G1_comparable",
+      "level": "calibration",
+      "mechanism": "BiGRU sequence latent improves temporal context but still reconstructs normal noise; clipped result is worse than A4 and CI includes zero. No no-clipping result exists.",
+      "evidence": [
+        "G1 comparable seed42 Event 0.236449 / Point 0.298949",
+        "Delta vs A4 event -0.020693, CI includes 0",
+        "3-seed G1 0.2332 vs A4 0.2531; MSL degradation"
+      ],
+      "what_would_change": "No-clipping G1 and a comparative architecture selection could change the interpretation; neither exists.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "G1_full",
+      "level": "calibration",
+      "mechanism": "Larger hidden width adds capacity but not robustness; event F0.5 is worse than comparable, suggesting overfitting or over-smoothing.",
+      "evidence": [
+        "G1 full seed42 Event 0.222203 / Point 0.301725",
+        "Parameter ratio vs A4 2.93/4.62"
+      ],
+      "what_would_change": "Capacity control or stronger regularization could help; not tested.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "G1_gated_fusion",
+      "level": "calibration",
+      "mechanism": "Gated fusion improves point F1 but not event F0.5; gating may shift score distribution rather than improve event detection.",
+      "evidence": [
+        "G1 gated seed42 Event 0.217859 / Point 0.341021",
+        "Sensitivity only, not primary"
+      ],
+      "what_would_change": "Event-aware gating or calibration could help; not tested.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "multi_scale",
+      "level": "calibration",
+      "mechanism": "This is the same multi-scale family as G1; the alias does not add independent evidence.",
+      "evidence": [
+        "Same as G1 comparable"
+      ],
+      "what_would_change": "No separate action; it is not an independent architecture.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "C-1",
+      "level": "detection",
+      "mechanism": "C-1 was selected on validation reconstruction MSE, not detection; test is not pristine and detection was not compared. Its apparent signal is not proof.",
+      "evidence": [
+        "C-1 seed42 event 0.032781 / point 0.274021 vs reference 0.032895 / 0.272328",
+        "test_informed=true, independent_test=false"
+      ],
+      "what_would_change": "A clean detection comparison with C-2/A4 would be needed; not done.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "C-2",
+      "level": "detection",
+      "mechanism": "C-2 failed admission on validation reconstruction mean ratio 1.064102 > 1.05; no detection result exists.",
+      "evidence": [
+        "admission.json mean ratio 1.064102 > 1.05",
+        "C-2 not admitted"
+      ],
+      "what_would_change": "A lower beta or different latent parameterization could pass admission; not tested.",
+      "status": "speculative"
+    },
+    {
+      "architecture": "conv1d_mad",
+      "level": "aggregation",
+      "mechanism": "MAD-L1 changes the loss but not the event alignment; top5 last-point scoring is sensitive to single-point noise and FP.",
+      "evidence": [
+        "C:conv1d_mad mean/q99 event 0.2973 / point 0.2480",
+        "C top5/q99 event 0.2705 / point 0.2781"
+      ],
+      "what_would_change": "Event-aware aggregation or a different loss weighting could help; not tested.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "hybrid_mad",
+      "level": "aggregation",
+      "mechanism": "MAD-L1 + top5 stabilizes point scores but event F0.5 remains near baseline; prediction head and event aggregation do not fix FP.",
+      "evidence": [
+        "D top5 3-seed event 0.271943 / point 0.277438",
+        "D mean sensitivity event 0.301980 / point 0.250379"
+      ],
+      "what_would_change": "A clean event-level calibration could help; not tested.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "hybrid_mad_per_timestep",
+      "level": "aggregation",
+      "mechanism": "Per-timestep scoring changes aggregation but the architecture remains reconstruction-only; no established CI+0 result.",
+      "evidence": [
+        "Round E report exists; no single representative row extracted in this audit"
+      ],
+      "what_would_change": "A direct comparison with Round D scoring would isolate aggregation; not done here.",
+      "status": "speculative"
+    },
+    {
+      "architecture": "vanilla_ae",
+      "level": "detection",
+      "mechanism": "Fully connected AE ignores temporal order; window-mean scoring dilutes point anomalies and yields low event/point performance.",
+      "evidence": [
+        "A:vanilla:window event 0.1861 / point 0.1949",
+        "A:vanilla:dynamic event 0.1380 / point 0.1107"
+      ],
+      "what_would_change": "Temporal inductive bias is necessary; A1-A4 are later attempts.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "recursive_lstm",
+      "level": "detection",
+      "mechanism": "Recursive decoding accumulates error and point scoring is dominated by FP; point F1 is very low.",
+      "evidence": [
+        "A:recursive_point event 0.1950 / point 0.0928"
+      ],
+      "what_would_change": "Teacher forcing or sequence decoding could help; not tested.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "A4_t64_mean",
+      "level": "detection",
+      "mechanism": "Round F protocol uses window-level OR and gap 12; it is not comparable to F-final point overlap mean. The high event score does not establish superiority.",
+      "evidence": [
+        "Round F A4 mean event 0.2531 / point 0.3212",
+        "INC-02: protocol differs from F-final"
+      ],
+      "what_would_change": "A common protocol would be needed for comparison; F-final is the later protocol.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "A4_final",
+      "level": "detection",
+      "mechanism": "A4 is the current control; reconstruction-only scoring still produces FP dominance and weak event F0.5. It is not an established ceiling.",
+      "evidence": [
+        "F-final Event 0.033607 / Point 0.272208",
+        "F-D no advantage",
+        "A4+Huber II-1A Event 0.036432 / Point 0.280038"
+      ],
+      "what_would_change": "A different objective/scoring could improve; not proven.",
+      "status": "plausible"
+    },
+    {
+      "architecture": "ESA_A4_per_channel",
+      "level": "detection",
+      "mechanism": "Not trained: ESA-2 stopped at 122 GPU-hours; no result exists. The architecture is A4 but the experiment is incomplete.",
+      "evidence": [
+        "ESA-2 protocol_fixed and benchmark exist",
+        "training not started",
+        "no test metrics"
+      ],
+      "what_would_change": "A cheaper evaluation protocol or more compute would be needed; not done.",
+      "status": "speculative"
+    },
+    {
+      "architecture": "ESA_A4_shared",
+      "level": "detection",
+      "mechanism": "Not trained: ESA-2C stopped at 122 GPU-hours; ESA-2C-CPU stopped by user. No shared-A4 result exists.",
+      "evidence": [
+        "ESA-2C benchmark 122 GPU-hours",
+        "ESA-2C-CPU preflight only"
+      ],
+      "what_would_change": "A CPU-adapted run or more compute would be needed; not completed.",
+      "status": "speculative"
+    }
+  ]
+}

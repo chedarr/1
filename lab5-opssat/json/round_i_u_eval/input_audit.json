@@ -1,0 +1,500 @@
+{
+  "artifact": "round_i_u_eval_input_audit",
+  "stage": "Stage-I-U-Eval-v1.0",
+  "created_at_utc": "2026-11-16T19:59:34.788080Z",
+  "result_status": "development_diagnostic",
+  "comparable_to_lab5": false,
+  "frozen_candidate": {
+    "directory": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised",
+    "manifest": "frozen_candidate_manifest.json",
+    "manifest_present": true,
+    "stage": "Stage-I-U-Strict-Unsupervised-Threshold-Discovery-v1.0",
+    "created_at_utc": "2026-11-16T19:31:32.426710Z",
+    "methodology_type": "strict_unsupervised",
+    "branch": "unsupervised_branch",
+    "model": "BASE-F0-MSE-18-20-12-20-18",
+    "frozen_rule": {
+      "config": "global",
+      "scoring": "max_abs_standardized_residual",
+      "method_family": "quantile",
+      "method": "quantile_q0.98",
+      "alpha": 0.020000000000000018,
+      "param": {
+        "q": 0.98
+      },
+      "threshold_fit_scope": "normal calibration half only",
+      "score_formula": "max_j |e_j|/sigma_j (sigma from calibration normal)"
+    },
+    "frozen_rule_sha256": "1ffa9605dc1914f2889586b5c00c8a232566c40e712bf535990bc597479201a3",
+    "threshold_summary": {
+      "n": 30,
+      "mean": 6.034810408918305,
+      "std": 0.5974304698476983,
+      "min": 4.481112828157977,
+      "max": 6.967943134710914
+    },
+    "n_scenarios": 30,
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "labels_loaded_at_freeze": false
+  },
+  "files": {
+    "frozen_candidate_manifest": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\frozen_candidate_manifest.json",
+      "exists": true,
+      "size": 2644,
+      "sha256_file": "0d4742aeac8b1791f3852c3a46f1d19e46b7f6eff27b8fb2e7144249cab54450"
+    },
+    "threshold_selection": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\threshold_selection.json",
+      "exists": true,
+      "size": 17813,
+      "sha256_file": "3f41e1f23e6a238644eb0c1d4a40dcb8610094e847aa6ac508a5c90ef845293e"
+    },
+    "final_recommendation": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\stage_i_u_final_recommendation.json",
+      "exists": true,
+      "size": 10967,
+      "sha256_file": "642acca6b4106c4a775d09b254b146fc3eefe179556b7d61fece0c6da3215d2b"
+    },
+    "frozen_threshold_object": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\frozen_threshold_object.json",
+      "exists": true,
+      "size": 10591,
+      "sha256_file": "0c1b6d53db6a7fd15895f0878db0e93d2123b72033070b1d645a9375ed285234"
+    },
+    "run_manifest": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\run_manifest.json",
+      "exists": true,
+      "size": 8227,
+      "sha256_file": "a0a513f35d20edca9e7eeb3f8e0eec141cf8590a949998586adbb035fb3c865d"
+    },
+    "baseline_reproduction": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\baseline_reproduction.json",
+      "exists": true,
+      "size": 309183,
+      "sha256_file": "da7d2ad8f4e4c6c0a2176d018039f28b103d21346d316cc57526c4edcd934da8"
+    },
+    "stage_input_audit": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\input_audit.json",
+      "exists": true,
+      "size": 10510,
+      "sha256_file": "147b615fe483a8766ab1db5e9cacbce0e49e39fb9a942cf224547f7f4ac78786"
+    },
+    "scoring_results": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\scoring_results.json",
+      "exists": true,
+      "size": 8267,
+      "sha256_file": "3b07c4e289404aaf8f646c133319fc88e7de22a6698c1d31b48b58ffd48192b6"
+    },
+    "candidate_ranking": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\candidate_ranking.json",
+      "exists": true,
+      "size": 77409,
+      "sha256_file": "1f9941397356418dea5f0a5d36e0a131ff7f4a7424412b5beece77a4c1ade138"
+    },
+    "limitations": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\limitations.json",
+      "exists": true,
+      "size": 2902,
+      "sha256_file": "0f310566fd4a01a03c79c8e13e61bdaaf3b9f7437653e94f296e71c4258a7445"
+    },
+    "stage_audit_report": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\audit_report.json",
+      "exists": true,
+      "size": 5559,
+      "sha256_file": "ec4f0844eafa80570efdc58bfa0fa543c6969e3257a6c96c7110b4caed7e31c5"
+    },
+    "nested_split_manifest": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\nested_split_manifest.json",
+      "exists": true,
+      "size": 1022692,
+      "sha256_file": "a75f9f3c677eac3c629660d8fdb7d80919e39e9aa508d3e6613844c5f7b89d71"
+    },
+    "nested_split_summary": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\nested_split_summary.json",
+      "exists": true,
+      "size": 14496,
+      "sha256_file": "87d539dca0297e90cd3c50ee45813218bd9d8274edec8560e1e6ee22d0c561fb"
+    },
+    "stage_b_contract": {
+      "path": "json\\opssat_ad_ae_improvement\\contracts\\stage_b\\stage_b_contract.json",
+      "exists": true,
+      "size": 34749,
+      "sha256_file": "08aeb10063ba22277f6cf563bc8a1b5b1e7ea4da115ff69ed138f1a18535776c"
+    },
+    "split_manifest": {
+      "path": "json\\opssat_ad_ae_improvement\\split\\split_manifest.json",
+      "exists": true,
+      "size": 4193,
+      "sha256_file": "b336a884bc4fedb19b4720944317b02ae171691c1b4152c0583c4dc9678e09f8"
+    },
+    "feature_matrix_cache": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\_cache\\feature_matrix_raw.npz",
+      "exists": true,
+      "size": 492977,
+      "sha256_file": "6a2cdfbd9ec41c2e112c304f7550662e3f657f2bdb8dff6dc256d566ceadeed4"
+    },
+    "dataset_csv": {
+      "path": "<external-source>\\dataset.csv",
+      "exists": true,
+      "size": 507550,
+      "sha256_file": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02"
+    },
+    "segments_csv": {
+      "path": "<external-source>\\segments.csv",
+      "exists": true,
+      "size": 18987091,
+      "sha256_file": "d5201e9e751eb2a53a0ff7c11567dc4239f594ea4b479b2aa66fe67ddcbcb9ba"
+    },
+    "frozen_checkpoint_s42": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\checkpoints\\BASE-F0-MSE-18-20-12-20-18__final__s42.pt",
+      "exists": true,
+      "size": 9663,
+      "sha256_file": "7546f0e8bfd5a913fb4ef6d0d8942f1b567330a324dd40b74b53fbf04bc2d4d4"
+    },
+    "frozen_scaler_s42": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\scalers\\BASE-F0-MSE-18-20-12-20-18__s42.json",
+      "exists": true,
+      "size": 2585,
+      "sha256_file": "fb4ed9df4adf21a7fe61c6f78e7b2ca6af150a7cc1a416ca76bb9f3ac40ec9ea"
+    },
+    "frozen_primary_scores_s42": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\_cache\\primary_final_BASE-F0-MSE-18-20-12-20-18_s42.npz",
+      "exists": true,
+      "size": 213547,
+      "sha256_file": "0adbc7055644dd4744ee0bdc8f3085f1bab9b5ef05571ced312ed8ddbe93a15f"
+    },
+    "historical_baseline_checkpoint_s42": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\checkpoints\\BASE-F0-MSE-Q99__s42.pt",
+      "exists": true,
+      "size": 9283,
+      "sha256_file": "2da90dddddbc37baa4416c07469089a100746c9d2c3b5065674f24b09aecdc54"
+    },
+    "historical_baseline_scaler_s42": {
+      "path": "json\\opssat_ad_ae_optimization_v3\\stage_i_u_unsupervised\\scalers\\BASE-F0-MSE-Q99__s42.json",
+      "exists": true,
+      "size": 2585,
+      "sha256_file": "fb4ed9df4adf21a7fe61c6f78e7b2ca6af150a7cc1a416ca76bb9f3ac40ec9ea"
+    }
+  },
+  "split_integrity": {
+    "checks": {
+      "population_total_1389": true,
+      "train_normal_1014": true,
+      "validation_normal_240": true,
+      "validation_anomalous_135": true,
+      "train_normal_ids_sha_match": true,
+      "validation_normal_ids_sha_match": true,
+      "validation_anomalous_ids_sha_match": true,
+      "train_val_normal_disjoint": true,
+      "val_normal_anomalous_disjoint": true,
+      "train_normal_anomalous_train_disjoint": true,
+      "train_normal_anomalous_val_disjoint": true,
+      "no_mode_b_in_population": true,
+      "no_cadc0884_in_population": true,
+      "no_holdout_in_population": true,
+      "holdout_never_used": true,
+      "holdout_features_not_read": true,
+      "holdout_labels_not_read": true,
+      "holdout_count_392": true,
+      "holdout_ids_withheld_from_manifest": true,
+      "holdout_not_in_feature_cache": true,
+      "feature_cache_rows_1389": true,
+      "all_population_in_feature_cache": true,
+      "all_population_in_segment_meta": true,
+      "stage_input_audit_pass": true,
+      "frozen_manifest_labels_loaded_false": true,
+      "frozen_manifest_holdout_not_loaded": true,
+      "frozen_manifest_holdout_not_scored": true,
+      "frozen_manifest_0_12_not_threshold": true,
+      "frozen_manifest_stage_h_not_used": true,
+      "frozen_manifest_labels_never_used": true,
+      "evaluate_run_false_at_freeze": true,
+      "frozen_manifest_protected_unchanged": true
+    },
+    "all_pass": true,
+    "failed_checks": [],
+    "vacuous_checks": [
+      "no_holdout_in_population",
+      "holdout_not_in_feature_cache"
+    ],
+    "vacuous_checks_note": "The frozen nested manifest withholds the 392 holdout segment IDs (`holdout.ids_included = []`, `count = 392`). Any ID-level overlap test is therefore vacuous and is reported as such rather than as evidence. Holdout closure is established structurally: the holdout is flagged used=false, features_read=false, labels_read=false, and the evaluation set is a subset of the Stage B contract validation lists, which are the non-holdout population.",
+    "holdout_closure_evidence": {
+      "holdout_count": 392,
+      "holdout_ids_withheld": true,
+      "holdout_flags": {
+        "used": false,
+        "features_read": false,
+        "labels_read": false
+      },
+      "id_level_overlap_test_possible": false,
+      "evaluation_ids_subset_of_contract_validation": true,
+      "outputs_contain_only_evaluation_ids": true
+    },
+    "split_assignment_sha256": "113ed755021dc5b5f9920a2f5049d95d02a8097c7eb29fb0cd86a3f162c3d9a7",
+    "split_manifest_stage_a_status": "pass",
+    "holdout_sha256": "c4c228b379a0d433dd1eb865b378fc5d363a7b237ec475869007c7c2777516a7",
+    "counts": {
+      "train_normal": 1014,
+      "validation_normal": 240,
+      "validation_anomalous": 135,
+      "anomalous_train": 153,
+      "mode_b_excluded": 53,
+      "cadc0884_excluded": 158,
+      "holdout": 392
+    },
+    "id_sha256": {
+      "train_normal": "2bd3e0c0eb20907c92b39aaa401a29aac8a84848922007166f537218c07bf64b",
+      "validation_normal": "e4a6cd51ea17a97412f0576e3927c2c96bb641a7396044dba62d6c9c9b351b79",
+      "validation_anomalous": "201abfe5431e2954dc9e738380e74c815cb3484305b5744597af06c53d5581e3",
+      "holdout": null
+    }
+  },
+  "rule_identity": {
+    "checks": {
+      "manifest_rule_sha256": "1ffa9605dc1914f2889586b5c00c8a232566c40e712bf535990bc597479201a3",
+      "threshold_object_rule_sha256": "1ffa9605dc1914f2889586b5c00c8a232566c40e712bf535990bc597479201a3",
+      "recommendation_rule_sha256": "1ffa9605dc1914f2889586b5c00c8a232566c40e712bf535990bc597479201a3",
+      "run_manifest_rule_sha256": "1ffa9605dc1914f2889586b5c00c8a232566c40e712bf535990bc597479201a3",
+      "recomputed_rule_sha256": "1ffa9605dc1914f2889586b5c00c8a232566c40e712bf535990bc597479201a3",
+      "expected_rule_sha256": "1ffa9605dc1914f2889586b5c00c8a232566c40e712bf535990bc597479201a3",
+      "all_equal": true
+    },
+    "all_pass": true
+  },
+  "frozen_run_artifact_hashes": {
+    "checks": [
+      {
+        "artifact": "input_audit.json",
+        "exists": true,
+        "recorded_sha256": "147b615fe483a8766ab1db5e9cacbce0e49e39fb9a942cf224547f7f4ac78786",
+        "on_disk_sha256_file": "147b615fe483a8766ab1db5e9cacbce0e49e39fb9a942cf224547f7f4ac78786",
+        "on_disk_sha256_lf_canonical": "c3ba2ac63b106a180b2f3866cc351b6f7115779120146142707966a8a4b6584f",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "baseline_reproduction.json",
+        "exists": true,
+        "recorded_sha256": "da7d2ad8f4e4c6c0a2176d018039f28b103d21346d316cc57526c4edcd934da8",
+        "on_disk_sha256_file": "da7d2ad8f4e4c6c0a2176d018039f28b103d21346d316cc57526c4edcd934da8",
+        "on_disk_sha256_lf_canonical": "d53fa2c027dce3fb783d30c60edc8763342762fa720fbbdd792fb25ec66ad6cc",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "threshold_selection.json",
+        "exists": true,
+        "recorded_sha256": "3f41e1f23e6a238644eb0c1d4a40dcb8610094e847aa6ac508a5c90ef845293e",
+        "on_disk_sha256_file": "3f41e1f23e6a238644eb0c1d4a40dcb8610094e847aa6ac508a5c90ef845293e",
+        "on_disk_sha256_lf_canonical": "1899dbd8ebfed548cbe9a5b36dc4da8549019abb7e1e95b90abcc3a25dd555af",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "threshold_grid_summary.json",
+        "exists": true,
+        "recorded_sha256": "763f01cdaef6c8d977a6a5f3cf6e02d15f06b320c57206e0ad2f7a31d7b2ab32",
+        "on_disk_sha256_file": "763f01cdaef6c8d977a6a5f3cf6e02d15f06b320c57206e0ad2f7a31d7b2ab32",
+        "on_disk_sha256_lf_canonical": "55513a5996aede7feb6d0e45876d0161340e02bf17d3f9a7c6cf5fda7aeff9be",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "candidate_ranking.json",
+        "exists": true,
+        "recorded_sha256": "1f9941397356418dea5f0a5d36e0a131ff7f4a7424412b5beece77a4c1ade138",
+        "on_disk_sha256_file": "1f9941397356418dea5f0a5d36e0a131ff7f4a7424412b5beece77a4c1ade138",
+        "on_disk_sha256_lf_canonical": "2ebc089b96f9940ab87d6aa7a4b3ee20abf5b8057de937862aff439c5427122d",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "scoring_results.json",
+        "exists": true,
+        "recorded_sha256": "3b07c4e289404aaf8f646c133319fc88e7de22a6698c1d31b48b58ffd48192b6",
+        "on_disk_sha256_file": "3b07c4e289404aaf8f646c133319fc88e7de22a6698c1d31b48b58ffd48192b6",
+        "on_disk_sha256_lf_canonical": "736b310161aa1b7b9691fb701f131f1a3b8604771d2a2b621edb68b49c2a27a6",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "channel_results.json",
+        "exists": true,
+        "recorded_sha256": "71548742932bb460f8b408a4b710cad46946f73e2189f958824a2f5e29f548df",
+        "on_disk_sha256_file": "71548742932bb460f8b408a4b710cad46946f73e2189f958824a2f5e29f548df",
+        "on_disk_sha256_lf_canonical": "2af3e3f1e4a22cb72a8af306d22e5529ef4046043dc5d65fefe7fda24b02bfc7",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "temporal_results.json",
+        "exists": true,
+        "recorded_sha256": "b67755a1c555a8e77c2a326e0f98ece8945f3ad35f32e8f5fbe1497f9271e4f8",
+        "on_disk_sha256_file": "b67755a1c555a8e77c2a326e0f98ece8945f3ad35f32e8f5fbe1497f9271e4f8",
+        "on_disk_sha256_lf_canonical": "05bdb78dbfa270c84cbd827e52ac0df7bba7747c6cf87dc800cc94e7067078c9",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "latent_results.json",
+        "exists": true,
+        "recorded_sha256": "d995e15ffdbbd166cb6100ae033d0e46162e307ad4a4b45034136aeaa9939892",
+        "on_disk_sha256_file": "d995e15ffdbbd166cb6100ae033d0e46162e307ad4a4b45034136aeaa9939892",
+        "on_disk_sha256_lf_canonical": "d1a41663a3cc5a5483ec979a2d3dc5efed3731a2fdf1583d4f66487e8ad16e6b",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "hybrid_results.json",
+        "exists": true,
+        "recorded_sha256": "81ebb2d012719ebd94f94c70d7a0d96c412e21dc420f6559b318cda208ba7baa",
+        "on_disk_sha256_file": "81ebb2d012719ebd94f94c70d7a0d96c412e21dc420f6559b318cda208ba7baa",
+        "on_disk_sha256_lf_canonical": "a007fb13eeb0139a17ae69ecea55f2f0ef3ccb1afbb87cb72781643a92eb6a51",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "feature_results.json",
+        "exists": true,
+        "recorded_sha256": "47eabbc3f8a9674f258cd9c8843a3f37d5c63ee50e61d1c5a6b64e73bae5483e",
+        "on_disk_sha256_file": "47eabbc3f8a9674f258cd9c8843a3f37d5c63ee50e61d1c5a6b64e73bae5483e",
+        "on_disk_sha256_lf_canonical": "f3ff6ae5a4c81ff80a1e1ad37d6c7709b96b92f36bbc6c64659ecd36a767b623",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "training_results.json",
+        "exists": true,
+        "recorded_sha256": "63d768482af4ea4e6b64a8f2ef21f28cb8222891e5bd9e3ffe4231ee089958d2",
+        "on_disk_sha256_file": "63d768482af4ea4e6b64a8f2ef21f28cb8222891e5bd9e3ffe4231ee089958d2",
+        "on_disk_sha256_lf_canonical": "472c7e2fc35a674cf3b56930a9ad269e91fcc08ba08836ee8bbbb825c88da66e",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "variants_comparison.json",
+        "exists": true,
+        "recorded_sha256": "c67df8b91e4a638f4f1cbdebdf2b6571c40c035b9de282f6df7635df935e0a91",
+        "on_disk_sha256_file": "c67df8b91e4a638f4f1cbdebdf2b6571c40c035b9de282f6df7635df935e0a91",
+        "on_disk_sha256_lf_canonical": "3ad60dfc1d053c0dfe0c57773fabdc3b2e79388a5c7fc1618e5f4ea7486bdf83",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "stability_report.json",
+        "exists": true,
+        "recorded_sha256": "5a24de3fef988f95779c974194ea0511702dcbe9da52cdf397f061f051fc6d54",
+        "on_disk_sha256_file": "5a24de3fef988f95779c974194ea0511702dcbe9da52cdf397f061f051fc6d54",
+        "on_disk_sha256_lf_canonical": "f6386d3626af5759894d7f951a2281b6b248965f1c4046a03b4f57436593e5a6",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "calibration_diagnostics.json",
+        "exists": true,
+        "recorded_sha256": "efd92527a58037b00f43d5d09db3e189ce49689057f09a6cde60dbfd8b9c3902",
+        "on_disk_sha256_file": "efd92527a58037b00f43d5d09db3e189ce49689057f09a6cde60dbfd8b9c3902",
+        "on_disk_sha256_lf_canonical": "bc2f6b4bdf31a985137b96525ac941c98caa54f07bc3f6ec17b63c345f11d99e",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "refusal_report.json",
+        "exists": true,
+        "recorded_sha256": "f2da093eff0e14eb0df51f5e41d705b769fe737997c5fffaca5e5ee710547543",
+        "on_disk_sha256_file": "f2da093eff0e14eb0df51f5e41d705b769fe737997c5fffaca5e5ee710547543",
+        "on_disk_sha256_lf_canonical": "6a6248396075097596588f6d7d988db007c86eb25125d4c6c71858ce15927181",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "frozen_candidate_manifest.json",
+        "exists": true,
+        "recorded_sha256": "0d4742aeac8b1791f3852c3a46f1d19e46b7f6eff27b8fb2e7144249cab54450",
+        "on_disk_sha256_file": "0d4742aeac8b1791f3852c3a46f1d19e46b7f6eff27b8fb2e7144249cab54450",
+        "on_disk_sha256_lf_canonical": "d1f1b5a5bd8103931c3bcba26a5aea5cb2ed55fff3dc10581b45129ed885010a",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "frozen_threshold_object.json",
+        "exists": true,
+        "recorded_sha256": "0c1b6d53db6a7fd15895f0878db0e93d2123b72033070b1d645a9375ed285234",
+        "on_disk_sha256_file": "0c1b6d53db6a7fd15895f0878db0e93d2123b72033070b1d645a9375ed285234",
+        "on_disk_sha256_lf_canonical": "f857f2ae9872c122485827fc3a917bf96227447902f1a01e9d41ada494573274",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "limitations.json",
+        "exists": true,
+        "recorded_sha256": "0f310566fd4a01a03c79c8e13e61bdaaf3b9f7437653e94f296e71c4258a7445",
+        "on_disk_sha256_file": "0f310566fd4a01a03c79c8e13e61bdaaf3b9f7437653e94f296e71c4258a7445",
+        "on_disk_sha256_lf_canonical": "7f500f39e5ee170ae963277c8f09d8a5c1897eed5ef9cbb50925592dad281066",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "stage_i_u_final_recommendation.json",
+        "exists": true,
+        "recorded_sha256": "642acca6b4106c4a775d09b254b146fc3eefe179556b7d61fece0c6da3215d2b",
+        "on_disk_sha256_file": "642acca6b4106c4a775d09b254b146fc3eefe179556b7d61fece0c6da3215d2b",
+        "on_disk_sha256_lf_canonical": "d89060be803cee5f92eaf59e3b562b30a19e01f469e85aa3842ec262deeb3ea8",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "audit_report.json",
+        "exists": true,
+        "recorded_sha256": "ec4f0844eafa80570efdc58bfa0fa543c6969e3257a6c96c7110b4caed7e31c5",
+        "on_disk_sha256_file": "ec4f0844eafa80570efdc58bfa0fa543c6969e3257a6c96c7110b4caed7e31c5",
+        "on_disk_sha256_lf_canonical": "d0fe5e426e56ebe79a761b3bb6bddbc9bc92412fd9d04ceaeb2ea72d43d44289",
+        "match": true,
+        "match_mode": "file_bytes"
+      },
+      {
+        "artifact": "run_manifest.json",
+        "exists": true,
+        "recorded_sha256": "self",
+        "match": true,
+        "match_mode": "self_reference"
+      }
+    ],
+    "all_match": true,
+    "note": "`match_mode=lf_canonical` means the on-disk file differs from the recorded hash only by CRLF line endings introduced by the repository's text checkout (core.autocrlf=true)."
+  },
+  "branch_isolation": {
+    "unsupervised_branch_only": true,
+    "optimization_branch_stage_h_artifacts_loaded": [],
+    "stage_h_used_for_any_decision": false,
+    "stage_h_directories_read": [],
+    "note": "No Stage H (optimization branch) checkpoint, score, threshold, weight or calibrator is loaded."
+  },
+  "cross_run_identity": {
+    "clean_run_dir_exists": true,
+    "clean_run_used_for_evaluation": false,
+    "clean_run_note": "stage_i_u_clean is an earlier freeze of the same stage; the designated candidate directory for this evaluation is stage_i_u_unsupervised.",
+    "clean_run_checkpoint_sha256": "7546f0e8bfd5a913fb4ef6d0d8942f1b567330a324dd40b74b53fbf04bc2d4d4",
+    "designated_checkpoint_sha256": "7546f0e8bfd5a913fb4ef6d0d8942f1b567330a324dd40b74b53fbf04bc2d4d4",
+    "identical_checkpoint_bytes": true
+  },
+  "holdout_usage": {
+    "holdout_loaded": false,
+    "holdout_scored": false,
+    "holdout_segment_ids_written": false,
+    "holdout_used_for_evaluation_selection": false,
+    "note": "The 392-segment holdout was never read, scored or used in any choice made here."
+  },
+  "label_usage": {
+    "labels_loaded": false,
+    "labels_loaded_at_audit": false,
+    "labels_used_for_any_decision": false,
+    "labels_planned_for": "post-prediction evaluation metrics only"
+  },
+  "pass": true
+}

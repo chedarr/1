@@ -1,0 +1,220 @@
+{
+  "artifact": "round_i_u_eval_bootstrap_comparison",
+  "stage": "Stage-I-U-Eval-v1.0",
+  "created_at_utc": "2026-11-16T19:59:37.024333Z",
+  "result_status": "development_diagnostic",
+  "method": {
+    "scheme": "paired bootstrap, percentile 95% CI",
+    "independent_unit": "segment (frozen Stage A block rule yields singleton blocks)",
+    "n_groups": 254,
+    "unit_rationale": "The frozen Stage A rule merges only overlapping or touching intervals; the population contains no such pairs, so every frozen block is a singleton and the declared independence unit is the segment. Coarser per-channel chunks in the nested split are marked descriptive only, and their per-segment membership cannot be reconstructed unambiguously from frozen artifacts, so no invented grouping is used.",
+    "n_segments": 254,
+    "n_resamples_requested": 1000,
+    "seed": 42,
+    "resampling": "segments drawn with replacement",
+    "paired": true,
+    "conditional": true,
+    "independence_confirmed": false,
+    "independence_note": "Stage A records temporal_independence_established=false and statistical_independence_established=false. All intervals here are conditional descriptive uncertainty, not valid inferential confidence intervals. Within-channel temporal dependence is not captured by this unit.",
+    "undefined_handling": "resamples with a single class are dropped; n_valid reported per metric"
+  },
+  "point_estimates": {
+    "frozen_candidate_primary_s42_A": {
+      "f1": 0.150685,
+      "f2": 0.099819,
+      "recall": 0.081481,
+      "precision": 1.0,
+      "fpr": 0.0,
+      "pr_auc": 0.870986,
+      "roc_auc": 0.842639
+    },
+    "frozen_rule_alt_quantile_q0.975": {
+      "f1": 0.175676,
+      "f2": 0.117541,
+      "recall": 0.096296,
+      "precision": 1.0,
+      "fpr": 0.0,
+      "pr_auc": 0.870986,
+      "roc_auc": 0.842639
+    },
+    "historical_strict_baseline_BASE-F0-MSE-Q99_s42": {
+      "f1": 0.014706,
+      "f2": 0.009242,
+      "recall": 0.007407,
+      "precision": 1.0,
+      "fpr": 0.0,
+      "pr_auc": 0.816438,
+      "roc_auc": 0.859446
+    }
+  },
+  "primary_ci": {
+    "f1": {
+      "n_valid": 1000,
+      "mean": 0.152712,
+      "ci95_low": 0.07406,
+      "ci95_high": 0.239032
+    },
+    "f2": {
+      "n_valid": 1000,
+      "mean": 0.101713,
+      "ci95_low": 0.04761,
+      "ci95_high": 0.164105
+    },
+    "recall": {
+      "n_valid": 1000,
+      "mean": 0.083202,
+      "ci95_low": 0.038455,
+      "ci95_high": 0.135738
+    },
+    "precision": {
+      "n_valid": 1000,
+      "mean": 1.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "fpr": {
+      "n_valid": 1000,
+      "mean": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "pr_auc": {
+      "n_valid": 1000,
+      "mean": 0.871458,
+      "ci95_low": 0.81114,
+      "ci95_high": 0.918474
+    },
+    "roc_auc": {
+      "n_valid": 1000,
+      "mean": 0.842496,
+      "ci95_low": 0.787288,
+      "ci95_high": 0.889014
+    }
+  },
+  "paired_deltas": {
+    "frozen_rule_alt_quantile_q0.975": {
+      "f1": {
+        "point_delta": -0.024991,
+        "mean_delta": -0.025799,
+        "ci95_low": -0.060797,
+        "ci95_high": 0.0,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      },
+      "f2": {
+        "point_delta": -0.017722,
+        "mean_delta": -0.01839,
+        "ci95_low": -0.044234,
+        "ci95_high": 0.0,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      },
+      "recall": {
+        "point_delta": -0.014815,
+        "mean_delta": -0.015408,
+        "ci95_low": -0.037601,
+        "ci95_high": 0.0,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      },
+      "precision": {
+        "point_delta": 0.0,
+        "mean_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      },
+      "fpr": {
+        "point_delta": 0.0,
+        "mean_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      },
+      "pr_auc": {
+        "point_delta": 0.0,
+        "mean_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      },
+      "roc_auc": {
+        "point_delta": 0.0,
+        "mean_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      }
+    },
+    "historical_strict_baseline_BASE-F0-MSE-Q99_s42": {
+      "f1": {
+        "point_delta": 0.135979,
+        "mean_delta": 0.135226,
+        "ci95_low": 0.063744,
+        "ci95_high": 0.212728,
+        "n_valid": 634,
+        "direction": "candidate_minus_baseline"
+      },
+      "f2": {
+        "point_delta": 0.090577,
+        "mean_delta": 0.091036,
+        "ci95_low": 0.042515,
+        "ci95_high": 0.146639,
+        "n_valid": 634,
+        "direction": "candidate_minus_baseline"
+      },
+      "recall": {
+        "point_delta": 0.074074,
+        "mean_delta": 0.075698,
+        "ci95_low": 0.034959,
+        "ci95_high": 0.126886,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      },
+      "precision": {
+        "point_delta": 0.0,
+        "mean_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_valid": 634,
+        "direction": "candidate_minus_baseline"
+      },
+      "fpr": {
+        "point_delta": 0.0,
+        "mean_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      },
+      "pr_auc": {
+        "point_delta": 0.054548,
+        "mean_delta": 0.050304,
+        "ci95_low": 0.005244,
+        "ci95_high": 0.097,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      },
+      "roc_auc": {
+        "point_delta": -0.016807,
+        "mean_delta": -0.016863,
+        "ci95_low": -0.052725,
+        "ci95_high": 0.018057,
+        "n_valid": 1000,
+        "direction": "candidate_minus_baseline"
+      }
+    }
+  },
+  "group_structure": {
+    "n_groups": 254,
+    "group_size_min": 1,
+    "group_size_mean": 1.0,
+    "group_size_max": 1,
+    "n_resamples_effective": 1000
+  },
+  "holdout_used": false
+}

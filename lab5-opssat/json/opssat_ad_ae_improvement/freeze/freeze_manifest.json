@@ -1,0 +1,29 @@
+{
+  "artifact": "freeze_manifest",
+  "stage": "D",
+  "comparable_to_lab5": false,
+  "frozen_at": "2026-11-15T11:35:59.297744+00:00",
+  "freeze_completed": false,
+  "freeze_failure_reason": "frozen_checkpoint_unavailable",
+  "frozen_checkpoint_available": false,
+  "frozen_scaler_available": true,
+  "stage_e_loads_only_frozen_artifacts": true,
+  "holdout_not_opened_for_evaluation": true,
+  "no_training_performed": true,
+  "no_inference_performed": true,
+  "source_sha256": {
+    "selection.json": "cae3225bcbf3e4cc40a9fc7d429a6d044bda0a172f5cdfc77312be75d5b0db6e",
+    "threshold.json": "f1d53afa4e6584e5d6d0123ea92edd34ff6bdade5a2f5900991b5eaaafeef965",
+    "experiments/ae_b3/weights_sha256.json": "8040e89234d07cde2655634f9d4461b32a0487b0b14d00721f75d6d1f01fbae5",
+    "experiments/ae_b3/scaler_sha256.json": "669aace1e180ca499df12c57f910dd3632ad18028840454b450f20c48636e6b6",
+    "experiments/ae_b3/training_log.json": "be212fbd02956108fe314f92866b5010a01f762795457b84bc9ddc1c6976e25a"
+  },
+  "freeze_sha256": {
+    "frozen_model.json": "82cd2e7267a8ef58e3ebbd26534f8827cb77c3dbb5171fc09e515eacfb89c87b",
+    "frozen_preprocessing.json": "8f7fe3e588bce26f0c7ff6e5021ae57d4154c8736d223052aca7bb494be51c58",
+    "frozen_scoring.json": "6bd685e978a7ebd8662078f6ba40a72582bf7f65d5c28198706d877fb6db6b29",
+    "frozen_threshold.json": "1a17c4e5d94574b267dd3470c7c1294536223001fbaf01c12c36b8fc5b74a62e",
+    "frozen_decision_rule.json": "a392f35b4f270b10e42a2d668fd94648a6a537adb0faaafa8618314309ed896e",
+    "frozen_scaler.joblib": "7e0280ec5e009e812aba4f53efe398952b724ba837dc0bbee9544cb6e4c53749"
+  }
+}

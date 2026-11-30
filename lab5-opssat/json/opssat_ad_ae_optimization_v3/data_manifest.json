@@ -1,0 +1,96 @@
+{
+  "artifact": "ae_optimization_v3_data_manifest",
+  "stage": "AE-Optimization-v3",
+  "created_at_utc": "2026-11-16T11:17:34.950921Z",
+  "comparable_to_lab5": false,
+  "source": "Stage A label-blind split + Stage B population",
+  "counts": {
+    "all_segments": 2123,
+    "confirmed_normal": 1531,
+    "anomalous": 434,
+    "cadc0884_excluded": 158,
+    "mode_b_excluded": 53,
+    "train_normal": 1014,
+    "validation_normal": 240,
+    "anomalous_train": 153,
+    "anomalous_validation": 135,
+    "holdout_total": 392,
+    "holdout_nominal": 246,
+    "holdout_anomalous": 146
+  },
+  "split_assignment": {
+    "train": 1179,
+    "validation": 394,
+    "holdout": 392,
+    "holdout_used": false
+  },
+  "normal_only_training_ids": {
+    "count": 1014,
+    "sha256": "2bd3e0c0eb20907c92b39aaa401a29aac8a84848922007166f537218c07bf64b"
+  },
+  "validation_normal_ids": {
+    "count": 240,
+    "sha256": "e4a6cd51ea17a97412f0576e3927c2c96bb641a7396044dba62d6c9c9b351b79"
+  },
+  "anomalous_train_ids": {
+    "count": 153,
+    "sha256": "497d5b203d0537e04b4f8b3f3f81c2fb994462bd76651660fdcaf73073aff660"
+  },
+  "anomalous_validation_ids": {
+    "count": 135,
+    "sha256": "201abfe5431e2954dc9e738380e74c815cb3484305b5744597af06c53d5581e3"
+  },
+  "mode_b_excluded_ids": {
+    "count": 53,
+    "sha256": "93cd59cf3f55a87df3c8575e1b8cd3a315e81d459fd57c7d0d0b05fd0e0425f1"
+  },
+  "cadc0884_excluded_ids": {
+    "count": 158,
+    "sha256": "d83a4c606bd6d39d96f95ea99992e5e51f92e67efc44c12ef93d6b770a435902"
+  },
+  "features": [
+    "mean",
+    "var",
+    "std",
+    "len",
+    "duration",
+    "len_weighted",
+    "gaps_squared",
+    "n_peaks",
+    "smooth10_n_peaks",
+    "smooth20_n_peaks",
+    "var_div_duration",
+    "var_div_len",
+    "diff_peaks",
+    "diff2_peaks",
+    "diff_var",
+    "diff2_var",
+    "kurtosis",
+    "skew"
+  ],
+  "feature_count": 18,
+  "holdout": {
+    "total": 392,
+    "nominal": 246,
+    "anomalous": 146,
+    "features_read": false,
+    "labels_read_for_selection": false
+  },
+  "provenance": {
+    "split_design": "json/opssat_ad_ae_improvement/split/split_design.json",
+    "split_manifest": "json/opssat_ad_ae_improvement/split/split_manifest.json",
+    "data_audit": "json/opssat_ad_ae_improvement/data_audit/data_audit.json",
+    "stage_b_contract": "json/opssat_ad_ae_improvement/contracts/stage_b/stage_b_contract.json",
+    "stage_b1_population_reconciliation": "json/opssat_ad_ae_improvement/contracts/stage_b/stage_b1_population_reconciliation.json",
+    "confirmed_normal_v2": "json/opssat_ad_temporal_independence/confirmed_normal_v2.json"
+  },
+  "provenance_sha256": {
+    "split_design": "bba3b2a6a722e46abb4cf5499d5eb9916bf17a4b1eb049856606f4ac92ddfb70",
+    "split_manifest": "b336a884bc4fedb19b4720944317b02ae171691c1b4152c0583c4dc9678e09f8",
+    "data_audit": "8495a337cbb8aaa03403490e81c3edf34f4ff238fa39d8338ee7257ae032a50a",
+    "stage_b_contract": "08aeb10063ba22277f6cf563bc8a1b5b1e7ea4da115ff69ed138f1a18535776c",
+    "stage_b1_population_reconciliation": "ecf68e0d526b8e5dd74fd4976d25ec1c17ab204cecd960c70b9652f45bcbee16",
+    "confirmed_normal_v2": "a535d4c3eaedacfc7774c0728e685301e092820217d29d148926cc507dd3fc20"
+  },
+  "notes": "Holdout excluded from nested validation and model selection. Anomalous train excluded from gradients/scaler."
+}

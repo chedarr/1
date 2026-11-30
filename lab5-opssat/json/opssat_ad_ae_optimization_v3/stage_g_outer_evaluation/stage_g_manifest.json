@@ -1,0 +1,325 @@
+{
+  "artifact": "stage_g_manifest",
+  "stage": "Stage-G-Nested-Outer-Evaluation-v1.0",
+  "created_at_utc": "2026-11-16T14:56:09.692466Z",
+  "comparable_to_lab5": false,
+  "spec": {
+    "source": "session task specification (OPSSAT-AD Stage G - Nested Outer Evaluation v1.0)",
+    "no_spec_file": true
+  },
+  "isolation": {
+    "outputs_json": "json/opssat_ad_ae_optimization_v3/stage_g_outer_evaluation/",
+    "outputs_reports": "reports/opssat_ad_ae_optimization_v3/stage_g_outer_evaluation/",
+    "historical_artifacts_modified": false,
+    "read_only_inputs": [
+      "<external-source>\\json\\opssat_ad_ae_optimization_v3\\nested_split_manifest.json",
+      "<external-source>\\json\\opssat_ad_ae_optimization_v3\\feature_catalog.json",
+      "<external-source>\\json\\opssat_ad_ae_optimization_v3\\data_manifest.json",
+      "<external-source>\\json\\opssat_ad_ae_optimization_v3\\experiment_manifest.json",
+      "<external-source>\\dataset.csv",
+      "<external-source>\\segments.csv"
+    ]
+  },
+  "inputs": {
+    "nested_split_manifest": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\nested_split_manifest.json",
+      "size_bytes": 1022692,
+      "sha256": "a75f9f3c677eac3c629660d8fdb7d80919e39e9aa508d3e6613844c5f7b89d71"
+    },
+    "nested_split_summary": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\nested_split_summary.json",
+      "size_bytes": 14496,
+      "sha256": "87d539dca0297e90cd3c50ee45813218bd9d8274edec8560e1e6ee22d0c561fb"
+    },
+    "data_manifest": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\data_manifest.json",
+      "size_bytes": 3383,
+      "sha256": "83e28e6d8d867407c4987f53e1d7d6b906e05aa66ece4ceb4c7d1e506fa2ab9b"
+    },
+    "experiment_manifest": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\experiment_manifest.json",
+      "size_bytes": 3754,
+      "sha256": "beec22f19a35f9b8ea86a70e89fc2cbd2b8b582c91237c50dc27d284b1f4e5d7"
+    },
+    "feature_catalog": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\feature_catalog.json",
+      "size_bytes": 3086,
+      "sha256": "24d800f117a0fc5f92bb888a1e1e6511e6fbf6a8bb2d2d9774d70bc99fa67401"
+    },
+    "channel_temporal_overlap_audit": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\channel_temporal_overlap_audit.json",
+      "size_bytes": 69890,
+      "sha256": "62d09b4fcbe58db4897626508b0b6463bbb744a99d1ad3c7c3fce48073e00b45"
+    },
+    "dataset_csv": {
+      "path": "<external-source>\\dataset.csv",
+      "size_bytes": 507550,
+      "sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02"
+    },
+    "segments_csv": {
+      "path": "<external-source>\\segments.csv",
+      "size_bytes": 18987091,
+      "sha256": "d5201e9e751eb2a53a0ff7c11567dc4239f594ea4b479b2aa66fe67ddcbcb9ba"
+    }
+  },
+  "stage_f_inputs": {
+    "stage_f_manifest.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\stage_f_manifest.json",
+      "size_bytes": 19290,
+      "sha256": "7236a9f36b70c32f9fedec9037b104c574ea17fb53a1a53241e289cf8640ec08"
+    },
+    "feature_configurations.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\feature_configurations.json",
+      "size_bytes": 100309,
+      "sha256": "84d3dc8929512fca25ca5a0b30a580b77afc923072b34d465f8cf1dec996049f"
+    },
+    "inner_fold_metrics.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\inner_fold_metrics.json",
+      "size_bytes": 1223671,
+      "sha256": "e1e6987029b36e51d8639d5aafb4d01cdac6808a6bc75a9dd16d3045c678d0b4"
+    },
+    "screening_ranking_point_f2.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\screening_ranking_point_f2.json",
+      "size_bytes": 329000,
+      "sha256": "5be281f734135e34d92edcc0d6589d923b885fb52648634ed25162da2c825e87"
+    },
+    "screening_ranking_pr_auc.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\screening_ranking_pr_auc.json",
+      "size_bytes": 328980,
+      "sha256": "afc9bb12ead366953c7922743fe589e726839d6077aee5d50b1a45d15fbe7212"
+    },
+    "pareto_shortlist.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\pareto_shortlist.json",
+      "size_bytes": 3127,
+      "sha256": "80b71ab3135e7fe183bef78a2a3c12b39b672d60c80e34a9c324961192a74d05"
+    },
+    "finalist_seed_results.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\finalist_seed_results.json",
+      "size_bytes": 31677,
+      "sha256": "32bb918fd03ca931a232d63696c7e7dc3bdc2b29ea6f53305d41d172df858b98"
+    },
+    "finalist_stability.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\finalist_stability.json",
+      "size_bytes": 7139,
+      "sha256": "f5f6d64f10dda10e12c085781b6c0d845906715839daebb58b20065dc9b36cda"
+    },
+    "selected_feature_configurations.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\selected_feature_configurations.json",
+      "size_bytes": 9581,
+      "sha256": "2b3bf5e25c4eb743204252ed0e54952891441bc35b21d2f91bb02cfb4d8d6d23"
+    },
+    "preprocessing_manifest.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\preprocessing_manifest.json",
+      "size_bytes": 4337471,
+      "sha256": "cba0dca203f154e43e73e61a72297bd1906df619ca1b651fba10ba8a9dd50f2f"
+    },
+    "thresholds.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\thresholds.json",
+      "size_bytes": 443000,
+      "sha256": "e9e19da5180c17fc76749e996f27b00e0101b2248ed123e0644dcc4e22a42578"
+    },
+    "feature_registry_snapshot.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\feature_registry_snapshot.json",
+      "size_bytes": 25901,
+      "sha256": "3b101eee8958c2e242ed33ad222c3ae78a2d0394676829ad9b9c53ea1b7f051b"
+    },
+    "training_runs.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\training_runs.json",
+      "size_bytes": 23448304,
+      "sha256": "c513a2bd4452265312bbec7de284791793e2dcdb68069e96c386a33b751e91c2"
+    },
+    "integrity_checks.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\integrity_checks.json",
+      "size_bytes": 3513,
+      "sha256": "1f597a96607d172d27c22ce5eb78f0dc1cf843e1e90c68d516356bf893cb991f"
+    },
+    "limitations.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\limitations.json",
+      "size_bytes": 2548,
+      "sha256": "1693d962fd18dfe687d33ca29d47c4303817bc528e7ea09859fea82c1329fb1c"
+    },
+    "channel_metrics.json": {
+      "path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\channel_metrics.json",
+      "size_bytes": 3584433,
+      "sha256": "ddbb560878c6691e7c5cdfb46524404d5b0f66a87bd988e0a06263c2e2f4d8f1"
+    }
+  },
+  "input_cross_checks": {
+    "data_manifest_sha_matches_split_manifest": true,
+    "experiment_manifest_sha_matches_split_manifest": true,
+    "feature_catalog_sha_matches_split_manifest": true,
+    "nested_split_sha_matches_stage_f": true,
+    "experiment_manifest_holdout_closed": true,
+    "split_manifest_holdout_used_false": true
+  },
+  "population": {
+    "total": 1389,
+    "normal": 1254,
+    "anomalous": 135,
+    "train_normal": 1014,
+    "validation_normal": 240,
+    "validation_anomalous": 135,
+    "n_channels": 8,
+    "excluded": {
+      "mode_b": 53,
+      "cadc0884": 158,
+      "anomalous_train": 153,
+      "holdout": 392
+    },
+    "verified": {
+      "population_union_from_outer_validation": 1389,
+      "population_union_is_1389": true,
+      "population_rows_found_in_dataset": true,
+      "normal_1254": true,
+      "anomalous_135": true,
+      "channels_8": true,
+      "no_cadc0884": true,
+      "all_segment_ids_unique": true,
+      "outer_validation_partition_exact": true,
+      "n_inner_folds_12": true,
+      "n_outer_folds_4": true,
+      "inner_train_val_disjoint": true,
+      "inner_val_inside_outer_train": true,
+      "inner_counts_match_manifest": true,
+      "inner_ids_sha_match_manifest": true,
+      "no_holdout_ids_in_population": true,
+      "population_matches_data_manifest_counts": true,
+      "dataset_rows_retained_is_population": true,
+      "holdout_rows_never_retained_or_used": true
+    },
+    "verified_all": true,
+    "population_ids_sha256": "8c8939553be4ac9a486f10235984e6f6da549c86ae7780f450baf0439372ed03",
+    "dataset_read_meta": {
+      "rows_scanned": 2123,
+      "rows_retained": 1389,
+      "rows_dropped_not_population": 734,
+      "note": "rows outside the 1,389 population were dropped per chunk and never retained; no holdout feature/label was used"
+    }
+  },
+  "nested_split": {
+    "path": "json/opssat_ad_ae_optimization_v3/nested_split_manifest.json",
+    "sha256": "a75f9f3c677eac3c629660d8fdb7d80919e39e9aa508d3e6613844c5f7b89d71",
+    "n_outer_folds": 4,
+    "n_inner_folds_per_outer": 3,
+    "reused_existing": true,
+    "modified": false,
+    "recreated": false,
+    "checks": {
+      "nested_split_sha_equals_stage_f": true,
+      "nested_split_sha_equals_split_summary_reference": true,
+      "n_outer_folds_4": true,
+      "n_inner_folds_per_outer_3": true,
+      "population_1389": true,
+      "outer_validation_partition": true,
+      "holdout_used_false": true,
+      "holdout_ids_included_empty": true,
+      "split_not_recreated": true,
+      "split_not_modified": true
+    }
+  },
+  "features": {
+    "registry_sha256": "3b101eee8958c2e242ed33ad222c3ae78a2d0394676829ad9b9c53ea1b7f051b",
+    "configurations_sha256": "84d3dc8929512fca25ca5a0b30a580b77afc923072b34d465f8cf1dec996049f",
+    "f0_count": 18,
+    "candidates": [
+      "CFG00",
+      "CFG01",
+      "CFG02",
+      "CFG03",
+      "CFG08",
+      "CFG32"
+    ],
+    "matrix_shape": [
+      1389,
+      65
+    ],
+    "rebuild_vs_stage_f_cache": {
+      "same_index": true,
+      "same_columns": true,
+      "nan_pattern_identical": true,
+      "max_abs_diff_vs_stage_f_cache": 0.0,
+      "within_tolerance": true,
+      "stage_f_cache_sha256": "6a2cdfbd9ec41c2e112c304f7550662e3f657f2bdb8dff6dc256d566ceadeed4"
+    },
+    "matrix_cache": "_cache/feature_matrix_raw.npz",
+    "matrix_cache_sha256": "71d2bc948cea3646122aa51f86eb4b4c2e0b3c97617facaf36766c31c33a424f"
+  },
+  "model": {
+    "architecture": "Input(d)->Dense(20,ReLU)->Dense(12,ReLU)->Dense(20,ReLU)->Dense(d,Linear)",
+    "hidden": [
+      20,
+      12,
+      20
+    ],
+    "loss": "mse",
+    "optimizer": "adam",
+    "lr": 0.001,
+    "batch_size": 64,
+    "max_epochs": 200,
+    "patience": 20,
+    "restore_best": true,
+    "device": "cpu",
+    "deterministic": true,
+    "threads": 1,
+    "early_stopping": "normal-only inner-validation reconstruction MSE (inner models only); the outer refit uses the median inner best-epoch budget and never touches outer validation"
+  },
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "n_outer_models": 12,
+  "threshold": {
+    "rule": "q0.99 linear of normal-only inner out-of-fold scores (3 inner folds combined, per outer fold and seed)",
+    "q_level": 0.99,
+    "method": "linear",
+    "frozen_before_outer": true
+  },
+  "flags": {
+    "holdout_used": false,
+    "holdout_read": false,
+    "stage_h_started": false,
+    "baseline_optimization": false,
+    "ensembles": false,
+    "best_seed_selection_on_outer": false,
+    "feature_screening_on_outer_validation": false,
+    "new_feature_configs": false,
+    "outer_retuning": false
+  },
+  "finalized_at_utc": "2026-11-16T14:57:19.991234Z",
+  "audit_status": "pass_with_limitations",
+  "code": {
+    "scripts/stage_g_outer_evaluation.py": "6f68fa9bf54fb91c14e8eb74b79a1c659ccec884d8335a8272d2a2e293dce9f1",
+    "scripts/stage_f_feature_screening.py (imported read-only)": "601e9c8a475328643532ebc1d4bc5378849c27043328767604cc680f77b4efa4",
+    "note": "new additive Stage G code; no historical script was modified"
+  },
+  "artifacts": {
+    "bootstrap_confidence_intervals.json": "34ce7f3026d1b74e14d302fac0cf044e51c582d72078ff28f891f873ffd2f7b5",
+    "inner_selection_audit.json": "e7367c4ff714441f4c3bc4b31d2bd63d421f07117dc9d8da6d0fae45ec7812be",
+    "integrity_checks.json": "27ad3c6505aca430022ef84a5a2f8ceba1944576b4b3ef01fac756b4b6ed45e4",
+    "limitations.json": "4014cff0d894fabfb141ba79bf5bcdd5946a884a326c141358ded8e8d24a709b",
+    "outer_aggregate_metrics.json": "6f62a7f52b6bbbec6b8d646b5998c39c342dacc2b0b7ae5b361d59b267a95420",
+    "outer_channel_metrics.json": "8d1b5713b46025e1693ace07efb0fa5b3f4c5ee0c23cc527e5737c3756826df3",
+    "outer_checkpoints_manifest.json": "8bf054b7a494a58b991598bde1b1eb32b34e370d31cdee6de2530febb8f7dc0b",
+    "outer_fold_metrics.json": "b9a9e700c2fcb033070cf1909278e2858ccea4a69417951cddbc5c5a96634bd6",
+    "outer_fold_selection.json": "7c87d1bd5d5a0ecab2325c3f7392aa59b5190cdd35291191841bec9a29a980a1",
+    "outer_predictions.json": "e3b69d82938736acc979176a51c9a27db380b54fa124b3f029abc11e68ee9624",
+    "outer_preprocessing_manifest.json": "f89dff490ea91cb81b7efec68a10f6697580412bab3776d4248100006547d9ae",
+    "outer_seed_metrics.json": "45137765bc612b59b4e5eb1ec144fe06471c2d6efe152b4c0db1f71bba31486e",
+    "outer_thresholds.json": "f40ecfc2192096e12dbc1544f4a8944c452c6626ab9dc5b96ecb0a535699ab68",
+    "outer_training_runs.json": "e15bdd95942113ddfb459216e908bdf385d572e9f89c621bce65d65e2abdb08d",
+    "selected_feature_configs.json": "b4888f1e666fc62f9ac0aebb4f32245de7e43d4b36d756cdd375eea43846040f",
+    "stage_f_vs_stage_g.json": "bdbdca69b9b3beb5075c8616f2bb0fd4e50bd5889bdcd44e9078a32eb8043425",
+    "temporal_adjacency_disclosure.json": "d7873f672abb02525cf9661465d0296a7ebc489664c52d575b0f679c40ecb4ec"
+  },
+  "artifact_count": 18,
+  "reports": {
+    "channel_performance.png": "e42995759b8153fe14c5ebc96cc49a638de6a85c2a8cbbcac4e6f253163e881d",
+    "outer_evaluation_report.html": "7f74e3053b775a94aaccd6efc9fae24ba456194dc4db956d63503ed078731383",
+    "outer_evaluation_report.md": "905f181a0cd9a3088635820b71a53afb7bd3af30f3e664b6e2af1de6f97fed5f",
+    "outer_fold_comparison.png": "cf3d42d606e3f0c890f1443d168539dcf26a844a3a7e18291367df7457511bad",
+    "point_f2_by_fold.png": "bf23eb5b13b3add52122a60fba0b9ac277f1214cd0513e66ff093286ad36fcbb",
+    "pr_auc_by_fold.png": "3d0093ee24cfbe80ec471ce0544d3fbac9156279962d986a3950fa4ff6b592eb",
+    "seed_stability.png": "3b86932baa48cb95d77c8f85e91305c8bf6a824def6d5ee052743d795d0b05f7"
+  }
+}

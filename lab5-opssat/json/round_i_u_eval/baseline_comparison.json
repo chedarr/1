@@ -1,0 +1,145 @@
+{
+  "artifact": "round_i_u_eval_baseline_comparison",
+  "stage": "Stage-I-U-Eval-v1.0",
+  "created_at_utc": "2026-11-16T19:59:35.243049Z",
+  "result_status": "development_diagnostic",
+  "comparison_scope": "only frozen/recoverable baselines on the same 254 evaluation segments and labels",
+  "n_evaluation_segments": 254,
+  "baselines": [
+    {
+      "baseline_id": "frozen_candidate_primary_s42_A",
+      "kind": "reference",
+      "description": "Frozen Stage I-U candidate (this evaluation).",
+      "comparable": true,
+      "comparable_reason": "same segments, same labels, same frozen scoring and threshold",
+      "threshold": 6.542064544518901,
+      "threshold_source": "frozen per-scenario fit primary_s42_A",
+      "metrics": {
+        "confusion": {
+          "tp": 11,
+          "fp": 0,
+          "tn": 119,
+          "fn": 124
+        },
+        "precision": 1.0,
+        "recall": 0.081481,
+        "f1": 0.150685,
+        "f0_5": 0.307263,
+        "f2": 0.099819,
+        "pr_auc_average_precision": 0.870986,
+        "roc_auc": 0.842639,
+        "false_positive_rate": 0.0,
+        "alerts": 11,
+        "alert_rate": 0.043307
+      }
+    },
+    {
+      "baseline_id": "frozen_rule_alt_quantile_q0.975",
+      "kind": "frozen_alternative_rule",
+      "description": "Same frozen model, same frozen sigma, only the frozen alternative quantile q0.975 (recorded as alternative #1 in threshold_selection.json) refit on the same calibration half A.",
+      "comparable": true,
+      "comparable_reason": "identical scores, identical calibration partition, only the recorded alternative quantile differs",
+      "threshold": 5.979977699275354,
+      "metrics": {
+        "confusion": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 119,
+          "fn": 122
+        },
+        "precision": 1.0,
+        "recall": 0.096296,
+        "f1": 0.175676,
+        "f0_5": 0.347594,
+        "f2": 0.117541,
+        "pr_auc_average_precision": 0.870986,
+        "roc_auc": 0.842639,
+        "false_positive_rate": 0.0,
+        "alerts": 13,
+        "alert_rate": 0.051181
+      }
+    },
+    {
+      "baseline_id": "historical_strict_baseline_BASE-F0-MSE-Q99_s42",
+      "kind": "recoverable_frozen_baseline",
+      "description": "Historical strict baseline reproduced inside the frozen Stage I-U run: same F0/MSE architecture and 1014 train normals, early stopping and q0.99 threshold on the 240 validation normals, score = mean squared reconstruction error.",
+      "comparable": true,
+      "comparable_reason": "same evaluation segments and labels; frozen artifacts and recorded threshold recovered",
+      "threshold": 99.39936638158395,
+      "threshold_recomputed_on_240_validation_normals": 99.39936638158395,
+      "threshold_reproduction_match": true,
+      "checkpoint_sha256": "2da90dddddbc37baa4416c07469089a100746c9d2c3b5065674f24b09aecdc54",
+      "checkpoint_sha256_matches_record": true,
+      "independence_caveat": "This baseline's early stopping AND q0.99 threshold used all 240 validation normals, which include the 119 evaluation normals. Its FPR is therefore in-sample and optimistically biased; it is a reproduction control, not a fair-FPR competitor.",
+      "metrics": {
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 119,
+          "fn": 134
+        },
+        "precision": 1.0,
+        "recall": 0.007407,
+        "f1": 0.014706,
+        "f0_5": 0.035971,
+        "f2": 0.009242,
+        "pr_auc_average_precision": 0.816438,
+        "roc_auc": 0.859446,
+        "false_positive_rate": 0.0,
+        "alerts": 1,
+        "alert_rate": 0.003937
+      }
+    }
+  ],
+  "not_comparable": [
+    {
+      "baseline_id": "stage_h_optimization_branch",
+      "reason": "optimization branch; no frozen/recoverable artifact on the same config; transfer forbidden"
+    },
+    {
+      "baseline_id": "lab5_reference_0.12",
+      "reason": "0.12 is a historical segment-F2 metric, not a threshold; different protocol; comparable_to_lab5=false"
+    },
+    {
+      "baseline_id": "variant_TRN-small-12-6-12",
+      "reason": "different architecture selected post hoc inside the frozen run's variant screen; not the frozen candidate"
+    },
+    {
+      "baseline_id": "variant_F0V-core11",
+      "reason": "different feature set; not the frozen candidate"
+    },
+    {
+      "baseline_id": "latent_or_hybrid_scoring",
+      "reason": "different scoring families; not the frozen candidate"
+    },
+    {
+      "baseline_id": "outer_stability_models",
+      "reason": "trained on different fold partitions; segment coverage differs from the primary evaluation partition"
+    }
+  ],
+  "ranking_by_f2": [
+    {
+      "baseline_id": "frozen_rule_alt_quantile_q0.975",
+      "f2": 0.117541,
+      "recall": 0.096296,
+      "precision": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "baseline_id": "frozen_candidate_primary_s42_A",
+      "f2": 0.099819,
+      "recall": 0.081481,
+      "precision": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "baseline_id": "historical_strict_baseline_BASE-F0-MSE-Q99_s42",
+      "f2": 0.009242,
+      "recall": 0.007407,
+      "precision": 1.0,
+      "false_positive_rate": 0.0
+    }
+  ],
+  "no_ensembles": true,
+  "note": "The historical baseline has an in-sample threshold/FPR advantage and the q0.975 variant trades recall for precision; neither is a tuned competitor. The ordering above is descriptive only: the frozen q0.98 candidate remains the pre-registered rule, and no baseline or alternative is promoted here."
+}

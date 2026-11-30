@@ -1,0 +1,44 @@
+{
+  "artifact": "direct_paired_bootstrap",
+  "pair": "A7-L4__s123 vs B4-lof35",
+  "evaluation_n": 254,
+  "evaluation_positive": 135,
+  "evaluation_negative": 119,
+  "design": {
+    "seed": 42,
+    "n_boot": 1000,
+    "unit": "segment_id",
+    "stratification": "channel_x_true_class",
+    "ci": "95% percentile"
+  },
+  "point_estimates": {
+    "A_f1": 0.6699507389162561,
+    "B_f1": 0.31901840490797545,
+    "A_pr": 0.859196203697119,
+    "B_pr": 0.7900627189067627
+  },
+  "delta_point_f1": 0.35093233400828067,
+  "delta_point_pr_auc": 0.0691334847903563,
+  "f1_delta": {
+    "n": 1000,
+    "mean": 0.352319477233802,
+    "median": 0.3518633540372671,
+    "ci_lower": 0.28507449924709677,
+    "ci_upper": 0.42353261998068503,
+    "share_gt_zero": 1.0,
+    "share_lt_zero": 0.0,
+    "share_eq_zero": 0.0
+  },
+  "pr_auc_delta": {
+    "n": 1000,
+    "mean": 0.06910247172847014,
+    "median": 0.06959848810420521,
+    "ci_lower": 0.032990396886927356,
+    "ci_upper": 0.1019321054174519,
+    "share_gt_zero": 1.0,
+    "share_lt_zero": 0.0,
+    "share_eq_zero": 0.0
+  },
+  "skipped_resamples": 0,
+  "note": "F1 uses frozen pred_q0.98; PR-AUC uses score_primary. No threshold/scoring changes."
+}

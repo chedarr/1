@@ -1,0 +1,97 @@
+{
+  "artifact": "round_j_split_manifest",
+  "stage": "Stage-J-Architecture-Benchmark-v1.1",
+  "created_at_utc": "2026-11-16T20:43:49.076448Z",
+  "comparable_to_lab5": false,
+  "frozen_source": {
+    "stage_iu_manifest": {
+      "path": "json/opssat_ad_ae_optimization_v3/stage_i_u_unsupervised/frozen_candidate_manifest.json",
+      "sha256_file": "0d4742aeac8b1791f3852c3a46f1d19e46b7f6eff27b8fb2e7144249cab54450"
+    },
+    "stage_iu_eval_manifest": {
+      "path": "json/round_i_u_eval/evaluation_manifest.json",
+      "sha256_file": "1820ef4fdcad77f76d6fdcab27aba5714407c22d4f60f741752af90e3cfa0d42"
+    },
+    "contract": {
+      "path": "json/opssat_ad_ae_improvement/contracts/stage_b/stage_b_contract.json",
+      "sha256_file": "08aeb10063ba22277f6cf563bc8a1b5b1e7ea4da115ff69ed138f1a18535776c"
+    },
+    "nested_split_manifest": {
+      "path": "json/opssat_ad_ae_optimization_v3/nested_split_manifest.json",
+      "sha256_file": "a75f9f3c677eac3c629660d8fdb7d80919e39e9aa508d3e6613844c5f7b89d71"
+    },
+    "half_split_rule": "Stage I-U split_ids_halves(validation_normal, seed=42+42)"
+  },
+  "partitions": {
+    "train_normal": {
+      "n": 1014,
+      "ids_sha256": "2bd3e0c0eb20907c92b39aaa401a29aac8a84848922007166f537218c07bf64b",
+      "role": "only partition used to fit scaler, AE weights and baseline models",
+      "labels_used": false
+    },
+    "normal_calibration": {
+      "n": 121,
+      "ids_sha256": "e3ddf2e01d9c4b1c8b892378c92251aaf6452c7a3da51aa30452148198c4fedd",
+      "role": "sigma / threshold fit and early-stopping validation; never used for weight fitting",
+      "labels_used": false
+    },
+    "evaluation_normal": {
+      "n": 119,
+      "ids_sha256": "4bdf2c8840cbad41047df65f63efa15e147c7276eebc122908327989d2c8d1d5",
+      "role": "evaluation only; untouched until freeze",
+      "labels_used": false
+    },
+    "evaluation_anomalous": {
+      "n": 135,
+      "ids_sha256": "201abfe5431e2954dc9e738380e74c815cb3484305b5744597af06c53d5581e3",
+      "role": "evaluation only; untouched until freeze",
+      "labels_used": false
+    },
+    "evaluation_total": {
+      "n": 254,
+      "ids_sha256": "0810bfafc5772a563ef8035d521ce3fc3aa1e0ba0f3b5cd9799a290ac977427a"
+    }
+  },
+  "expected_counts": {
+    "train_normal": 1014,
+    "normal_calibration": 121,
+    "evaluation_normal": 119,
+    "evaluation_anomalous": 135,
+    "evaluation_total": 254
+  },
+  "checks": {
+    "train_normal_1014": true,
+    "train_ids_sha_matches": true,
+    "validation_normal_240": true,
+    "cal_121": true,
+    "cal_ids_sha_matches": true,
+    "eval_normal_119": true,
+    "eval_normal_ids_sha_matches": true,
+    "eval_anomalous_135": true,
+    "eval_anomalous_ids_sha_matches": true,
+    "eval_total_254": true,
+    "eval_ids_sha_matches": true,
+    "cal_eval_disjoint": true,
+    "train_eval_disjoint": true,
+    "train_cal_disjoint": true,
+    "eval_subset_of_contract_validation": true,
+    "feature_cache_has_all_ids": true
+  },
+  "all_pass": true,
+  "holdout": {
+    "used": false,
+    "loaded": false,
+    "scored": false,
+    "note": "the 392-segment holdout was opened in Stage E and is not used here"
+  },
+  "channels": [
+    "CADC0872",
+    "CADC0873",
+    "CADC0874",
+    "CADC0886",
+    "CADC0888",
+    "CADC0890",
+    "CADC0892",
+    "CADC0894"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "artifact": "stage_i_u_frozen_candidate_manifest",
+  "stage": "Stage-I-U-Strict-Unsupervised-Threshold-Discovery-v1.0",
+  "created_at_utc": "2026-11-16T19:31:32.426710Z",
+  "comparable_to_lab5": false,
+  "methodology_type": "strict_unsupervised",
+  "labels_loaded": false,
+  "labels_loaded_at_freeze": false,
+  "freeze_completed_at_utc": "2026-11-16T19:31:32.426710Z",
+  "frozen_rule": {
+    "config": "global",
+    "scoring": "max_abs_standardized_residual",
+    "method_family": "quantile",
+    "method": "quantile_q0.98",
+    "alpha": 0.020000000000000018,
+    "param": {
+      "q": 0.98
+    },
+    "threshold_fit_scope": "normal calibration half only",
+    "score_formula": "max_j |e_j|/sigma_j (sigma from calibration normal)"
+  },
+  "frozen_rule_sha256": "1ffa9605dc1914f2889586b5c00c8a232566c40e712bf535990bc597479201a3",
+  "frozen_threshold_object": "frozen_threshold_object.json",
+  "threshold_summary": {
+    "n": 30,
+    "mean": 6.034810408918305,
+    "std": 0.5974304698476983,
+    "min": 4.481112828157977,
+    "max": 6.967943134710914
+  },
+  "selection_evidence": {
+    "artifact": "threshold_selection.json",
+    "n_eligible_candidates": 71,
+    "selected_normal_only_composite": 0.3118712273641851,
+    "rate_error_mean": 0.012742827295248903,
+    "threshold_cv": 0.09899738837937816,
+    "channel_rate_std_mean": 0.07570218467628893,
+    "temporal_rate_std_mean": 0.02934320993775758,
+    "tail_count_mean": 3.6
+  },
+  "inputs": {
+    "input_audit": "input_audit.json",
+    "input_audit_pass": true,
+    "baseline_reproduction": "baseline_reproduction.json",
+    "threshold_grid_cache": "_cache/threshold_grid_global_ranked.json",
+    "n_scenarios": 30,
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "model": "BASE-F0-MSE-18-20-12-20-18"
+  },
+  "prohibitions": {
+    "anomaly_labels_used": false,
+    "anomaly_labels_in_training": false,
+    "anomaly_labels_in_model_selection": false,
+    "anomaly_labels_in_threshold_selection": false,
+    "anomaly_labels_in_scoring": false,
+    "anomaly_labels_in_calibration": false,
+    "stage_h_checkpoints_used": false,
+    "stage_h_scores_used": false,
+    "stage_h_thresholds_used": false,
+    "stage_h_weights_used": false,
+    "historical_0_12_used_as_threshold": false,
+    "historical_0_12_used_as_target": false,
+    "holdout_loaded": false,
+    "holdout_scored": false,
+    "evaluate_run": false
+  },
+  "protected_artifacts_at_freeze": {
+    "n_before": 3987,
+    "n_after": 3987,
+    "changed": [],
+    "added": [],
+    "unchanged": true
+  },
+  "protected_artifacts_unchanged": true
+}

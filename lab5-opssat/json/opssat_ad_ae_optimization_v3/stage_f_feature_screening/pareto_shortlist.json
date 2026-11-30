@@ -1,0 +1,117 @@
+{
+  "artifact": "stage_f_pareto_shortlist",
+  "stage": "Stage-F-Nested-Feature-Screening-v1.0",
+  "created_at_utc": "2026-11-16T14:18:47.704136Z",
+  "comparable_to_lab5": false,
+  "seed_for_screening": 42,
+  "objectives": [
+    "pr_auc_mean",
+    "point_f2_mean"
+  ],
+  "direction": "maximize both",
+  "pareto_front": [
+    {
+      "config_id": "CFG00",
+      "label": "F0",
+      "n_features": 18,
+      "pr_auc_mean": 0.7461068299617605,
+      "point_f2_mean": 0.8166995071403892
+    }
+  ],
+  "ranking_a_leader": "CFG00",
+  "ranking_b_leader": "CFG00",
+  "leaders_differ": false,
+  "shortlist_max": 8,
+  "shortlist": [
+    {
+      "config_id": "CFG00",
+      "label": "F0",
+      "subset": [],
+      "n_features": 18,
+      "pr_auc_mean": 0.7461068299617605,
+      "pr_auc_std": 0.1326328269264573,
+      "point_f2_mean": 0.8166995071403892,
+      "point_f2_std": 0.11008332040688433,
+      "in_pareto_front": true,
+      "rank_pr_auc": 1,
+      "rank_point_f2": 1
+    },
+    {
+      "config_id": "CFG01",
+      "label": "F0+F1",
+      "subset": [
+        "F1"
+      ],
+      "n_features": 29,
+      "pr_auc_mean": 0.6802775696371789,
+      "pr_auc_std": 0.16388095154227697,
+      "point_f2_mean": 0.8002767897705004,
+      "point_f2_std": 0.13101995846085798,
+      "in_pareto_front": false,
+      "rank_pr_auc": 4,
+      "rank_point_f2": 2
+    },
+    {
+      "config_id": "CFG02",
+      "label": "F0+F2",
+      "subset": [
+        "F2"
+      ],
+      "n_features": 28,
+      "pr_auc_mean": 0.6466434866779999,
+      "pr_auc_std": 0.165587868653709,
+      "point_f2_mean": 0.7772955652611402,
+      "point_f2_std": 0.13071271244248386,
+      "in_pareto_front": false,
+      "rank_pr_auc": 16,
+      "rank_point_f2": 3
+    },
+    {
+      "config_id": "CFG03",
+      "label": "F0+F1+F2",
+      "subset": [
+        "F1",
+        "F2"
+      ],
+      "n_features": 39,
+      "pr_auc_mean": 0.6470130182562439,
+      "pr_auc_std": 0.15494891917664463,
+      "point_f2_mean": 0.7720023114341729,
+      "point_f2_std": 0.13596288152707628,
+      "in_pareto_front": false,
+      "rank_pr_auc": 15,
+      "rank_point_f2": 4
+    },
+    {
+      "config_id": "CFG08",
+      "label": "F0+F4",
+      "subset": [
+        "F4"
+      ],
+      "n_features": 24,
+      "pr_auc_mean": 0.695459378771549,
+      "pr_auc_std": 0.15122135908910464,
+      "point_f2_mean": 0.7695000765121187,
+      "point_f2_std": 0.12332849939124418,
+      "in_pareto_front": false,
+      "rank_pr_auc": 2,
+      "rank_point_f2": 5
+    },
+    {
+      "config_id": "CFG32",
+      "label": "F0+F6",
+      "subset": [
+        "F6"
+      ],
+      "n_features": 25,
+      "pr_auc_mean": 0.6878381689870109,
+      "pr_auc_std": 0.1297961728465177,
+      "point_f2_mean": 0.7694438376767344,
+      "point_f2_std": 0.11297082690338232,
+      "in_pareto_front": false,
+      "rank_pr_auc": 3,
+      "rank_point_f2": 6
+    }
+  ],
+  "selection_rule": "union(pareto front, top-4 by mean PR-AUC, top-4 by mean Point F2), capped at 8; both leaders always kept"
+}

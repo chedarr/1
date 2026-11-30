@@ -1,0 +1,83 @@
+{
+  "artifact": "stage_c_selection",
+  "candidates": [
+    {
+      "best_epoch": 199,
+      "best_validation_mse": 3.4812910556793213,
+      "candidate_id": "AE-B1",
+      "epochs_run": 200,
+      "scaler_sha256": "0f7bfca2ed47480bb2f4c5b536d6dc11ea00294931adf8add2eb5c1253dc3c0f",
+      "trainable_parameters": 758,
+      "weights_sha256": "18c880a776d555c94aa50ce58fa95ee38bb4534a4e704e6f8df7e4cfb72f12cd"
+    },
+    {
+      "best_epoch": 197,
+      "best_validation_mse": 2.9592018127441406,
+      "candidate_id": "AE-B2",
+      "epochs_run": 200,
+      "scaler_sha256": "0f7bfca2ed47480bb2f4c5b536d6dc11ea00294931adf8add2eb5c1253dc3c0f",
+      "trainable_parameters": 890,
+      "weights_sha256": "c02ab43994555cc4ad932ae1f4cea7947e9b2903da5edc09c65ee779ba71e95d"
+    },
+    {
+      "best_epoch": 199,
+      "best_validation_mse": 0.9873858690261841,
+      "candidate_id": "AE-B3",
+      "epochs_run": 200,
+      "scaler_sha256": "0f7bfca2ed47480bb2f4c5b536d6dc11ea00294931adf8add2eb5c1253dc3c0f",
+      "trainable_parameters": 1270,
+      "weights_sha256": "359ce77ce0b5170e454fa77a04230ac08f3bfb4449228236b6a05f59d5c62e9b"
+    },
+    {
+      "best_epoch": 195,
+      "best_validation_mse": 4.690981864929199,
+      "candidate_id": "AE-R1",
+      "epochs_run": 200,
+      "scaler_sha256": "0f7bfca2ed47480bb2f4c5b536d6dc11ea00294931adf8add2eb5c1253dc3c0f",
+      "trainable_parameters": 890,
+      "weights_sha256": "986ef6d37e3cdc36ee8cb903a85f7db68fc3d2aa779066759e0a7bd06b6c5a13"
+    },
+    {
+      "best_epoch": 168,
+      "best_validation_mse": 3.36614990234375,
+      "candidate_id": "AE-D1",
+      "epochs_run": 188,
+      "scaler_sha256": "0f7bfca2ed47480bb2f4c5b536d6dc11ea00294931adf8add2eb5c1253dc3c0f",
+      "trainable_parameters": 890,
+      "weights_sha256": "03b86a3930a1ad8250f46c4a425aa233d15d7b985a7d70eed014c86695e47c42"
+    },
+    {
+      "best_epoch": 200,
+      "best_validation_mse": 2.8107237815856934,
+      "candidate_id": "AE-L1",
+      "epochs_run": 200,
+      "scaler_sha256": "0f7bfca2ed47480bb2f4c5b536d6dc11ea00294931adf8add2eb5c1253dc3c0f",
+      "trainable_parameters": 890,
+      "weights_sha256": "9b5f62064fd7a8d8f085938a1d0b789dc989050edb894f4a85b9f567d565eeaf"
+    }
+  ],
+  "comparable_to_lab5": false,
+  "holdout_not_used": true,
+  "no_selection_by_f1_recall_roc_auc": true,
+  "old_test_results_used": false,
+  "selected_best_epoch": 199,
+  "selected_best_validation_mse": 0.9873858690261841,
+  "selected_candidate": "AE-B3",
+  "selected_scaler_sha256": "0f7bfca2ed47480bb2f4c5b536d6dc11ea00294931adf8add2eb5c1253dc3c0f",
+  "selected_weights_sha256": "359ce77ce0b5170e454fa77a04230ac08f3bfb4449228236b6a05f59d5c62e9b",
+  "selection_rule": "minimum_best_normal_validation_mse",
+  "stage": "C",
+  "tie_break_applied": false,
+  "tie_break_order": [
+    "AE-B2",
+    "AE-B1",
+    "AE-B3",
+    "AE-R1",
+    "AE-D1",
+    "AE-L1"
+  ],
+  "tie_group": [
+    "AE-B3"
+  ],
+  "tie_tolerance": 1e-06
+}

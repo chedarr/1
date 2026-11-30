@@ -1,0 +1,165 @@
+{
+  "artifact": "stage_i_u_training_results",
+  "stage": "Stage-I-U-Strict-Unsupervised-Threshold-Discovery-v1.0",
+  "created_at_utc": "2026-11-16T19:31:27.622129Z",
+  "comparable_to_lab5": false,
+  "labels_loaded": false,
+  "reference_rule": {
+    "scoring": "max_abs_standardized_residual",
+    "method": "quantile_q0.98",
+    "alpha": 0.020000000000000018
+  },
+  "epoch_protocol": "median inner-CV best epoch of the strict baseline per seed",
+  "baseline_reference": {
+    "variant": "BASE-F0-MSE-18-20-12-20-18",
+    "val_mse_mean": 3.623118474650839,
+    "eval": {
+      "n_scenarios": 6,
+      "n_valid": 6,
+      "threshold_mean": 5.7595044180451715,
+      "threshold_cv": 0.1624514005040684,
+      "rate_mean": 0.023415977961432508,
+      "rate_error_mean": 0.023415977961432508,
+      "rate_error_max": 0.029586776859504116,
+      "channel_rate_std_mean": 0.09599281721590007,
+      "temporal_rate_std_mean": 0.0408956440675985,
+      "valid_fraction": 1.0
+    }
+  },
+  "variants": [
+    {
+      "variant": "TRN-small-12-6-12",
+      "loss": "mse",
+      "hidden": [
+        12,
+        6,
+        12
+      ],
+      "denoising_sigma": 0.0,
+      "rationale": "narrower 12-6-12 bottleneck",
+      "val_mse_mean": 9.273887172802619,
+      "train_mse_mean": 0.05411737767618543,
+      "n_parameters": 624,
+      "eval": {
+        "n_scenarios": 6,
+        "n_valid": 6,
+        "threshold_mean": 6.276250602695838,
+        "threshold_cv": 0.05025652517890068,
+        "rate_mean": 0.02483968794129222,
+        "rate_error_mean": 0.019237447044933676,
+        "rate_error_max": 0.029586776859504116,
+        "channel_rate_std_mean": 0.10276878078408125,
+        "temporal_rate_std_mean": 0.04346717543898907,
+        "valid_fraction": 1.0
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_mse": 3.408228246173494,
+          "train_mse": 0.07155724813242491
+        },
+        {
+          "seed": 123,
+          "val_mse": 6.8492474139952,
+          "train_mse": 0.028813699865042036
+        },
+        {
+          "seed": 456,
+          "val_mse": 17.564185858239163,
+          "train_mse": 0.06198118503108935
+        }
+      ]
+    },
+    {
+      "variant": "TRN-denoise-0.05",
+      "loss": "mse",
+      "hidden": [
+        20,
+        12,
+        20
+      ],
+      "denoising_sigma": 0.05,
+      "rationale": "denoising AE, sigma=0.05",
+      "val_mse_mean": 2.8689233818544913,
+      "train_mse_mean": 0.008082828661972281,
+      "n_parameters": 1270,
+      "eval": {
+        "n_scenarios": 6,
+        "n_valid": 6,
+        "threshold_mean": 5.77052007626344,
+        "threshold_cv": 0.09892450395379294,
+        "rate_mean": 0.0261939486538417,
+        "rate_error_mean": 0.023392828205662432,
+        "rate_error_max": 0.029586776859504116,
+        "channel_rate_std_mean": 0.10785075346021712,
+        "temporal_rate_std_mean": 0.045789848935728954,
+        "valid_fraction": 1.0
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_mse": 3.6191198415897223,
+          "train_mse": 0.007310755376530569
+        },
+        {
+          "seed": 123,
+          "val_mse": 1.1512686934394682,
+          "train_mse": 0.008407579311777385
+        },
+        {
+          "seed": 456,
+          "val_mse": 3.836381610534284,
+          "train_mse": 0.00853015129760889
+        }
+      ]
+    },
+    {
+      "variant": "TRN-huber",
+      "loss": "huber",
+      "hidden": [
+        20,
+        12,
+        20
+      ],
+      "denoising_sigma": 0.0,
+      "rationale": "Huber reconstruction loss",
+      "val_mse_mean": 5.938841320059595,
+      "train_mse_mean": 0.05937182320737718,
+      "n_parameters": 1270,
+      "eval": {
+        "n_scenarios": 6,
+        "n_valid": 6,
+        "threshold_mean": 5.9226705562637525,
+        "threshold_cv": 0.17037755245543548,
+        "rate_mean": 0.026170798898071626,
+        "rate_error_mean": 0.026170798898071626,
+        "rate_error_max": 0.03785123966942147,
+        "channel_rate_std_mean": 0.10728608982953536,
+        "temporal_rate_std_mean": 0.045706896310845374,
+        "valid_fraction": 1.0
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_mse": 4.035845678930829,
+          "train_mse": 0.05898960504354696
+        },
+        {
+          "seed": 123,
+          "val_mse": 8.458506123903232,
+          "train_mse": 0.05795908384928595
+        },
+        {
+          "seed": 456,
+          "val_mse": 5.322172157344724,
+          "train_mse": 0.06116678072929861
+        }
+      ]
+    }
+  ],
+  "best_variant": "TRN-small-12-6-12",
+  "notes": [
+    "Variants change loss / denoising / width only; split, scaler scope and epoch budget are held fixed.",
+    "No anomaly label, Stage H weight or historical threshold is used."
+  ]
+}

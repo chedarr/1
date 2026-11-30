@@ -1,0 +1,360 @@
+{
+  "artifact": "stage_b1_population_reconciliation",
+  "stage": "B.1",
+  "comparable_to_lab5": false,
+  "created_utc": "2026-11-15T11:18:34.761964+00:00",
+  "missing_count": 31,
+  "missing_segment_ids": [
+    14,
+    23,
+    30,
+    58,
+    61,
+    96,
+    98,
+    105,
+    445,
+    503,
+    505,
+    540,
+    542,
+    853,
+    860,
+    869,
+    876,
+    961,
+    963,
+    965,
+    1529,
+    1538,
+    1545,
+    1561,
+    1568,
+    1576,
+    1578,
+    1616,
+    1633,
+    1652,
+    1968
+  ],
+  "reason_per_segment": {
+    "14": {
+      "segment_id": 14,
+      "channel": "CADC0872",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "23": {
+      "segment_id": 23,
+      "channel": "CADC0872",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "30": {
+      "segment_id": 30,
+      "channel": "CADC0872",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "58": {
+      "segment_id": 58,
+      "channel": "CADC0872",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "61": {
+      "segment_id": 61,
+      "channel": "CADC0872",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "96": {
+      "segment_id": 96,
+      "channel": "CADC0872",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "98": {
+      "segment_id": 98,
+      "channel": "CADC0872",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "105": {
+      "segment_id": 105,
+      "channel": "CADC0872",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "445": {
+      "segment_id": 445,
+      "channel": "CADC0873",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "503": {
+      "segment_id": 503,
+      "channel": "CADC0873",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "505": {
+      "segment_id": 505,
+      "channel": "CADC0873",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "540": {
+      "segment_id": 540,
+      "channel": "CADC0873",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "542": {
+      "segment_id": 542,
+      "channel": "CADC0873",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "853": {
+      "segment_id": 853,
+      "channel": "CADC0892",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "860": {
+      "segment_id": 860,
+      "channel": "CADC0892",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "869": {
+      "segment_id": 869,
+      "channel": "CADC0892",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "876": {
+      "segment_id": 876,
+      "channel": "CADC0892",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "961": {
+      "segment_id": 961,
+      "channel": "CADC0892",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "963": {
+      "segment_id": 963,
+      "channel": "CADC0892",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "965": {
+      "segment_id": 965,
+      "channel": "CADC0892",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1529": {
+      "segment_id": 1529,
+      "channel": "CADC0888",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1538": {
+      "segment_id": 1538,
+      "channel": "CADC0888",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1545": {
+      "segment_id": 1545,
+      "channel": "CADC0888",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1561": {
+      "segment_id": 1561,
+      "channel": "CADC0888",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1568": {
+      "segment_id": 1568,
+      "channel": "CADC0888",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1576": {
+      "segment_id": 1576,
+      "channel": "CADC0888",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1578": {
+      "segment_id": 1578,
+      "channel": "CADC0888",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1616": {
+      "segment_id": 1616,
+      "channel": "CADC0888",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1633": {
+      "segment_id": 1633,
+      "channel": "CADC0888",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1652": {
+      "segment_id": 1652,
+      "channel": "CADC0888",
+      "split": "validation",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    },
+    "1968": {
+      "segment_id": 1968,
+      "channel": "CADC0872",
+      "split": "train",
+      "reason": "mode_b_excluded_unresolved",
+      "source": "split_design.population.mode_b_ids",
+      "mode_b": true,
+      "excluded_from_stage_b": true
+    }
+  },
+  "reason_summary": {
+    "mode_b_excluded_unresolved": 31
+  },
+  "split_vs_stage_b_consistency": {
+    "stage_a_train_normal_count": 1026,
+    "stage_a_validation_normal_count": 259,
+    "stage_a_holdout_normal_count": 246,
+    "stage_b_train_normal_count": 1014,
+    "stage_b_validation_normal_count": 240,
+    "missing_count": 31,
+    "mode_b_train_count": 12,
+    "mode_b_validation_count": 19,
+    "mode_b_holdout_count": 22,
+    "equation_train": true,
+    "equation_validation": true,
+    "equation_total": true,
+    "holdout_total": 392,
+    "holdout_anomalous_count": 146,
+    "missing_in_holdout_count": 0
+  },
+  "holdout_unaffected": true,
+  "duplicates_found": [],
+  "stage_b1_status": "resolved",
+  "semantic_checks": {
+    "01_missing_count_31": true,
+    "02_unique_full_list": true,
+    "03_reason_per_id": true,
+    "04_reason_summary": true,
+    "05_split_consistency": true,
+    "06_holdout_unaffected": true,
+    "07_no_duplicates": true,
+    "08_status_defined": true
+  },
+  "all_semantic_checks_pass": true,
+  "notes": [
+    "The 31 segments are exactly the Mode B segments assigned to train or validation in the Stage A split.",
+    "Stage B intentionally excludes all 53 Mode B segments; 22 are in holdout and do not affect train/validation reconciliation.",
+    "No split membership was changed; holdout composition remains 246 nominal + 146 anomalous."
+  ]
+}

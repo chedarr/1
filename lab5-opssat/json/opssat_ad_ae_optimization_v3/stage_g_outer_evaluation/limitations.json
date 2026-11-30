@@ -1,0 +1,31 @@
+{
+  "artifact": "stage_g_limitations",
+  "stage": "Stage-G-Nested-Outer-Evaluation-v1.0",
+  "created_at_utc": "2026-11-16T14:57:18.915483Z",
+  "comparable_to_lab5": false,
+  "audit_status": "pass_with_limitations",
+  "limitations": [
+    "The nested split is interleaved by contiguous temporal blocks, not chronological. Adjacent blocks in time can sit in different folds, so temporal independence between training and validation is not proven (see temporal_adjacency_disclosure.json).",
+    "The Stage A block rule yields 1,389 singleton blocks (no overlapping segment intervals), but the coarser nested blocks chain up to 38 segments; block membership, not statistical independence, is what the folds guarantee.",
+    "The outer refit cannot early-stop on any permitted validation set: outer validation is forbidden and the inner validation folds are inside the outer training set. The epoch budget is therefore transferred from the inner early-stopping models (median best epoch). `restore best` is applied in the inner models only.",
+    "The q0.99 threshold is derived from inner OOF scores computed under each inner fold's own scaler, then applied to outer scores computed under the outer fold's scaler. Small scale-distribution shifts between preprocessing fits are not corrected.",
+    "The inner selection metric is Stage F's length-weighted Point F2 computed at a threshold fitted on inner-validation labels inside each inner fold. It is inner-only but optimistically biased as a selection criterion.",
+    "The mandated q0.99 threshold is set by the extreme tail of the normal-only inner OOF reconstruction error (median ~0.004-0.007, but a normal tail reaches 6-22). The resulting operating point is deliberately high-precision / low-recall, and in `outer_0` it collapses Point F2 even though PR-AUC and ROC-AUC stay in line with the other folds. No threshold was re-tuned after seeing outer metrics; the threshold-free ranking metrics are the primary outer evidence.",
+    "Only six candidate feature configurations (the Stage F shortlist) were eligible. No new configurations, no screening on outer validation, and no per-fold feature search were run.",
+    "Four outer folds and three seeds give 12 outer runs; the fold-to-fold spread is large (fold-level Point F2 range is wide), so a single headline number hides real heterogeneity.",
+    "Folds are not independent datasets: all four outer folds are drawn from the same 1,389-segment population, and each fold's model is trained on the other folds' segments. Bootstrap CIs are within-fold sampling intervals only.",
+    "Some channels have zero positive segments in some folds. Those channels are kept with null metrics and an explicit reason; channel macro averages are therefore computed over a varying number of defined channels.",
+    "Pooled PR-AUC/ROC-AUC across folds mix per-fold score scales (per-fold scalers) and are reported as descriptive only; threshold-based pooled metrics are exact.",
+    "No baseline model, no ensemble, and no seed selection were used; `comparable_to_lab5` is false and no Stage H work was started.",
+    "The holdout (392 segments) was never read, featurised, scored, or used for selection; process-level verification of non-access is limited to code inspection and the absence of holdout ids in every population set.",
+    "Selection was flagged unstable for ['outer_1', 'outer_2', 'outer_3']: the inner lead over the runner-up is below the declared margin 0.01 and/or the inner-fold leaders disagree. CFG00 still wins each fold's own inner ranking."
+  ],
+  "selection_unstable_folds": [
+    "outer_1",
+    "outer_2",
+    "outer_3"
+  ],
+  "temporal_independence_proven": false,
+  "holdout_used": false,
+  "stage_h_started": false
+}

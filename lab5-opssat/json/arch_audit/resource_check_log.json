@@ -1,0 +1,11 @@
+{
+  "disk_total_gb": 931.51,
+  "disk_available_gb": 172.59,
+  "disk_available_percent": 18.53,
+  "disk_check_passed": true,
+  "ram_available_gb": 10.0,
+  "ram_check_passed": true,
+  "vram_required": false,
+  "training_performed": false,
+  "timestamp": "2026-11-13T19:01:55.961887+00:00"
+}

@@ -1,0 +1,23 @@
+# Canonical Lab 5 runtime (Stage J) — Python 3.13 x86-64, CPU only.
+# Verified on Windows 11 with CPython 3.13.15.
+#
+# The +cpu wheels come from the PyTorch CPU index. On macOS use
+# `torch==2.15.0` instead (the CPU build is published on PyPI there).
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+torch==2.15.0+cpu
+
+# Used by the Stage F/G/H figure code and by the arch_audit report builders.
+matplotlib==3.11.2
+
+# Used by the Stage R scripts and by the arch_audit report builders.
+joblib==1.6.0
+markdown==3.10.3
+psutil==7.2.2
+
+# Test runner. The retained unit tests need only the packages above.
+pytest==9.1.1

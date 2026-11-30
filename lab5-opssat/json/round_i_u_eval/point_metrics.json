@@ -1,0 +1,12 @@
+{
+  "artifact": "round_i_u_eval_point_metrics",
+  "stage": "Stage-I-U-Eval-v1.0",
+  "created_at_utc": "2026-11-16T19:59:35.158243Z",
+  "result_status": "development_diagnostic",
+  "status": "not_applicable",
+  "methodologically_valid": false,
+  "reason": "The frozen candidate is a segment-level feature autoencoder over 18 aggregate features. It produces no timestep-level reconstruction error and no timestep-level score, so point-level precision/recall/F2 cannot be computed. Any point-level number would require inventing a scoring or allocation rule, which this evaluation is forbidden to do.",
+  "what_would_be_needed": "A timestep-level model or an explicitly frozen segment->point allocation rule, plus frozen point-level labels, none of which exist in the Stage I-U candidate.",
+  "metrics": null,
+  "holdout_used": false
+}

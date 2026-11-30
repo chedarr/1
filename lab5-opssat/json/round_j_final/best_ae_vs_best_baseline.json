@@ -1,0 +1,297 @@
+{
+  "artifact": "round_j_final_best_ae_vs_best_baseline",
+  "stage": "Stage-J-Final-v1.0",
+  "created_at_utc": "2026-11-17T13:09:30Z",
+  "comparable_to_lab5": false,
+  "result_status": "development_diagnostic",
+  "rule": "best AE and best baseline are selected independently per metric; no fixed A2-vs-LOF35 pairing is reused across metrics",
+  "per_metric": [
+    {
+      "metric": "pr_auc",
+      "label": "PR-AUC",
+      "direction": "higher",
+      "best_ae": "A2__s42",
+      "best_ae_value": 0.909365,
+      "best_ae_ties": [
+        "A2__s42"
+      ],
+      "best_baseline": "B4-lof10",
+      "best_baseline_value": 0.814092,
+      "best_baseline_ties": [
+        "B4-lof10"
+      ],
+      "abs_delta": 0.095274,
+      "relative_pct": 11.703,
+      "relative_pct_valid": true,
+      "winner": "ae",
+      "n_valid": 55,
+      "tie_break_rule": "among tied leaders the representative shown is the one with the highest F1, then PR-AUC"
+    },
+    {
+      "metric": "roc_auc",
+      "label": "ROC-AUC",
+      "direction": "higher",
+      "best_ae": "A2__s42",
+      "best_ae_value": 0.885714,
+      "best_ae_ties": [
+        "A2__s42"
+      ],
+      "best_baseline": "B1-pca12",
+      "best_baseline_value": 0.820915,
+      "best_baseline_ties": [
+        "B1-pca12"
+      ],
+      "abs_delta": 0.064799,
+      "relative_pct": 7.894,
+      "relative_pct_valid": true,
+      "winner": "ae",
+      "n_valid": 55,
+      "tie_break_rule": "among tied leaders the representative shown is the one with the highest F1, then PR-AUC"
+    },
+    {
+      "metric": "f1",
+      "label": "F1@q0.98",
+      "direction": "higher",
+      "best_ae": "A7-L4__s123",
+      "best_ae_value": 0.669951,
+      "best_ae_ties": [
+        "A7-L4__s123"
+      ],
+      "best_baseline": "B4-lof35",
+      "best_baseline_value": 0.319018,
+      "best_baseline_ties": [
+        "B4-lof35"
+      ],
+      "abs_delta": 0.350932,
+      "relative_pct": 110.004,
+      "relative_pct_valid": true,
+      "winner": "ae",
+      "n_valid": 54,
+      "tie_break_rule": "among tied leaders the representative shown is the one with the highest F1, then PR-AUC"
+    },
+    {
+      "metric": "precision",
+      "label": "precision@q0.98",
+      "direction": "higher",
+      "best_ae": "A7-L4__s123",
+      "best_ae_value": 1.0,
+      "best_ae_ties": [
+        "A7-L4__s123",
+        "A6-l1e-4__s42",
+        "A5-s0.10__s456",
+        "A4__s42",
+        "A7-L8__s123",
+        "A5-s0.05__s42",
+        "A3__s42",
+        "A5-s0.20__s123",
+        "A6-l1e-5__s456",
+        "A6-l1e-3__s42",
+        "A6-l1e-5__s42",
+        "A2__s123",
+        "A2__s42",
+        "A6-l1e-3__s123",
+        "A6-l1e-4__s123",
+        "A5-s0.20__s42",
+        "A6-l1e-5__s123",
+        "A0__s456",
+        "A5-s0.05__s123",
+        "A4__s456",
+        "A2__s456",
+        "A5-s0.05__s456",
+        "A6-l1e-3__s456",
+        "A0__s123",
+        "A4__s123",
+        "A5-s0.10__s123",
+        "A7-L8__s456",
+        "A7-L8__s42",
+        "A0__s42",
+        "A5-s0.20__s456",
+        "A6-l1e-4__s456"
+      ],
+      "best_baseline": "B1-pca12",
+      "best_baseline_value": 1.0,
+      "best_baseline_ties": [
+        "B1-pca12",
+        "B5-if100",
+        "B5-if300"
+      ],
+      "abs_delta": 0.0,
+      "relative_pct": 0.0,
+      "relative_pct_valid": true,
+      "winner": "tie",
+      "n_valid": 54,
+      "tie_break_rule": "among tied leaders the representative shown is the one with the highest F1, then PR-AUC"
+    },
+    {
+      "metric": "recall",
+      "label": "recall@q0.98",
+      "direction": "higher",
+      "best_ae": "A7-L4__s123",
+      "best_ae_value": 0.503704,
+      "best_ae_ties": [
+        "A7-L4__s123",
+        "A7-L4__s42"
+      ],
+      "best_baseline": "B4-lof35",
+      "best_baseline_value": 0.192593,
+      "best_baseline_ties": [
+        "B4-lof35"
+      ],
+      "abs_delta": 0.311111,
+      "relative_pct": 161.538,
+      "relative_pct_valid": true,
+      "winner": "ae",
+      "n_valid": 55,
+      "tie_break_rule": "among tied leaders the representative shown is the one with the highest F1, then PR-AUC"
+    },
+    {
+      "metric": "f0_5",
+      "label": "F0.5@q0.98",
+      "direction": "higher",
+      "best_ae": "A7-L4__s123",
+      "best_ae_value": 0.835381,
+      "best_ae_ties": [
+        "A7-L4__s123"
+      ],
+      "best_baseline": "B4-lof35",
+      "best_baseline_value": 0.526316,
+      "best_baseline_ties": [
+        "B4-lof35"
+      ],
+      "abs_delta": 0.309065,
+      "relative_pct": 58.722,
+      "relative_pct_valid": true,
+      "winner": "ae",
+      "n_valid": 54,
+      "tie_break_rule": "among tied leaders the representative shown is the one with the highest F1, then PR-AUC"
+    },
+    {
+      "metric": "f2",
+      "label": "F2@q0.98",
+      "direction": "higher",
+      "best_ae": "A7-L4__s123",
+      "best_ae_value": 0.559211,
+      "best_ae_ties": [
+        "A7-L4__s123"
+      ],
+      "best_baseline": "B4-lof35",
+      "best_baseline_value": 0.228873,
+      "best_baseline_ties": [
+        "B4-lof35"
+      ],
+      "abs_delta": 0.330337,
+      "relative_pct": 144.332,
+      "relative_pct_valid": true,
+      "winner": "ae",
+      "n_valid": 54,
+      "tie_break_rule": "among tied leaders the representative shown is the one with the highest F1, then PR-AUC"
+    },
+    {
+      "metric": "fpr",
+      "label": "FPR@q0.98",
+      "direction": "lower",
+      "best_ae": "A7-L4__s123",
+      "best_ae_value": 0.0,
+      "best_ae_ties": [
+        "A7-L4__s123",
+        "A6-l1e-4__s42",
+        "A5-s0.10__s456",
+        "A4__s42",
+        "A7-L8__s123",
+        "A5-s0.05__s42",
+        "A3__s42",
+        "A5-s0.20__s123",
+        "A6-l1e-5__s456",
+        "A6-l1e-3__s42",
+        "A6-l1e-5__s42",
+        "A2__s123",
+        "A2__s42",
+        "A6-l1e-3__s123",
+        "A6-l1e-4__s123",
+        "A5-s0.20__s42",
+        "A6-l1e-5__s123",
+        "A0__s456",
+        "A5-s0.05__s123",
+        "A4__s456",
+        "A2__s456",
+        "A5-s0.05__s456",
+        "A6-l1e-3__s456",
+        "A0__s123",
+        "A4__s123",
+        "A5-s0.10__s123",
+        "A7-L8__s456",
+        "A7-L8__s42",
+        "A0__s42",
+        "A5-s0.20__s456",
+        "A6-l1e-4__s456"
+      ],
+      "best_baseline": "B1-pca12",
+      "best_baseline_value": 0.0,
+      "best_baseline_ties": [
+        "B1-pca12",
+        "B5-if100",
+        "B5-if300",
+        "B6-ocsvm-nu0.05"
+      ],
+      "abs_delta": 0.0,
+      "relative_pct": null,
+      "relative_pct_valid": false,
+      "winner": "tie",
+      "n_valid": 55,
+      "tie_break_rule": "among tied leaders the representative shown is the one with the highest F1, then PR-AUC"
+    }
+  ],
+  "counts": {
+    "metrics": 8,
+    "ae_wins": 6,
+    "ties": 2,
+    "baseline_wins": 0,
+    "ae_win_metrics": [
+      "pr_auc",
+      "roc_auc",
+      "f1",
+      "recall",
+      "f0_5",
+      "f2"
+    ],
+    "tie_metrics": [
+      "precision",
+      "fpr"
+    ],
+    "baseline_win_metrics": []
+  },
+  "ae_leaders": {
+    "ranking_pr_auc": "A2__s42",
+    "ranking_roc_auc": "A2__s42",
+    "operating_point_f1": "A7-L4__s123",
+    "operating_point_recall": "A7-L4__s123",
+    "stability_mean_pr_auc": "A4",
+    "stability_mean_f1": "A7-L4",
+    "note": "ranking leader and operating-point leader are different AE runs"
+  },
+  "baseline_leaders": {
+    "pr_auc": "B4-lof10",
+    "roc_auc": "B1-pca12",
+    "f1": "B4-lof35",
+    "f2": "B4-lof35",
+    "f0_5": "B4-lof35",
+    "recall": "B4-lof35",
+    "precision_ties": [
+      "B1-pca12",
+      "B5-if100",
+      "B5-if300"
+    ],
+    "fpr_ties": [
+      "B1-pca12",
+      "B5-if100",
+      "B5-if300",
+      "B6-ocsvm-nu0.05"
+    ],
+    "note": "LOF35 is the strongest baseline only at the operating point; PCA-12 wins ROC-AUC; LOF10 wins PR-AUC"
+  },
+  "notes": [
+    "precision is a tie: 31 AE runs and 3 baselines reach precision 1.0, but at very different recall; the representative shown is the tie member with the highest F1",
+    "FPR is a tie at 0.0: 31 AE runs and 4 baselines raise no false positive; the representative shown is the tie member with the highest F1, which exposes the recall gap",
+    "no paired confidence interval exists for the best-AE-vs-best-baseline F1 pair (A7-L4__s123 vs B4-lof35); see bootstrap_interpretation_audit.json"
+  ]
+}

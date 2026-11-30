@@ -1,0 +1,250 @@
+{
+  "artifact": "stage_i_u_run_manifest",
+  "stage": "Stage-I-U-Strict-Unsupervised-Threshold-Discovery-v1.0",
+  "created_at_utc": "2026-11-16T19:31:35.950856Z",
+  "comparable_to_lab5": false,
+  "labels_loaded": false,
+  "stages": {
+    "discover": {
+      "finished_at_utc": "2026-11-16T19:30:23.445150Z",
+      "duration_sec": 146.703,
+      "selected": "global/max_abs_standardized_residual/quantile_q0.98",
+      "alpha": 0.020000000000000018,
+      "n_eligible": 71,
+      "artifacts": [
+        "threshold_selection.json",
+        "threshold_grid_summary.json",
+        "candidate_ranking.json",
+        "scoring_results.json",
+        "channel_results.json",
+        "temporal_results.json",
+        "refusal_report.json",
+        "stability_report.json",
+        "calibration_diagnostics.json"
+      ]
+    },
+    "variants": {
+      "finished_at_utc": "2026-11-16T19:31:27.631612Z",
+      "duration_sec": 62.21,
+      "artifacts": [
+        "latent_results.json",
+        "hybrid_results.json",
+        "feature_results.json",
+        "training_results.json",
+        "variants_comparison.json"
+      ],
+      "latent_best": {
+        "config": "latent",
+        "scoring": "latent_top3_abs_z",
+        "method_family": "quantile",
+        "method": "quantile_q0.975",
+        "alpha": 0.025000000000000022,
+        "param": {
+          "q": 0.975
+        },
+        "threshold_mean": 3.532371932361845,
+        "threshold_std": 0.47644376159103385,
+        "threshold_cv": 0.13487927395922178,
+        "threshold_min": 2.972525869602764,
+        "threshold_max": 5.448191854037023,
+        "rate_mean": 0.02977591626137035,
+        "rate_error_mean": 0.012437516781534886,
+        "rate_error_max": 0.028333333333333315,
+        "channel_rate_std_mean": 0.08324543690418235,
+        "temporal_rate_std_mean": 0.035668354972669195,
+        "tail_count_mean": 4.1,
+        "n_valid": 30,
+        "n_scenarios": 30,
+        "normal_only_composite": 0.5232142857142857
+      },
+      "hybrid_best": {
+        "config": "hybrid",
+        "scoring": "hybrid_res25_lat75",
+        "method_family": "quantile",
+        "method": "quantile_q0.975",
+        "alpha": 0.025000000000000022,
+        "param": {
+          "q": 0.975
+        },
+        "threshold_mean": 9.759103361848588,
+        "threshold_std": 5.623468553193618,
+        "threshold_cv": 0.576227993975036,
+        "threshold_min": 3.141714819051467,
+        "threshold_max": 28.489186522009835,
+        "rate_mean": 0.027519848665441906,
+        "rate_error_mean": 0.0129447794632952,
+        "rate_error_max": 0.028333333333333315,
+        "channel_rate_std_mean": 0.08265437293768856,
+        "temporal_rate_std_mean": 0.033760611182601916,
+        "tail_count_mean": 4.1,
+        "n_valid": 30,
+        "n_scenarios": 30,
+        "normal_only_composite": 0.4785714285714286
+      },
+      "feature_best": "F0V-core11",
+      "training_best": "TRN-small-12-6-12"
+    },
+    "freeze": {
+      "finished_at_utc": "2026-11-16T19:31:32.433630Z",
+      "duration_sec": 2.894,
+      "rule_sha256": "1ffa9605dc1914f2889586b5c00c8a232566c40e712bf535990bc597479201a3",
+      "frozen_rule": "global/max_abs_standardized_residual/quantile_q0.98",
+      "alpha": 0.020000000000000018,
+      "artifacts": [
+        "frozen_candidate_manifest.json",
+        "frozen_threshold_object.json"
+      ]
+    }
+  },
+  "artifact_count": 22,
+  "final_artifact_count": 22,
+  "all_present": false,
+  "artifacts": [
+    {
+      "artifact": "input_audit.json",
+      "size": 10510,
+      "sha256": "147b615fe483a8766ab1db5e9cacbce0e49e39fb9a942cf224547f7f4ac78786",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "baseline_reproduction.json",
+      "size": 309183,
+      "sha256": "da7d2ad8f4e4c6c0a2176d018039f28b103d21346d316cc57526c4edcd934da8",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "threshold_selection.json",
+      "size": 17813,
+      "sha256": "3f41e1f23e6a238644eb0c1d4a40dcb8610094e847aa6ac508a5c90ef845293e",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "threshold_grid_summary.json",
+      "size": 31726,
+      "sha256": "763f01cdaef6c8d977a6a5f3cf6e02d15f06b320c57206e0ad2f7a31d7b2ab32",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "candidate_ranking.json",
+      "size": 77409,
+      "sha256": "1f9941397356418dea5f0a5d36e0a131ff7f4a7424412b5beece77a4c1ade138",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "scoring_results.json",
+      "size": 8267,
+      "sha256": "3b07c4e289404aaf8f646c133319fc88e7de22a6698c1d31b48b58ffd48192b6",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "channel_results.json",
+      "size": 45246,
+      "sha256": "71548742932bb460f8b408a4b710cad46946f73e2189f958824a2f5e29f548df",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "temporal_results.json",
+      "size": 39989,
+      "sha256": "b67755a1c555a8e77c2a326e0f98ece8945f3ad35f32e8f5fbe1497f9271e4f8",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "latent_results.json",
+      "size": 21112,
+      "sha256": "d995e15ffdbbd166cb6100ae033d0e46162e307ad4a4b45034136aeaa9939892",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "hybrid_results.json",
+      "size": 15683,
+      "sha256": "81ebb2d012719ebd94f94c70d7a0d96c412e21dc420f6559b318cda208ba7baa",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "feature_results.json",
+      "size": 7544,
+      "sha256": "47eabbc3f8a9674f258cd9c8843a3f37d5c63ee50e61d1c5a6b64e73bae5483e",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "training_results.json",
+      "size": 4919,
+      "sha256": "63d768482af4ea4e6b64a8f2ef21f28cb8222891e5bd9e3ffe4231ee089958d2",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "variants_comparison.json",
+      "size": 5958,
+      "sha256": "c67df8b91e4a638f4f1cbdebdf2b6571c40c035b9de282f6df7635df935e0a91",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "stability_report.json",
+      "size": 15011,
+      "sha256": "5a24de3fef988f95779c974194ea0511702dcbe9da52cdf397f061f051fc6d54",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "calibration_diagnostics.json",
+      "size": 15680,
+      "sha256": "efd92527a58037b00f43d5d09db3e189ce49689057f09a6cde60dbfd8b9c3902",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "refusal_report.json",
+      "size": 5803,
+      "sha256": "f2da093eff0e14eb0df51f5e41d705b769fe737997c5fffaca5e5ee710547543",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "frozen_candidate_manifest.json",
+      "size": 2644,
+      "sha256": "0d4742aeac8b1791f3852c3a46f1d19e46b7f6eff27b8fb2e7144249cab54450",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "frozen_threshold_object.json",
+      "size": 10591,
+      "sha256": "0c1b6d53db6a7fd15895f0878db0e93d2123b72033070b1d645a9375ed285234",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "limitations.json",
+      "size": 2902,
+      "sha256": "0f310566fd4a01a03c79c8e13e61bdaaf3b9f7437653e94f296e71c4258a7445",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "stage_i_u_final_recommendation.json",
+      "size": 10967,
+      "sha256": "642acca6b4106c4a775d09b254b146fc3eefe179556b7d61fece0c6da3215d2b",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "audit_report.json",
+      "size": 5559,
+      "sha256": "ec4f0844eafa80570efdc58bfa0fa543c6969e3257a6c96c7110b4caed7e31c5",
+      "json_parse_ok": true
+    },
+    {
+      "artifact": "run_manifest.json",
+      "size": null,
+      "sha256": "self",
+      "json_parse_ok": true
+    }
+  ],
+  "counts": {
+    "json_top_level": 22,
+    "scalers": 27,
+    "checkpoints": 48,
+    "cache_json": 48
+  },
+  "evaluate": {
+    "run": false,
+    "status": "pending_authorization"
+  },
+  "reports": {
+    "markdown": "reports/opssat_ad_ae_optimization_v3/stage_i_u_unsupervised/stage_i_u_report.md",
+    "html": "reports/opssat_ad_ae_optimization_v3/stage_i_u_unsupervised/stage_i_u_report.html"
+  }
+}

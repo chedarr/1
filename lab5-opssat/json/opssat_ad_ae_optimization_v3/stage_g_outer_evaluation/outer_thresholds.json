@@ -1,0 +1,924 @@
+{
+  "artifact": "stage_g_outer_thresholds",
+  "stage": "Stage-G-Nested-Outer-Evaluation-v1.0",
+  "created_at_utc": "2026-11-16T14:56:09.888096Z",
+  "comparable_to_lab5": false,
+  "rule": "q0.99 (linear) of normal-only inner out-of-fold validation reconstruction MSE; the three inner folds of the same outer fold are combined per seed",
+  "source": "Stage F saved inner OOF scores (runs/<config>__<fold>__s<seed>.json)",
+  "forbidden_sources": [
+    "anomalous inner-validation scores",
+    "outer-validation labels or scores",
+    "per-channel thresholds",
+    "best-F2 threshold selection",
+    "cross-fold or global threshold"
+  ],
+  "n_entries": 12,
+  "entries": [
+    {
+      "outer_fold": "outer_0",
+      "seed": 42,
+      "config_id": "CFG00",
+      "threshold": 2.223765986735713,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 941,
+      "n_anomalous_excluded": 99,
+      "normal_score_mean": 0.055931675865014706,
+      "normal_score_std": 0.3444740267103971,
+      "normal_score_min": 0.00015917108419591302,
+      "normal_score_max": 6.060827271895151,
+      "normal_score_quantiles": {
+        "q50": 0.003696080156483865,
+        "q75": 0.010758684503710354,
+        "q90": 0.029595282685466066,
+        "q95": 0.05897334505441817,
+        "q97": 0.22177270923485748,
+        "q99": 2.223765986735713
+      },
+      "normal_scores_above": {
+        "0.1": 39,
+        "0.5": 19,
+        "1.0": 17
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1040,
+        "outer_train_count": 1040,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_0_inner_0__s42",
+          "fold_id": "outer_0_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_0_inner_0__s42.pt",
+          "checkpoint_sha256": "a8626d1a13f24a001c5269e56cb58bddce2594aa3cc01f7c66995fb53102d615",
+          "preprocessing_sha256": "9077e2349442ff27b91b3c8292420d73da7ea226bfacd35ec161f2bcbc921ed7",
+          "n_scores": 347,
+          "n_normal_scores": 306,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_0_inner_1__s42",
+          "fold_id": "outer_0_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_0_inner_1__s42.pt",
+          "checkpoint_sha256": "66e3477b23acd99307d30a10dcbfd63c7a657a180316c8bce21a97c885f2ee11",
+          "preprocessing_sha256": "e405aa220250061bcba6f1a5c7d0da574aad85f8cd8d8447d65bcd8fb7fc9a12",
+          "n_scores": 346,
+          "n_normal_scores": 303,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_0_inner_2__s42",
+          "fold_id": "outer_0_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_0_inner_2__s42.pt",
+          "checkpoint_sha256": "5f8ed45b723498ee78d0936e74ba0b1505bee2bdac5c9e9d4ffaa0c4ebacb0b4",
+          "preprocessing_sha256": "fe10f1242bf74cd25eef1fddf8dbcdf51b8749687dccc608c02c1dc84d09c773",
+          "n_scores": 347,
+          "n_normal_scores": 332,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "5cc5777024e0ade0975e6918b8820dc6fc58ab4428e8ba346eea710d73413b93",
+      "all_scores_sha256": "0b1f4fdb5a22143305da4df03fa0ada6e24c4830bf302c9ee9a87a5ba5dc98b2",
+      "frozen_at_utc": "2026-11-16T14:56:09.724411Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_0",
+      "seed": 123,
+      "config_id": "CFG00",
+      "threshold": 2.3469309158318175,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 941,
+      "n_anomalous_excluded": 99,
+      "normal_score_mean": 0.05462285142363808,
+      "normal_score_std": 0.30226780869667286,
+      "normal_score_min": 0.00019840635446363958,
+      "normal_score_max": 3.192682699442111,
+      "normal_score_quantiles": {
+        "q50": 0.004814510689138112,
+        "q75": 0.013699584088607083,
+        "q90": 0.03392566115008985,
+        "q95": 0.07882167703229581,
+        "q97": 0.2557573446590474,
+        "q99": 2.3469309158318175
+      },
+      "normal_scores_above": {
+        "0.1": 40,
+        "0.5": 19,
+        "1.0": 15
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1040,
+        "outer_train_count": 1040,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_0_inner_0__s123",
+          "fold_id": "outer_0_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_0_inner_0__s123.pt",
+          "checkpoint_sha256": "e703abfec288015e693ebc5d2397cbe5c24a8072b9a34aaa7cf0d644d09c7618",
+          "preprocessing_sha256": "9077e2349442ff27b91b3c8292420d73da7ea226bfacd35ec161f2bcbc921ed7",
+          "n_scores": 347,
+          "n_normal_scores": 306,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_0_inner_1__s123",
+          "fold_id": "outer_0_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_0_inner_1__s123.pt",
+          "checkpoint_sha256": "634d0f96443075fbed88fe88604076a1df14c466f29ff57b85abcd6d878b2714",
+          "preprocessing_sha256": "e405aa220250061bcba6f1a5c7d0da574aad85f8cd8d8447d65bcd8fb7fc9a12",
+          "n_scores": 346,
+          "n_normal_scores": 303,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_0_inner_2__s123",
+          "fold_id": "outer_0_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_0_inner_2__s123.pt",
+          "checkpoint_sha256": "813bceadfcb66f1e8dd9b691a4d89668ec2dfc7ac22d574e38bf9bb1d067100e",
+          "preprocessing_sha256": "fe10f1242bf74cd25eef1fddf8dbcdf51b8749687dccc608c02c1dc84d09c773",
+          "n_scores": 347,
+          "n_normal_scores": 332,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "66cca8e756f893a58c901fc3d322d0f768ce20b8c49f15ee7f9c68a938a0a074",
+      "all_scores_sha256": "5d466feb093e24b33ae60be6d55d93004b67422307a8788cdb4009f294fc4644",
+      "frozen_at_utc": "2026-11-16T14:56:09.738407Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_0",
+      "seed": 456,
+      "config_id": "CFG00",
+      "threshold": 2.312342866851274,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 941,
+      "n_anomalous_excluded": 99,
+      "normal_score_mean": 0.05892437663173766,
+      "normal_score_std": 0.3125734932871012,
+      "normal_score_min": 0.0001492419202068924,
+      "normal_score_max": 3.618788580296325,
+      "normal_score_quantiles": {
+        "q50": 0.004038374749919253,
+        "q75": 0.01586244769952912,
+        "q90": 0.04177710415827742,
+        "q95": 0.0990576630812732,
+        "q97": 0.3235947465944087,
+        "q99": 2.312342866851274
+      },
+      "normal_scores_above": {
+        "0.1": 47,
+        "0.5": 18,
+        "1.0": 18
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1040,
+        "outer_train_count": 1040,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_0_inner_0__s456",
+          "fold_id": "outer_0_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_0_inner_0__s456.pt",
+          "checkpoint_sha256": "5a192727e9b5a0e7ac183cfd46b9e60217e9d0725f116af47749c204cf851e47",
+          "preprocessing_sha256": "9077e2349442ff27b91b3c8292420d73da7ea226bfacd35ec161f2bcbc921ed7",
+          "n_scores": 347,
+          "n_normal_scores": 306,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_0_inner_1__s456",
+          "fold_id": "outer_0_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_0_inner_1__s456.pt",
+          "checkpoint_sha256": "6e0c26b9e3dfaa8991558316ef33ddaf84008ac36fed59dbcdfd75b24f475815",
+          "preprocessing_sha256": "e405aa220250061bcba6f1a5c7d0da574aad85f8cd8d8447d65bcd8fb7fc9a12",
+          "n_scores": 346,
+          "n_normal_scores": 303,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_0_inner_2__s456",
+          "fold_id": "outer_0_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_0_inner_2__s456.pt",
+          "checkpoint_sha256": "9517e225ef2132c91ac371f2398414c73c5ba9751149f5dcfbc259eb55805a9a",
+          "preprocessing_sha256": "fe10f1242bf74cd25eef1fddf8dbcdf51b8749687dccc608c02c1dc84d09c773",
+          "n_scores": 347,
+          "n_normal_scores": 332,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "3372f174fe8561b13acb8a1a7f9f9411018780658f372da2e9c12e29df0fd120",
+      "all_scores_sha256": "474bed9dd35d411ab3484770a96970285a397f7a50054835407edad372b2cdc6",
+      "frozen_at_utc": "2026-11-16T14:56:09.753733Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_1",
+      "seed": 42,
+      "config_id": "CFG00",
+      "threshold": 0.37318138043172866,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 928,
+      "n_anomalous_excluded": 111,
+      "normal_score_mean": 0.027932688922218115,
+      "normal_score_std": 0.21547367487392818,
+      "normal_score_min": 6.40413786981332e-05,
+      "normal_score_max": 5.959154651215696,
+      "normal_score_quantiles": {
+        "q50": 0.003894856850868037,
+        "q75": 0.012299377835574977,
+        "q90": 0.03394834818476862,
+        "q95": 0.08570999480069998,
+        "q97": 0.1442451251010601,
+        "q99": 0.37318138043172866
+      },
+      "normal_scores_above": {
+        "0.1": 39,
+        "0.5": 9,
+        "1.0": 3
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1039,
+        "outer_train_count": 1039,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_1_inner_0__s42",
+          "fold_id": "outer_1_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_1_inner_0__s42.pt",
+          "checkpoint_sha256": "99dddc85e1348c866a262c50f82417c382c6d9d48bf2d0eaa4b1494a777343fc",
+          "preprocessing_sha256": "52d570941e01a9ca2a508d8680a041fc8147c02a170b852735adbfab590db340",
+          "n_scores": 349,
+          "n_normal_scores": 315,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_1_inner_1__s42",
+          "fold_id": "outer_1_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_1_inner_1__s42.pt",
+          "checkpoint_sha256": "8740134e490df09a2f53610b7c29ac7cc367fb0139f34be1e5729a4c8d495126",
+          "preprocessing_sha256": "d393495731cb97ae644f017a1158b0dce5fd209eb16a02587a6a54b41e4af932",
+          "n_scores": 342,
+          "n_normal_scores": 302,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_1_inner_2__s42",
+          "fold_id": "outer_1_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_1_inner_2__s42.pt",
+          "checkpoint_sha256": "58eda48eb46cd8e80869e7646e1c35c537ff16f94e747d77d5146977d16da1f0",
+          "preprocessing_sha256": "a1670a3023644e1b1dafd88bebcecd8dbe052475e1c332988da4359ef2f516ba",
+          "n_scores": 348,
+          "n_normal_scores": 311,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "4e72497ca9fbd0520de810c6614693dc8c1e9727abea2f5d9b9ed9a72f8be3e9",
+      "all_scores_sha256": "e50583efc3f02e59d5ae6d1a82f273abafca84affb30c215f7ca588d979d28e9",
+      "frozen_at_utc": "2026-11-16T14:56:09.767909Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_1",
+      "seed": 123,
+      "config_id": "CFG00",
+      "threshold": 0.4249706154200041,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 928,
+      "n_anomalous_excluded": 111,
+      "normal_score_mean": 0.03597714412252796,
+      "normal_score_std": 0.1913256036550546,
+      "normal_score_min": 0.00013423895588468183,
+      "normal_score_max": 3.7022033133337384,
+      "normal_score_quantiles": {
+        "q50": 0.00574509996746163,
+        "q75": 0.019528886524484756,
+        "q90": 0.053686106710023905,
+        "q95": 0.1329049969487482,
+        "q97": 0.20935313321182172,
+        "q99": 0.4249706154200041
+      },
+      "normal_scores_above": {
+        "0.1": 56,
+        "0.5": 8,
+        "1.0": 4
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1039,
+        "outer_train_count": 1039,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_1_inner_0__s123",
+          "fold_id": "outer_1_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_1_inner_0__s123.pt",
+          "checkpoint_sha256": "9fd4f2c4be506fd7265bee67b81cde37009f7bf85a19b3fc84ab631d3e38108e",
+          "preprocessing_sha256": "52d570941e01a9ca2a508d8680a041fc8147c02a170b852735adbfab590db340",
+          "n_scores": 349,
+          "n_normal_scores": 315,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_1_inner_1__s123",
+          "fold_id": "outer_1_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_1_inner_1__s123.pt",
+          "checkpoint_sha256": "ad2e26b2f3a3e9f4e29b05654a4339d90fc1e28839f38699f9d1401d2872e21b",
+          "preprocessing_sha256": "d393495731cb97ae644f017a1158b0dce5fd209eb16a02587a6a54b41e4af932",
+          "n_scores": 342,
+          "n_normal_scores": 302,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_1_inner_2__s123",
+          "fold_id": "outer_1_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_1_inner_2__s123.pt",
+          "checkpoint_sha256": "a891189875caf8348f1bd2171f7145e9d253ad98264047b402d60cd260480667",
+          "preprocessing_sha256": "a1670a3023644e1b1dafd88bebcecd8dbe052475e1c332988da4359ef2f516ba",
+          "n_scores": 348,
+          "n_normal_scores": 311,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "2d0950233656440f386ca0ee16863f285599d0fa9276f426629bd588c6005bed",
+      "all_scores_sha256": "574fde0bc4e9b25a2b1c132a4b4a1412809fdec7d8a59f327e366ef7d95589b0",
+      "frozen_at_utc": "2026-11-16T14:56:09.784360Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_1",
+      "seed": 456,
+      "config_id": "CFG00",
+      "threshold": 0.3654024736599385,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 928,
+      "n_anomalous_excluded": 111,
+      "normal_score_mean": 0.03731705863105936,
+      "normal_score_std": 0.2544667176161749,
+      "normal_score_min": 0.0002329280160890047,
+      "normal_score_max": 5.654975351721149,
+      "normal_score_quantiles": {
+        "q50": 0.0040125312564473666,
+        "q75": 0.017012638467538293,
+        "q90": 0.05147376541883914,
+        "q95": 0.1277498299873822,
+        "q97": 0.21667898457674853,
+        "q99": 0.3654024736599385
+      },
+      "normal_scores_above": {
+        "0.1": 54,
+        "0.5": 6,
+        "1.0": 3
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1039,
+        "outer_train_count": 1039,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_1_inner_0__s456",
+          "fold_id": "outer_1_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_1_inner_0__s456.pt",
+          "checkpoint_sha256": "27e07ef0bdd0598545035e09ca09477aaa6b11ce9ae30731a89817835a7fa3f9",
+          "preprocessing_sha256": "52d570941e01a9ca2a508d8680a041fc8147c02a170b852735adbfab590db340",
+          "n_scores": 349,
+          "n_normal_scores": 315,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_1_inner_1__s456",
+          "fold_id": "outer_1_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_1_inner_1__s456.pt",
+          "checkpoint_sha256": "e41f3d3a41c6cda356dbcd178c5560131489f4669591393a560fd835c04ec6d4",
+          "preprocessing_sha256": "d393495731cb97ae644f017a1158b0dce5fd209eb16a02587a6a54b41e4af932",
+          "n_scores": 342,
+          "n_normal_scores": 302,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_1_inner_2__s456",
+          "fold_id": "outer_1_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_1_inner_2__s456.pt",
+          "checkpoint_sha256": "e6cb653d74e4d782c462cf926a1ddfb2b4eff6b83156ecbaf858176e69f18eb8",
+          "preprocessing_sha256": "a1670a3023644e1b1dafd88bebcecd8dbe052475e1c332988da4359ef2f516ba",
+          "n_scores": 348,
+          "n_normal_scores": 311,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "e453f5ff012012bfd4043e828e5fed72e9c7c873edbe6a273e1766f38e329136",
+      "all_scores_sha256": "0396d1ba713e91ba3bb5554cb26f6662d598bfe72e9d7f90f3eacdf17cc6a082",
+      "frozen_at_utc": "2026-11-16T14:56:09.797876Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_2",
+      "seed": 42,
+      "config_id": "CFG00",
+      "threshold": 0.2739632669073809,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 955,
+      "n_anomalous_excluded": 90,
+      "normal_score_mean": 0.050359571156812194,
+      "normal_score_std": 0.6209831268034854,
+      "normal_score_min": 0.00021151080996179445,
+      "normal_score_max": 18.2032908205373,
+      "normal_score_quantiles": {
+        "q50": 0.004412405696955252,
+        "q75": 0.015508844339539186,
+        "q90": 0.04932146868517564,
+        "q95": 0.11590854066392157,
+        "q97": 0.16543350440013593,
+        "q99": 0.2739632669073809
+      },
+      "normal_scores_above": {
+        "0.1": 55,
+        "0.5": 7,
+        "1.0": 5
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1045,
+        "outer_train_count": 1045,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_2_inner_0__s42",
+          "fold_id": "outer_2_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_2_inner_0__s42.pt",
+          "checkpoint_sha256": "3943bc391614a35cb782492b869a269af28caeff5eb80b41894cec2484921f64",
+          "preprocessing_sha256": "dcae484cd3152e7a5eadc83779bdfc32c684f060b8ff28df2d781b4ab8cdf9dc",
+          "n_scores": 350,
+          "n_normal_scores": 319,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_2_inner_1__s42",
+          "fold_id": "outer_2_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_2_inner_1__s42.pt",
+          "checkpoint_sha256": "f073fc5ca16be94c6d80236c1f2f8649427d8dc4afdc3a38e8ffba000d3e4356",
+          "preprocessing_sha256": "2336d00b673aa37e75b852286eec70fc9b6e9e8b694c6657570cebbaa3cc13dd",
+          "n_scores": 347,
+          "n_normal_scores": 331,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_2_inner_2__s42",
+          "fold_id": "outer_2_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_2_inner_2__s42.pt",
+          "checkpoint_sha256": "6424ab544878da1e45be2f29e2facce6a7f3b377d8017b485ee48f490e7a5111",
+          "preprocessing_sha256": "4407cd58609bbe145c58b11090d8a5a155d0a775e50876060954012b75e20f3f",
+          "n_scores": 348,
+          "n_normal_scores": 305,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "31a3f9b03c57d868918a3853f0c4928be483ba26573d889a042d081667d28110",
+      "all_scores_sha256": "a4073a23e13782d90ba078f3d0647394c686e07467e627b19b3dd49e8b56711c",
+      "frozen_at_utc": "2026-11-16T14:56:09.811382Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_2",
+      "seed": 123,
+      "config_id": "CFG00",
+      "threshold": 0.37858776595455196,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 955,
+      "n_anomalous_excluded": 90,
+      "normal_score_mean": 0.053578894127569617,
+      "normal_score_std": 0.6224211064040824,
+      "normal_score_min": 0.00021481281616108955,
+      "normal_score_max": 18.246376683544696,
+      "normal_score_quantiles": {
+        "q50": 0.005520131616126375,
+        "q75": 0.02105168639846855,
+        "q90": 0.06409918661845193,
+        "q95": 0.14458352752999928,
+        "q97": 0.2132804149421467,
+        "q99": 0.37858776595455196
+      },
+      "normal_scores_above": {
+        "0.1": 63,
+        "0.5": 5,
+        "1.0": 3
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1045,
+        "outer_train_count": 1045,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_2_inner_0__s123",
+          "fold_id": "outer_2_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_2_inner_0__s123.pt",
+          "checkpoint_sha256": "347dcda10cd28b2fff5ee65b909dafaf01bba4041b439bc28f20932df2b1520c",
+          "preprocessing_sha256": "dcae484cd3152e7a5eadc83779bdfc32c684f060b8ff28df2d781b4ab8cdf9dc",
+          "n_scores": 350,
+          "n_normal_scores": 319,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_2_inner_1__s123",
+          "fold_id": "outer_2_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_2_inner_1__s123.pt",
+          "checkpoint_sha256": "943352e17b883c180d99872a30859ad9da8c24bda84d27ee00d73f4dfa52459e",
+          "preprocessing_sha256": "2336d00b673aa37e75b852286eec70fc9b6e9e8b694c6657570cebbaa3cc13dd",
+          "n_scores": 347,
+          "n_normal_scores": 331,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_2_inner_2__s123",
+          "fold_id": "outer_2_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_2_inner_2__s123.pt",
+          "checkpoint_sha256": "39e7fd9c0111ea98bd72f2bb4dc525820917d1b5ba5457631b458bec3e511fab",
+          "preprocessing_sha256": "4407cd58609bbe145c58b11090d8a5a155d0a775e50876060954012b75e20f3f",
+          "n_scores": 348,
+          "n_normal_scores": 305,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "2e08b2ac0f75b2deef398b9c7051fa05eddf8dc93b374f4dbcf4069c8f3c3998",
+      "all_scores_sha256": "67babc0376935f0eb9e9eff41bb0d49698ff040a9d7203ebf6659b399dd637d5",
+      "frozen_at_utc": "2026-11-16T14:56:09.825751Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_2",
+      "seed": 456,
+      "config_id": "CFG00",
+      "threshold": 0.42708975406126376,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 955,
+      "n_anomalous_excluded": 90,
+      "normal_score_mean": 0.05560791321224088,
+      "normal_score_std": 0.5564045258428107,
+      "normal_score_min": 0.00018347745289330834,
+      "normal_score_max": 15.663331593686877,
+      "normal_score_quantiles": {
+        "q50": 0.00372762589709097,
+        "q75": 0.02121115121691801,
+        "q90": 0.07269901058459706,
+        "q95": 0.1472066346309377,
+        "q97": 0.23354045678514376,
+        "q99": 0.42708975406126376
+      },
+      "normal_scores_above": {
+        "0.1": 80,
+        "0.5": 7,
+        "1.0": 5
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1045,
+        "outer_train_count": 1045,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_2_inner_0__s456",
+          "fold_id": "outer_2_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_2_inner_0__s456.pt",
+          "checkpoint_sha256": "8b4079dd1f654aaec3724e65acce4ed655d31d0fe49725e8c66aa576abfaaef0",
+          "preprocessing_sha256": "dcae484cd3152e7a5eadc83779bdfc32c684f060b8ff28df2d781b4ab8cdf9dc",
+          "n_scores": 350,
+          "n_normal_scores": 319,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_2_inner_1__s456",
+          "fold_id": "outer_2_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_2_inner_1__s456.pt",
+          "checkpoint_sha256": "0f7287d8fe8762b38aef8ec257f0f553f83079cabdf7aaf5988250ba12235ee2",
+          "preprocessing_sha256": "2336d00b673aa37e75b852286eec70fc9b6e9e8b694c6657570cebbaa3cc13dd",
+          "n_scores": 347,
+          "n_normal_scores": 331,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_2_inner_2__s456",
+          "fold_id": "outer_2_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_2_inner_2__s456.pt",
+          "checkpoint_sha256": "9454c49a076e4883e15e8ce84bc17fcc50f6d7f382386b16fa6bf2c8191ffd29",
+          "preprocessing_sha256": "4407cd58609bbe145c58b11090d8a5a155d0a775e50876060954012b75e20f3f",
+          "n_scores": 348,
+          "n_normal_scores": 305,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "090e588908f1f222634fc565501db23963a39d57b317fbe3bab4ccd50958e860",
+      "all_scores_sha256": "57e0fe4aaaf1b2ed8df0dc917847d7027143e36ce746feb9e933dbd9777512e8",
+      "frozen_at_utc": "2026-11-16T14:56:09.839130Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_3",
+      "seed": 42,
+      "config_id": "CFG00",
+      "threshold": 0.29591782886857637,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 938,
+      "n_anomalous_excluded": 105,
+      "normal_score_mean": 0.050265109371291444,
+      "normal_score_std": 0.739806809848137,
+      "normal_score_min": 0.0002389776486083533,
+      "normal_score_max": 22.31168221889547,
+      "normal_score_quantiles": {
+        "q50": 0.006594731940260364,
+        "q75": 0.014852635964834918,
+        "q90": 0.041477581274353886,
+        "q95": 0.08016739096924595,
+        "q97": 0.154281137425157,
+        "q99": 0.29591782886857637
+      },
+      "normal_scores_above": {
+        "0.1": 41,
+        "0.5": 7,
+        "1.0": 3
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1043,
+        "outer_train_count": 1043,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_3_inner_0__s42",
+          "fold_id": "outer_3_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_3_inner_0__s42.pt",
+          "checkpoint_sha256": "bb0ae305dfa90163ba3e99098be1afbdbce774ad5620166bff59fecca3ddc6f3",
+          "preprocessing_sha256": "24c83517c1a41bee53fe2ffab099deee7148047f391c00977ff69bfb9800a27b",
+          "n_scores": 347,
+          "n_normal_scores": 322,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_3_inner_1__s42",
+          "fold_id": "outer_3_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_3_inner_1__s42.pt",
+          "checkpoint_sha256": "f8324401aaaf8372c24ed79eca6a045eac3159af04de03c7080d1b9cab783a9e",
+          "preprocessing_sha256": "0da85e1e56b5508fb69fe5b9033230ec8402fb7603e5e7c903080c198baa2830",
+          "n_scores": 348,
+          "n_normal_scores": 307,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_3_inner_2__s42",
+          "fold_id": "outer_3_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_3_inner_2__s42.pt",
+          "checkpoint_sha256": "92e07468e4f36c0cd454d432382ef7c8884fc2354009c6ab74f0f616d7cb589e",
+          "preprocessing_sha256": "7eed76c13f8e7472429b29ee010e61e70ff8cd9efe7eebcada51bb4ff7002d9d",
+          "n_scores": 348,
+          "n_normal_scores": 309,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "74838db42a5fa17025cdcbbc91e992d6f3fe5695359b3112fd54479c4e2a2926",
+      "all_scores_sha256": "9eac88f3ac775cfbe78e5787925ffe61bd41d55c0c12d5d4915fdf0f1adf474d",
+      "frozen_at_utc": "2026-11-16T14:56:09.855029Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_3",
+      "seed": 123,
+      "config_id": "CFG00",
+      "threshold": 0.2990378628172811,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 938,
+      "n_anomalous_excluded": 105,
+      "normal_score_mean": 0.040789618955530176,
+      "normal_score_std": 0.34115675062310025,
+      "normal_score_min": 0.00019158892117017619,
+      "normal_score_max": 7.404297979470952,
+      "normal_score_quantiles": {
+        "q50": 0.007501632434293602,
+        "q75": 0.019052897296810603,
+        "q90": 0.04283482253011099,
+        "q95": 0.08814513628006725,
+        "q97": 0.14329933623623398,
+        "q99": 0.2990378628172811
+      },
+      "normal_scores_above": {
+        "0.1": 41,
+        "0.5": 7,
+        "1.0": 5
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1043,
+        "outer_train_count": 1043,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_3_inner_0__s123",
+          "fold_id": "outer_3_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_3_inner_0__s123.pt",
+          "checkpoint_sha256": "f6a207da1524d0e4194f52f3e4fd758fcc5708055a4b30f95fc3d1a2354bb66a",
+          "preprocessing_sha256": "24c83517c1a41bee53fe2ffab099deee7148047f391c00977ff69bfb9800a27b",
+          "n_scores": 347,
+          "n_normal_scores": 322,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_3_inner_1__s123",
+          "fold_id": "outer_3_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_3_inner_1__s123.pt",
+          "checkpoint_sha256": "1423a513c6de01bb3329abd24b2e7fb551b675878f78e294ec70446f4172c0e6",
+          "preprocessing_sha256": "0da85e1e56b5508fb69fe5b9033230ec8402fb7603e5e7c903080c198baa2830",
+          "n_scores": 348,
+          "n_normal_scores": 307,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_3_inner_2__s123",
+          "fold_id": "outer_3_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_3_inner_2__s123.pt",
+          "checkpoint_sha256": "33df34c40e28bb732dc5b79a75dd77f1d290c147a4c78cc5dc7d3f99d03b469c",
+          "preprocessing_sha256": "7eed76c13f8e7472429b29ee010e61e70ff8cd9efe7eebcada51bb4ff7002d9d",
+          "n_scores": 348,
+          "n_normal_scores": 309,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "30c8db96305e11f2a4085c7b2e6eba6cc37a2b2cd8ff6027fe3f16dcb0c62948",
+      "all_scores_sha256": "edafbe5dc400ad4ca9d3642241b53c5dd2c997db2404bfd75a796e448f0121d7",
+      "frozen_at_utc": "2026-11-16T14:56:09.868248Z",
+      "frozen_before_outer": true
+    },
+    {
+      "outer_fold": "outer_3",
+      "seed": 456,
+      "config_id": "CFG00",
+      "threshold": 0.3780068333969042,
+      "rule": "q0.99 linear of normal-only inner OOF validation scores",
+      "q_level": 0.99,
+      "q_method": "linear",
+      "n_normal_scores": 938,
+      "n_anomalous_excluded": 105,
+      "normal_score_mean": 0.05019816647750246,
+      "normal_score_std": 0.5323595633776791,
+      "normal_score_min": 0.00014735413679626855,
+      "normal_score_max": 15.515166091488855,
+      "normal_score_quantiles": {
+        "q50": 0.005631203092137713,
+        "q75": 0.01906344812917819,
+        "q90": 0.05807420249939688,
+        "q95": 0.12152242895684277,
+        "q97": 0.19363995099899015,
+        "q99": 0.3780068333969042
+      },
+      "normal_scores_above": {
+        "0.1": 57,
+        "0.5": 9,
+        "1.0": 5
+      },
+      "tail_note": "the normal OOF reconstruction error is heavy-tailed; q0.99 is set by the extreme normal tail, so the operating point is high-precision / low-recall by construction of the frozen rule",
+      "oof_checks": {
+        "no_duplicate_segments_across_inner_folds": true,
+        "coverage_equals_outer_train": true,
+        "coverage_count": 1043,
+        "outer_train_count": 1043,
+        "all_scores_out_of_fold": true,
+        "inner_val_sets_disjoint": true,
+        "no_outer_validation_segment_scored": true,
+        "labels_used_for_threshold": false
+      },
+      "inner_provenance": [
+        {
+          "run_id": "CFG00__outer_3_inner_0__s456",
+          "fold_id": "outer_3_inner_0",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_3_inner_0__s456.pt",
+          "checkpoint_sha256": "d4f5d18fa27d665b3208977a03112d66b5e9480e93833fdb20b47136e61272e5",
+          "preprocessing_sha256": "24c83517c1a41bee53fe2ffab099deee7148047f391c00977ff69bfb9800a27b",
+          "n_scores": 347,
+          "n_normal_scores": 322,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_3_inner_1__s456",
+          "fold_id": "outer_3_inner_1",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_3_inner_1__s456.pt",
+          "checkpoint_sha256": "4c8c12738f6c9944c40103ba28bf6d932588b5bdf352cb9597c0bf4b7e38c078",
+          "preprocessing_sha256": "0da85e1e56b5508fb69fe5b9033230ec8402fb7603e5e7c903080c198baa2830",
+          "n_scores": 348,
+          "n_normal_scores": 307,
+          "train_ids_disjoint_from_scored_ids": true
+        },
+        {
+          "run_id": "CFG00__outer_3_inner_2__s456",
+          "fold_id": "outer_3_inner_2",
+          "checkpoint_path": "<external-source>\\json\\opssat_ad_ae_optimization_v3\\stage_f_feature_screening\\checkpoints\\CFG00__outer_3_inner_2__s456.pt",
+          "checkpoint_sha256": "0edf490e07de61891afe28082fc9fee68fd9728040e22d232491949b2be0a610",
+          "preprocessing_sha256": "7eed76c13f8e7472429b29ee010e61e70ff8cd9efe7eebcada51bb4ff7002d9d",
+          "n_scores": 348,
+          "n_normal_scores": 309,
+          "train_ids_disjoint_from_scored_ids": true
+        }
+      ],
+      "scores_sha256": "6a41cb0a17d14b04ee1cf9263056fb70472f9c6107e59ec156c2b89b82008b7c",
+      "all_scores_sha256": "0786af38672bdc0bffdc309763e0d455c131c4a0d5b0c5e5ebcbac22699eedbc",
+      "frozen_at_utc": "2026-11-16T14:56:09.885319Z",
+      "frozen_before_outer": true
+    }
+  ],
+  "freeze": {
+    "frozen_at_utc": "2026-11-16T14:56:09.888109Z",
+    "thresholds_sha256": "6375c7861a13e45158733cb0f56e12bc070c5a823a0148c64343417862cbad26",
+    "frozen_before_outer_training": true,
+    "outer_predictions_written_after_freeze": true
+  }
+}

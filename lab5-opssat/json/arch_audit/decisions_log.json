@@ -1,0 +1,39 @@
+{
+  "decisions": [
+    {
+      "timestamp": "2026-11-13T19:01:55.961887+00:00",
+      "decision": "Included 21 architecture/alias/candidate entries: 16 inventory architectures plus A3, hybrid_tcn_lstm, multi_scale alias, and two ESA candidates.",
+      "rationale": "The TZ asks for all architectures found, including aliases and untrained ESA candidates; aliases are marked to avoid double counting.",
+      "evidence": [
+        "json/strategic_audit/inventory_architectures.json"
+      ]
+    },
+    {
+      "timestamp": "2026-11-13T19:01:55.961887+00:00",
+      "decision": "Used null results where no representative metric exists.",
+      "rationale": "C-2, Round E, and ESA candidates have no test result; inventing values is forbidden.",
+      "evidence": [
+        "json/a4_v2/admission.json",
+        "json/esa/esa_2/protocol_fixed.json",
+        "json/esa/esa_2c/protocol_fixed.json"
+      ]
+    },
+    {
+      "timestamp": "2026-11-13T19:01:55.961887+00:00",
+      "decision": "Marked Round F A4 (0.2531) and F-final A4 (0.0336) as different protocols.",
+      "rationale": "INC-02; mixing them would be a false comparison.",
+      "evidence": [
+        "json/round_f_final/protocol_lock.json",
+        "json/round_g1/comparison_with_round_f.json"
+      ]
+    },
+    {
+      "timestamp": "2026-11-13T19:01:55.961887+00:00",
+      "decision": "No architecture selected as next; no experiments launched.",
+      "rationale": "This is a descriptive audit, not a selection stage.",
+      "evidence": [
+        "arch_audit_report.md"
+      ]
+    }
+  ]
+}
