@@ -186,9 +186,9 @@ def plot_training_curves_all(histories: dict):
 # ---- 4. Схема пайплайна (вертикальная) -------------------------------
 def plot_pipeline_schema():
     """Вертикальная схема пайплайна: 8 блоков сверху вниз, стрелки между ними."""
-    fig, ax = plt.subplots(figsize=(14, 18))
+    fig, ax = plt.subplots(figsize=(14, 19.2))
     ax.set_xlim(0, 14)
-    ax.set_ylim(0, 18)
+    ax.set_ylim(0, 19.2)
     ax.axis("off")
 
     # блоки сверху вниз: (основной текст, доп. текст, цвет этапа)
@@ -204,7 +204,7 @@ def plot_pipeline_schema():
         ("Метрики", "MAE · RMSE · R²", "#e8d8f5"),
         ("Отчёт", "lab1_report.html", "#e8d8f5"),
     ]
-    bx, bw = 2.25, 9.5          # центр блока по x и ширина
+    bx, bw = 7.0, 9.5           # центр блока по x и ширина
     bh, gap = 1.7, 0.5          # высота блока и зазор под стрелку
     step = bh + gap
     centers = [1.75 + i * step for i in range(len(blocks))]  # снизу вверх
@@ -230,8 +230,8 @@ def plot_pipeline_schema():
         ax.annotate("", xy=(bx, y_top), xytext=(bx, y_bottom), zorder=1,
                     arrowprops=dict(arrowstyle="->", lw=3, color="black"))
 
-    ax.text(7, 17.55, "Пайплайн лабораторной работы №1",
-            ha="center", va="top", fontsize=20, fontweight="bold")
+    ax.text(7, 18.55, "Пайплайн лабораторной работы №1",
+            ha="center", va="center", fontsize=20, fontweight="bold")
     fig.tight_layout()
     return _save(fig, "04_pipeline_schema.png")
 
