@@ -15,6 +15,17 @@
 Сводная навигация: [Итоговые отчёты](<Итоговые отчёты/index.html>).
 Лицензии и условия распространения: [LICENSE_NOTES.md](LICENSE_NOTES.md).
 
+## Ноутбуки
+
+Полные self-contained ноутбуки с кодом, таблицами и встроенными изображениями:
+
+- [Lab 1. Battery](Notebooks/lab1_battery_report.ipynb)
+- [Lab 2. ADAPT](Notebooks/lab2_adapt_report.ipynb)
+- [Lab 3. EuroSAT](Notebooks/lab3_eurosat_report.ipynb)
+- [Lab 4. GOCE](Notebooks/lab4_goce_report.ipynb)
+- [Lab 5. OPSSAT-AD](Notebooks/lab5_opssat_report.ipynb)
+- [Lab 6. Dashboard](Notebooks/lab6_dashboard.ipynb)
+
 ## Проверка
 
 Тесты запускаются внутри соответствующей лаборатории:
